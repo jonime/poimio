@@ -367,6 +367,7 @@ export interface IngestDbEnv {
 interface ScheduledIngestionLease {
   claimScheduledIngestion(leaseId: string): Promise<boolean>;
   releaseScheduledIngestion(leaseId: string): Promise<void>;
+  pruneUsageLogs(): Promise<void>;
 }
 
 /**
@@ -394,6 +395,11 @@ export function createIngestDb(
   const client: SupabaseClient = createClient(url as string, serviceRoleKey as string);
 
   return {
+    async pruneUsageLogs() {
+      const { error } = await client.rpc("prune_usage_logs");
+      if (error) throw new Error(`Pruning usage logs failed: ${error.message}`);
+    },
+
     async claimScheduledIngestion(leaseId) {
       const { data, error } = await client.rpc("claim_scheduled_ingestion", { lease_id: leaseId });
       if (error) throw new Error(`Claiming the ingestion lease failed: ${error.message}`);

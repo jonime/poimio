@@ -3,10 +3,16 @@ import { createIngestDb } from "@/lib/db";
 import { formatIngestionSummary, runIngestion } from "@/lib/ingest";
 
 const handleIngestion = handleSchedule(async ({ executionId }) => {
+  const db = createIngestDb();
+  try {
+    await db.pruneUsageLogs();
+  } catch (error) {
+    console.error("Pruning usage logs failed", error);
+  }
+
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error("Missing OPENAI_API_KEY");
 
-  const db = createIngestDb();
   const leaseId = crypto.randomUUID();
   if (!(await db.claimScheduledIngestion(leaseId))) {
     console.info(`Skipping ingestion run ${executionId} because another run is active`);

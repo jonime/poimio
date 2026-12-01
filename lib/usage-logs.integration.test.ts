@@ -155,6 +155,30 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("usage logs", () => {
     }
   });
 
+  it("accepts a captured token for an idempotent served-page insert", async () => {
+    const session = await a.auth.getSession();
+    const token = session.data.session?.access_token;
+    expect(token).toBeTruthy();
+    const client = createClient(url, anonKey ?? "test-key", {
+      ...options,
+      global: { headers: { Authorization: `Bearer ${token}` } },
+    });
+    const row = served();
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const result = await client.from("feed_served").upsert([row], {
+        onConflict: "user_id,page_id,item_id",
+        ignoreDuplicates: true,
+      });
+      expect(result.error).toBeNull();
+    }
+    const result = await a.from("feed_served").select("page_id,item_id,card_position,reason");
+    expect(result.error).toBeNull();
+    expect(result.data).toEqual([
+      { page_id: row.page_id, item_id: item, card_position: 1, reason: "recent" },
+    ]);
+    expect((await b.from("feed_served").select("id")).data).toEqual([]);
+  });
+
   it("prunes at most 10,000 old rows per table and preserves recent rows", async () => {
     sql(`with events as (
       insert into public.feedback_events (user_id,item_id,action,kind,via,created_at)

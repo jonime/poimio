@@ -485,7 +485,14 @@ export default function FeedList({
     setLoading(true);
     setError(false);
 
-    void loadMoreFeed(items.map((item) => item.id))
+    const itemIds = new Set(items.map((item) => item.id));
+    const cardCount = items.filter(
+      (item) => !item.duplicate_of || !itemIds.has(item.duplicate_of),
+    ).length;
+    void loadMoreFeed(
+      items.map((item) => item.id),
+      cardCount,
+    )
       .then((nextItems) => {
         setItems((currentItems) => {
           const knownIds = new Set(currentItems.map((item) => item.id));

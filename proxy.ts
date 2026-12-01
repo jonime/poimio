@@ -16,6 +16,8 @@ export const sessionRoutes = new Set([
   "/preferences/tune",
   "/preferences/sources",
   "/admin/sources",
+  "/admin/metrics",
+  "/admin/metrics/export",
 ]);
 
 export const otherRoutes = new Set([

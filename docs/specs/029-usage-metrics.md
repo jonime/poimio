@@ -1,6 +1,6 @@
 # 029 — Usage metrics
 
-**Status:** Done (release 2 pending deployment)
+**Status:** Done
 **Milestone:** Final (week 6)  
 **Depends on:** 027 (`admins`, `is_admin()`, fail-closed admin checks, 3-user minimum), 026 (`item_clicks`), 025 (`duplicate_of`), 007 (exploration), 021 (`llm_usage`)  
 **Estimate:** 11 h (release 1: about 5 h; release 2: about 6 h)

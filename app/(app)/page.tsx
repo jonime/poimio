@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
+import { logFeedServed } from "@/lib/feed-served";
 import type { FeedItem } from "@/lib/feed-ui";
 import { homeDescription, homeTitle, productTerm, siteUrl } from "@/lib/public-home";
 import { operatorName, privacyEmail } from "@/lib/public-operator";
@@ -198,6 +199,8 @@ async function HomeContent({
 async function PersonalFeed({ supabase }: { supabase: Awaited<ReturnType<typeof createClient>> }) {
   const { data: feedData, error: feedError } = await supabase.rpc("get_feed", { p_limit: 30 });
   const renderedAt = new Date().toISOString();
+  const items = (feedData ?? []) as FeedItem[];
+  if (!feedError) await logFeedServed(supabase, items, 0);
 
   return feedError ? (
     <Alert variant="destructive">
@@ -205,10 +208,6 @@ async function PersonalFeed({ supabase }: { supabase: Awaited<ReturnType<typeof 
       <AlertTitle>The feed could not be loaded. Please try again.</AlertTitle>
     </Alert>
   ) : (
-    <FeedList
-      key={renderedAt}
-      initialItems={(feedData ?? []) as FeedItem[]}
-      renderedAt={renderedAt}
-    />
+    <FeedList key={renderedAt} initialItems={items} renderedAt={renderedAt} />
   );
 }

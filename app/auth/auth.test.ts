@@ -11,7 +11,7 @@ import { PasswordSignInForm } from "../login/password-sign-in-form";
 import { signInWithPassword, signOut } from "./actions";
 import { GET } from "./callback/route";
 
-const { auth, createClient, rpc, usePathname } = vi.hoisted(() => ({
+const { auth, createClient, rpc, usePathname, logFeedServed } = vi.hoisted(() => ({
   auth: {
     getClaims: vi.fn(),
     signInWithPassword: vi.fn(),
@@ -21,9 +21,11 @@ const { auth, createClient, rpc, usePathname } = vi.hoisted(() => ({
   rpc: vi.fn(),
   createClient: vi.fn(),
   usePathname: vi.fn(),
+  logFeedServed: vi.fn(),
 }));
 
 vi.mock("../../lib/supabase/server", () => ({ createClient }));
+vi.mock("../../lib/feed-served", () => ({ logFeedServed }));
 vi.mock("../feed/guest-preview", () => ({
   GuestPreview: vi.fn(() => createElement("div", null, "Public preview cards")),
 }));
@@ -152,6 +154,12 @@ describe("signed-in page", () => {
     const html = await renderHome();
 
     expect(rpc).toHaveBeenCalledExactlyOnceWith("get_feed", { p_limit: 30 });
+    expect(logFeedServed).toHaveBeenCalledExactlyOnceWith(
+      { auth, rpc },
+      expect.arrayContaining([expect.objectContaining({ id: "item-1" })]),
+      0,
+    );
+    expect(auth.getClaims).toHaveBeenCalledBefore(logFeedServed);
     expect(html).toContain("A useful article");
     expect(html).toContain("Example News");
     expect(html).toContain("1 hour ago");
@@ -164,6 +172,12 @@ describe("signed-in page", () => {
     expect(html).toContain('referrerPolicy="no-referrer"');
     expect(html).toContain('action="/" method="get"');
     expect(html).toContain("Refresh feed");
+  });
+
+  it("does not log a failed first feed page", async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: new Error("failed") });
+    expect(await renderHome()).toContain("The feed could not be loaded");
+    expect(logFeedServed).not.toHaveBeenCalled();
   });
 
   it.each([

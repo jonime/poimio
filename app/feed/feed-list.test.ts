@@ -414,6 +414,7 @@ it("keeps masked cards in pagination exclusions", async () => {
   });
   expect(loadMoreFeed).toHaveBeenCalledExactlyOnceWith(
     initialItems.map((candidate) => candidate.id),
+    30,
   );
 });
 
@@ -677,7 +678,10 @@ it("paginates when a 30-row page renders fewer cards due to grouping and exclude
   );
   assert(loadMore, "Load more button must exist even with 20 cards");
   await act(async () => loadMore.click());
-  expect(loadMoreFeed).toHaveBeenCalledExactlyOnceWith(pageItems.map((entry) => entry.id));
+  expect(loadMoreFeed).toHaveBeenCalledExactlyOnceWith(
+    pageItems.map((entry) => entry.id),
+    20,
+  );
 });
 
 it("masks groups when representative source is hidden, omits hidden-source members, and restores on Undo including late pages", async () => {

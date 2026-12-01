@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
-const { createIngestDb, claim, release, runIngestion } = vi.hoisted(() => ({
+const { createIngestDb, claim, release, prune, runIngestion } = vi.hoisted(() => ({
   createIngestDb: vi.fn(),
   claim: vi.fn(),
   release: vi.fn(),
+  prune: vi.fn(),
   runIngestion: vi.fn(),
 }));
 
@@ -41,6 +42,7 @@ describe("scheduled ingestion handler", () => {
     createIngestDb.mockReturnValue({
       claimScheduledIngestion: claim,
       releaseScheduledIngestion: release,
+      pruneUsageLogs: prune,
     });
     claim.mockResolvedValue(true);
     runIngestion.mockResolvedValue({ embeddings: { failedBatches: [] } });
@@ -54,6 +56,7 @@ describe("scheduled ingestion handler", () => {
   it("runs ingestion under a lease and releases it on success", async () => {
     expect((await POST(scheduledRequest())).status).toBe(200);
     expect(runIngestion).toHaveBeenCalledOnce();
+    expect(prune).toHaveBeenCalledOnce();
     expect(release).toHaveBeenCalledWith(claim.mock.calls[0]?.[0]);
   });
 
@@ -61,6 +64,7 @@ describe("scheduled ingestion handler", () => {
     claim.mockResolvedValue(false);
     expect((await POST(scheduledRequest())).status).toBe(200);
     expect(runIngestion).not.toHaveBeenCalled();
+    expect(prune).toHaveBeenCalledOnce();
     expect(release).not.toHaveBeenCalled();
   });
 
@@ -73,7 +77,16 @@ describe("scheduled ingestion handler", () => {
   it("releases the lease and propagates an ingestion error", async () => {
     runIngestion.mockRejectedValue(new Error("Ingestion failed"));
     await expect(POST(scheduledRequest())).rejects.toThrow("Ingestion failed");
+    expect(prune).toHaveBeenCalledOnce();
     expect(release).toHaveBeenCalledWith(claim.mock.calls[0]?.[0]);
+  });
+
+  it("continues ingestion when pruning fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    prune.mockRejectedValue(new Error("Pruning failed"));
+    expect((await POST(scheduledRequest())).status).toBe(200);
+    expect(log).toHaveBeenCalled();
+    expect(runIngestion).toHaveBeenCalledOnce();
   });
 
   it("rejects requests without schedule metadata and blocks Preview runs", async () => {

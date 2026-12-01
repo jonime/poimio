@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       subtitle={
         <p className="text-sm text-muted-foreground">
-          Last updated: <time dateTime="2026-11-28">28 November 2026</time>
+          Last updated: <time dateTime="2026-12-01">1 December 2026</time>
         </p>
       }
     >
@@ -47,6 +47,11 @@ export default function PrivacyPage() {
           </li>
           <li>Feed items you open, with the time of the first open.</li>
           <li>
+            A log of feedback changes, including Undo, and a log of items your feed showed you,
+            including their position and reason. Both logs are kept for 30 days and deleted with
+            your account.
+          </li>
+          <li>
             Technical information needed to deliver and secure the service, such as IP addresses,
             browser information, and request or authentication logs processed by our hosting
             providers.
@@ -66,6 +71,12 @@ export default function PrivacyPage() {
           items. Opened items are used as a weak signal for similar items, are not shown in the feed
           again, and are listed in History. Recommendations are automated, but do not make decisions
           with legal or similarly significant effects. Your feedback is not shared with other users.
+        </p>
+        <p>
+          We use these logs to measure how well recommendations work. Administrators see only
+          aggregates where every figure covers at least three users, never individual activity. If
+          there are fewer users, an administrator sees only their own usage. Shared source and item
+          records used in these aggregates are not personal data and follow their own retention.
         </p>
         <p>
           Our legal basis for account and recommendation processing is providing the service you

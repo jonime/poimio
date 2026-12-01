@@ -419,7 +419,7 @@ The email allowlist table was removed by a forward migration. `public.is_allowed
 
 ### 6.6 Later tables
 
-Click events are described in §6.10. Source discovery tables are described in §§6.11–6.13. Feed preferences and LLM usage are in §6.7 and §6.8.
+Click events are described in §6.10. Source discovery tables are described in §§6.11–6.13. Feed preferences and LLM usage are in §6.7 and §6.8; usage logs are in §§6.14–6.15.
 
 ### 6.7 `feed_preferences` (per-user)
 
@@ -488,6 +488,14 @@ The shared candidate table contains `id`, `origin` (`catalog` or future `web_sea
 
 Each run stores its `id`, `kind`, `started_at`, `lease_expires_at`, nullable `finished_at`, `status`, and a bounded JSON array of run-level failures. Administrators can select runs; only the service role can write them. `start_source_discovery_run(kind)` serializes scans with an advisory transaction lock, marks expired leases failed, and creates a 330-second lease only when no live run exists. Catalog work has a 240-second application deadline and is marked partial if unprocessed batches remain.
 
+### 6.14 `feedback_events` (per-user)
+
+An append-only log of feedback sets and clears records the user, item, action, kind, input method for sets, and timestamp. An invoker trigger logs only the signed-in owner's changes and ignores identical updates and maintenance or cascade operations without that identity. Owner-only RLS allows select and insert; direct update and delete are denied. These are best-effort telemetry, not an audit log. Account and content-item deletion cascade the log rows.
+
+### 6.15 `feed_served` (per-user)
+
+Each row records a user, page ID, item, representative, card position, reason, and served time. A page's item IDs are unique per user. Owner-only RLS allows select and insert; direct update and delete are denied. Both usage logs have time and user/item indexes. An hourly service-role cleanup removes rows older than 30 days in batches of at most 10,000 per table, independently of ingestion. Account and content-item deletion cascade these rows.
+
 ## 7. User interaction
 
 The feed is a single column of compact cards, responsive for phone and desktop. Each card shows title, source, time, thumbnail (if any), and a one-line explanation.
@@ -522,7 +530,7 @@ Swipe-to-dismiss is a common habit (e.g. in email), so a left swipe meaning "alr
 - The swipe reveals a colored background with an icon and label ("Like" / "Not interested") and only commits past a threshold (~40% of card width).
 - Horizontal swipes lock direction so vertical scrolling is never misread as a swipe.
 - Undo toast after every swipe.
-- Feedback records `via` (`button` / `swipe`), so undo rates by input method can be measured and reported.
+- Feedback events record `via` (`button` / `swipe`). The quick-clear rate is the share of sets followed immediately by a clear for the same user and item within 60 seconds; newer sets are excluded. It is a measurable proxy for Undo, reported by input method and kind.
 
 ### 7.3 Ranking updates
 
@@ -548,3 +556,7 @@ Impression tracking and weak implicit skip signals remain possible later additio
 - It needs impression tracking (which cards were visible and for how long) and would have to be simulated in the evaluation, where realistic skip behavior is hard to model.
 
 If added later, the safer variant is "skip above click": items shown above a clicked item without any interaction get a small negative weight. It requires click tracking and a log of the ordered item IDs per feed load.
+
+### 7.6 Usage metrics
+
+The admin usage page and JSON export report 30-day activity and quick-clear rates, plus liked, disliked, and first-open rates by position and reason. A serve is a successful feed result, not evidence that a card was seen. Only cards at least 24 hours old enter outcome rates; outcomes within 24 hours are attributed to the latest earlier serve of that item, including group members. Likes and dislikes that are quick-cleared do not count. First opens omit later opens. Exploration rates are descriptive, not a causal comparison, and small denominators are marked as few observations. Cross-user figures require at least three contributing users per cell, with complementary suppression and bucketed user counts; below three users the admin sees only their own usage. The final report uses a fixed cutoff and presents these as descriptive results, not proof of recommendation quality.

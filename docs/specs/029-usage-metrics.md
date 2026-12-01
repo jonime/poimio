@@ -1,6 +1,6 @@
 # 029 — Usage metrics
 
-**Status:** Approved  
+**Status:** Done (release 2 pending deployment)
 **Milestone:** Final (week 6)  
 **Depends on:** 027 (`admins`, `is_admin()`, fail-closed admin checks, 3-user minimum), 026 (`item_clicks`), 025 (`duplicate_of`), 007 (exploration), 021 (`llm_usage`)  
 **Estimate:** 11 h (release 1: about 5 h; release 2: about 6 h)
@@ -127,9 +127,9 @@ Each criterion belongs to one task. Release 1 is tasks 1–2; release 2 is tasks
 ## Tasks
 
 - [x] 1. `feedback_events` with the trigger, `feed_served`, indexes, `prune_usage_logs` in the scheduled route, privacy text, RLS tests (criterion 1).
-- [ ] 2. Log served pages from the first page and `loadMoreFeed`; production smoke check (criterion 2). **Release 1 ships here.**
-- [ ] 3. `usage_metrics` with own and cross-user modes, cell suppression, fixtures (criterion 3).
-- [ ] 4. `/admin/metrics`, JSON export, docs (criterion 4). **Release 2.**
+- [x] 2. Log served pages from the first page and `loadMoreFeed`; production smoke check (criterion 2). **Release 1 ships here.**
+- [x] 3. `usage_metrics` with own and cross-user modes, cell suppression, fixtures (criterion 3).
+- [x] 4. `/admin/metrics`, JSON export, docs (criterion 4). **Release 2.**
 
 ## Decisions
 

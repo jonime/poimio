@@ -63,6 +63,7 @@ try {
       "lib/rls.integration.test.ts",
       "lib/feedback.integration.test.ts",
       "lib/usage-logs.integration.test.ts",
+      "lib/usage-metrics.integration.test.ts",
       "lib/item-clicks.integration.test.ts",
       "lib/preferences.integration.test.ts",
       "lib/hidden-sources.integration.test.ts",

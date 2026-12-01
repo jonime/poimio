@@ -122,10 +122,15 @@ export function AdminSourcesReview({
             Review inactive catalog sources before they enter the shared feed.
           </p>
         </div>
-        <Button onClick={runCatalogScan} disabled={isPending}>
-          <ScanSearchIcon data-icon="inline-start" aria-hidden="true" />
-          {busyAction === "scan" ? "Scanning…" : "Scan catalog"}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button render={<a href="/admin/metrics" />} nativeButton={false} variant="outline">
+            Usage metrics
+          </Button>
+          <Button onClick={runCatalogScan} disabled={isPending}>
+            <ScanSearchIcon data-icon="inline-start" aria-hidden="true" />
+            {busyAction === "scan" ? "Scanning…" : "Scan catalog"}
+          </Button>
+        </div>
       </header>
 
       {latestRun && (

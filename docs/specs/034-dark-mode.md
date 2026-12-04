@@ -1,6 +1,7 @@
 # 034 — Dark mode
 
-**Status:** Approved  
+**Status:** Done
+
 **Milestone:** Final (week 6)  
 **Depends on:** 031 (theme color, manifest)  
 **Estimate:** 4 h
@@ -99,7 +100,7 @@ Show Poimio in dark colors when the system uses dark mode, and let users choose 
 - [x] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
 - [x] 2a. Anonymous landing-page theme toggle (criterion 3).
 - [x] 2b. Matching signed-in theme control (criterion 4).
-- [ ] 3. Visual pass, privacy text, docs (criterion 5).
+- [x] 3. Visual pass, privacy text, docs (criterion 5).
 
 ## Decisions
 

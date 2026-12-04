@@ -15,6 +15,8 @@ export const sessionRoutes = new Set([
   "/history",
   "/preferences/tune",
   "/preferences/sources",
+  "/preferences/account",
+  "/preferences/account/export",
   "/admin/sources",
   "/admin/metrics",
   "/admin/metrics/export",

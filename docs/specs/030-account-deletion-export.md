@@ -1,6 +1,6 @@
 # 030 — Account deletion and data export
 
-**Status:** Approved  
+**Status:** Done  
 **Milestone:** Final (weeks 6–7)  
 **Depends on:** 029 (usage logs), 027 (`admins`, admin fallback scores), 026 (`item_clicks`), 022 (`hidden_sources`), 021 (`feed_preferences`, `llm_usage`), 002 (`feedback`)  
 **Estimate:** 9 h
@@ -123,9 +123,9 @@ Each criterion belongs to one task.
 
 ## Tasks
 
-- [ ] 1. `deleteAccount` action, existence check, cookie expiry, cascade and old-session tests (criterion 1).
-- [ ] 2. Export route with keyset paging and limits; completeness guard (criterion 2).
-- [ ] 3. Account page, menu link, dialog, deleted notice, privacy text, docs (criterion 3).
+- [x] 1. `deleteAccount` action, existence check, cookie expiry, cascade and old-session tests (criterion 1).
+- [x] 2. Export route with keyset paging and limits; completeness guard (criterion 2).
+- [x] 3. Account page, menu link, dialog, deleted notice, privacy text, docs (criterion 3).
 
 ## Decisions
 

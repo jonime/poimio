@@ -56,8 +56,10 @@ beforeEach(() => {
   auth.exchangeCodeForSession.mockResolvedValue({ error: null });
 });
 
-function homePage(error?: string) {
-  return Home({ searchParams: Promise.resolve(error ? { error } : {}) });
+function homePage(error?: string, account?: string) {
+  return Home({
+    searchParams: Promise.resolve({ ...(error && { error }), ...(account && { account }) }),
+  });
 }
 
 function withAppLayout(children: ReactNode) {
@@ -75,6 +77,12 @@ function renderHome(error?: string) {
 }
 
 describe("signed-in page", () => {
+  it("renders the account-deleted notice from the home URL", async () => {
+    auth.getClaims.mockResolvedValue({ data: null, error: null });
+    const html = await renderPage(homePage(undefined, "deleted"));
+    expect(html).toContain("Your account and personal feed data were deleted from the service.");
+  });
+
   it("independently verifies identity before loading the feed", async () => {
     await renderHome();
     expect(auth.getClaims).toHaveBeenCalledExactlyOnceWith();
@@ -396,9 +404,12 @@ describe("privacy page", () => {
     expect(html).toContain("Privacy Policy");
     expect(html).toContain("Joni Mertoniemi");
     expect(html).toContain('href="mailto:privacy@poimio.cc"');
-    expect(html).toContain(
-      "We keep your account, feedback, and item opens until you request deletion.",
-    );
+    expect(html).toContain("You can delete your account at any time");
+    expect(html).toContain('href="/preferences/account"');
+    expect(html).toContain("Supabase currently documents hosted log retention");
+    expect(html).toContain("one day on Free, seven days on Pro");
+    expect(html).toContain("https://myaccount.google.com/connections");
+    expect(html).toContain("download a copy of the data stored for your account");
     expect(html).toContain("OpenAI");
     expect(html).toContain("Supabase");
     expect(html).toContain("Vercel");

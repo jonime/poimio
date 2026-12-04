@@ -329,6 +329,8 @@ Rules:
 - Only authenticated users can read `sources.description` and `sources.description_generated_at`. The service-role script saves reviewed descriptions. Anonymous source access is limited to `id` and `name`.
 - Any verified Google user can use the app; no invitation or email provisioning is required.
 - App pages verify identity with `getClaims()`; RLS and database functions remain the authorization boundary. Google OAuth must be published to Production for sign-in beyond Google's configured test users.
+- Account deletion and export independently verify the current user with `getUser()` before the service-role delete or the first data read. The export uses the user's own client, an explicit field allowlist, keyset pages of 1,000, a 20-second deadline, and a 4 MB serialized-body limit; it fails rather than returning a partial file and never uses the service role. Deletion hard-deletes the authorized auth user, so database cascades remove all per-user rows. If the delete response is unclear, the action checks that same authorized ID before reporting success or failure. A committed delete signs out locally even when `/logout` fails, expiring every auth cookie chunk before redirecting.
+- A valid access token issued before deletion can remain usable until JWT expiry. It can still read shared authenticated content, but `getUser()` and refresh fail. Inserts into per-user tables cannot recreate rows because their foreign key to `auth.users` no longer exists. The old-token window is documented rather than shortened by a request-time token revocation mechanism.
 - Feed and scoring functions read the user from `auth.uid()` internally and never accept a `user_id` parameter; they run as `SECURITY INVOKER`.
 - `hidden_sources` and `hide_source_of_item` are owner-scoped per-user surfaces. Anonymous clients have no table or function access, and hiding an item never writes feedback for it.
 - Views are created with `security_invoker = true`.
@@ -340,6 +342,8 @@ Rules:
 ## 6. Data model
 
 Tables are added by the spec that first needs them. Shared tables are writable only with the service role; reads require authentication except for the explicitly public source/content metadata in §5.1. Spec 008 adds no table: its twelve-card guest preview reads the existing tables through an anonymous client and caches the result for thirty-minute revalidation.
+
+Every per-user table references `auth.users(id)` with `on delete cascade`. The account-export integration guard catalogs public base and partitioned tables with a `user_id` column or any foreign key to `auth.users` and requires each one either to have an export key or an explicit, documented exclusion; it also requires every auth-user foreign key to cascade. The guard covers direct public-table ownership only. Indirect ownership, storage, other schemas, provider data, audit logs, and backups remain review items when those surfaces change.
 
 ### 6.1 `sources` (shared)
 

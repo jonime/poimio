@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       subtitle={
         <p className="text-sm text-muted-foreground">
-          Last updated: <time dateTime="2026-12-01">1 December 2026</time>
+          Last updated: <time dateTime="2026-12-04">4 December 2026</time>
         </p>
       }
     >
@@ -131,7 +131,9 @@ export default function PrivacyPage() {
           for the shared pool. Other users&apos; likes are used only when at least three users can
           be scored; before that, only the scanning administrator&apos;s own likes are used. Only
           coarse aggregate scores are stored, and those scores are visible to administrators.
-          Candidates contain no personal data and are kept until deleted.
+          Candidates contain no personal data and are kept until deleted. Source-discovery scores
+          computed before an account is deleted may continue to reflect an administrator&apos;s
+          likes in aggregate form, without a user ID.
         </p>
       </section>
 
@@ -146,26 +148,43 @@ export default function PrivacyPage() {
       <section aria-labelledby="retention">
         <h2 id="retention">Retention and deletion</h2>
         <p>
-          We keep your account, feedback, and item opens until you request deletion. To request
-          deletion, email {privacyEmail}, preferably from the address associated with your account.
-          We may need to verify your identity before acting. Account deletion also removes the
-          associated feedback and item-open history from the active database. Provider logs and
-          backup copies may remain for their applicable retention periods or where legally required;
-          deletion is not a promise of immediate removal from all backups. Public feed content is
-          not deleted with your account.
+          You can delete your account at any time on the{" "}
+          <a href="/preferences/account">Account page</a>. This immediately removes your account and
+          the personal data stored for your feed: feedback, preferences, hidden sources, item opens,
+          usage logs, and LLM usage records. Your existing source and feed content is not deleted.
+        </p>
+        <p>
+          Authentication audit logs, provider logs, and backups follow their own retention. Supabase
+          Auth records authentication events in hosted log storage and can also store them in its
+          database. Supabase currently documents hosted log retention as one day on Free, seven days
+          on Pro, 28 days on Team, and 90 days on Enterprise. See{" "}
+          <a href="https://supabase.com/docs/guides/observability/logs">Supabase log retention</a>{" "}
+          and{" "}
+          <a href="https://supabase.com/docs/guides/auth/audit-logs">Supabase Auth audit logs</a>.
+          Deletion is not a promise of immediate removal from provider logs or backups.
+        </p>
+        <p>
+          You can still email <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a> to request
+          deletion or help with your account. We may need to verify your identity before acting.
+        </p>
+        <p>
+          Deleting Poimio does not revoke the Google sign-in permission. Do that separately in{" "}
+          <a href="https://myaccount.google.com/connections">Google third-party connections</a>.
         </p>
       </section>
 
       <section aria-labelledby="rights">
         <h2 id="rights">Your rights</h2>
         <p>
-          Where applicable under data-protection law, you may request access, correction, deletion,
-          restriction, or a portable copy of your personal information, and object to processing
-          based on legitimate interests. Contact{" "}
-          <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a> to exercise these rights. You may
-          also lodge a complaint with your local data-protection authority. Removing Poimio from
-          your Google account connections revokes Google access, but does not by itself delete
-          information already stored in Poimio.
+          You can download a copy of the data stored for your account on the{" "}
+          <a href="/preferences/account">Account page</a>. Other personal data, including provider
+          logs or information outside that export, can be requested by email. Where applicable under
+          data-protection law, you may request access, correction, deletion, restriction, or a
+          portable copy of your personal information, and object to processing based on legitimate
+          interests. Contact <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a> to exercise these
+          rights. You may also lodge a complaint with your local data-protection authority. Removing
+          Poimio from your Google account connections revokes Google access, but deleting Poimio
+          from your Google connections does not itself delete information already stored in Poimio.
         </p>
       </section>
 

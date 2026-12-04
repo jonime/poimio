@@ -45,13 +45,22 @@ vi.mock("@/components/ui/dropdown-menu", async () => {
       value: string;
       onValueChange: (value: string) => void;
     }) => React.createElement(RadioContext.Provider, { value: { value, onValueChange } }, children),
-    DropdownMenuRadioItem: ({ children, value }: { children: React.ReactNode; value: string }) => {
+    DropdownMenuRadioItem: ({
+      children,
+      value,
+      "aria-label": label,
+    }: {
+      children: React.ReactNode;
+      value: string;
+      "aria-label": string;
+    }) => {
       const group = React.useContext(RadioContext);
       return React.createElement(
         "button",
         {
           type: "button",
           role: "menuitemradio",
+          "aria-label": label,
           "aria-checked": group.value === value,
           onClick: () => group.onValueChange(value),
         },
@@ -141,7 +150,11 @@ it("submits the hidden sign-out form from the Log out item", async () => {
 
 it("shows the three theme options with System selected by default", () => {
   const items = [...container.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
-  expect(items.map((item) => item.textContent)).toEqual(["Light", "Dark", "System"]);
+  expect(items.map((item) => item.getAttribute("aria-label"))).toEqual([
+    "Light theme",
+    "Dark theme",
+    "System theme",
+  ]);
   expect(items.map((item) => item.getAttribute("aria-checked"))).toEqual([
     "false",
     "false",
@@ -154,16 +167,18 @@ it.each(["light", "dark", "system"])('reads the saved "%s" choice', async (choic
   await act(async () => root?.render(null));
   await act(async () => root?.render(createElement(UserMenu, { displayName: "Joni" })));
   const checked = container.querySelector('[role="menuitemradio"][aria-checked="true"]');
-  expect(checked?.textContent?.toLowerCase()).toBe(choice);
+  expect(checked?.getAttribute("aria-label")?.toLowerCase()).toBe(`${choice} theme`);
 });
 
 it("defaults to System for an invalid saved choice", async () => {
   (dom.window as unknown as Window).localStorage.setItem("poimio-theme", "invalid");
   await act(async () => root?.render(null));
   await act(async () => root?.render(createElement(UserMenu, { displayName: "Joni" })));
-  expect(container.querySelector('[role="menuitemradio"][aria-checked="true"]')?.textContent).toBe(
-    "System",
-  );
+  expect(
+    container
+      .querySelector('[role="menuitemradio"][aria-checked="true"]')
+      ?.getAttribute("aria-label"),
+  ).toBe("System theme");
 });
 
 it("defaults to System when storage is unavailable", async () => {
@@ -174,16 +189,18 @@ it("defaults to System when storage is unavailable", async () => {
   });
   await act(async () => root?.render(null));
   await act(async () => root?.render(createElement(UserMenu, { displayName: "Joni" })));
-  expect(container.querySelector('[role="menuitemradio"][aria-checked="true"]')?.textContent).toBe(
-    "System",
-  );
+  expect(
+    container
+      .querySelector('[role="menuitemradio"][aria-checked="true"]')
+      ?.getAttribute("aria-label"),
+  ).toBe("System theme");
 });
 
 it.each(["Light", "Dark", "System"])("selects %s and calls the theme setter", async (choice) => {
   const setter = vi.fn();
   (dom.window as unknown as Window).__poimioSetTheme = setter;
   const item = [...container.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(
-    (radio) => radio.textContent === choice,
+    (radio) => radio.getAttribute("aria-label") === `${choice} theme`,
   );
   assert(item, "Theme item must exist");
   await act(async () => item.click());

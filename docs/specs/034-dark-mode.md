@@ -21,7 +21,7 @@ Show Poimio in dark colors when the system uses dark mode, and let users choose 
 ## In scope
 
 - An inline theme script in `<head>`, `color-scheme`, and per-mode theme color.
-- A Light / Dark / System choice in the user menu, stored in the browser.
+- A Light / Dark / System icon toggle in the user menu, stored in the browser.
 - An icon toggle for the same choices on the anonymous landing page.
 - A white single-color version of both logos in dark mode.
 - A visual pass over every page in both modes.
@@ -54,7 +54,7 @@ Show Poimio in dark colors when the system uses dark mode, and let users choose 
 
 **Menu** (`components/user-menu.tsx`)
 
-- A "Theme" group with `DropdownMenuRadioGroup` and three `DropdownMenuRadioItem`s: Light, Dark, System, with System as the default.
+- A "Theme" group with the same Light, Dark, and System icons as the landing page. In the menu, these use `DropdownMenuRadioGroup` and `DropdownMenuRadioItem` so the existing menu keyboard navigation remains available.
 - Selecting one calls `window.__poimioSetTheme` and updates the checked item; the menu reads the stored choice on mount.
 - `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, and `DropdownMenuLabel` are added to `components/ui/dropdown-menu.tsx` from the shadcn `base-nova` source. The change is previewed with `pnpm dlx shadcn@latest add dropdown-menu --diff` and merged by hand, without `--overwrite`.
 
@@ -84,18 +84,22 @@ Show Poimio in dark colors when the system uses dark mode, and let users choose 
 3. **Task 2a — anonymous theme control**
    1. Component tests cover the three labeled choices, the default and stored selection, and selecting a choice. The toggle works with keyboard input and persists the choice through the existing theme setter.
    2. The toggle is visible and usable on the anonymous landing page at desktop and phone widths.
-4. **Task 3 — visual pass, privacy, and docs**
+4. **Task 2b — matching signed-in theme control**
+   1. The user menu displays the same icon choices, selection, and browser preference as the landing page; component tests cover the choices and selection.
+   2. The menu choices are accessible with the keyboard and preserve existing menu navigation.
+5. **Task 3 — visual pass, privacy, and docs**
    1. The visual pass is done in both modes at both widths. Fixes use semantic tokens. Screenshots of the feed, the onboarding card, and the related list in dark mode are attached to the AI log entry.
    2. The privacy page includes the text above.
    3. design.md §7 (theme) is updated; plan.md §7.1 marks the spec; the AI log entry follows AGENTS.md (the agent asks the user to confirm the model first).
-5. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
+6. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
 
 ## Tasks
 
 - [x] 1. Theme script, `color-scheme`, theme color, single-color dark logos (criterion 1).
 - [x] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
 - [x] 2a. Anonymous landing-page theme toggle (criterion 3).
-- [ ] 3. Visual pass, privacy text, docs (criterion 4).
+- [x] 2b. Matching signed-in theme control (criterion 4).
+- [ ] 3. Visual pass, privacy text, docs (criterion 5).
 
 ## Decisions
 

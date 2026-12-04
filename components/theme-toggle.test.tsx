@@ -5,7 +5,7 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { themeScript } from "@/app/theme-script";
-import { GuestThemeToggle } from "./guest-theme-toggle";
+import { ThemeToggle } from "./theme-toggle";
 
 let dom: JSDOM;
 let container: HTMLElement;
@@ -47,7 +47,7 @@ async function render(stored?: string) {
     document: view.document,
     localStorage: view.localStorage,
   });
-  await act(async () => root.render(createElement(GuestThemeToggle)));
+  await act(async () => root.render(createElement(ThemeToggle)));
 }
 
 it("offers labeled choices and selects System by default", async () => {

@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { logFeedServed } from "@/lib/feed-served";
@@ -20,7 +21,6 @@ import { RefreshFeedButton } from "../feed/refresh-feed-button";
 import { LocalSignInDialog } from "../login/local-sign-in-dialog";
 import { SignInButton } from "../login/sign-in-button";
 import { AccountDeletedNotice } from "./account-deleted-notice";
-import { GuestThemeToggle } from "./guest-theme-toggle";
 import HomeLoading from "./home-loading";
 import { OnboardingCard } from "./onboarding-card";
 
@@ -111,7 +111,7 @@ async function HomeContent({
     return (
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8 sm:py-12">
         <div className="flex justify-end">
-          <GuestThemeToggle />
+          <ThemeToggle />
         </div>
         <AccountDeletedNotice show={params.account === "deleted"} />
         <script

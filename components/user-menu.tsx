@@ -8,9 +8,9 @@ import {
   UserRoundIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { signOut } from "@/app/auth/actions";
-import type { ThemeChoice } from "@/app/theme-script";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -19,8 +19,6 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuLinkItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -33,14 +31,6 @@ export function UserMenu({
 }) {
   const firstName = displayName?.trim().split(/\s+/)[0];
   const signOutFormRef = useRef<HTMLFormElement | null>(null);
-  const [theme, setTheme] = useState<ThemeChoice>("system");
-
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem("poimio-theme");
-      if (stored === "light" || stored === "dark" || stored === "system") setTheme(stored);
-    } catch {}
-  }, []);
 
   return (
     <>
@@ -78,17 +68,7 @@ export function UserMenu({
           </DropdownMenuGroup>
           <DropdownMenuGroup>
             <DropdownMenuLabel>Theme</DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={theme}
-              onValueChange={(choice: ThemeChoice) => {
-                setTheme(choice);
-                window.__poimioSetTheme(choice);
-              }}
-            >
-              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
+            <ThemeToggle inMenu />
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -202,7 +202,9 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("usage logs", () => {
     expect((await a.from("feed_served").insert(served())).error).toBeNull();
     expect((await anonymous.rpc("prune_usage_logs")).error).not.toBeNull();
     expect((await a.rpc("prune_usage_logs")).error).not.toBeNull();
-    expect((await service.rpc("prune_usage_logs")).error).toBeNull();
+    // The full batch runs over direct SQL: PostgREST enforces an 8 s statement timeout that
+    // shared CI runners occasionally exceed. The service-role RPC path is covered below.
+    sql("select public.prune_usage_logs()");
     for (const table of ["feedback_events", "feed_served"]) {
       const result = await service
         .from(table)

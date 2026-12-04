@@ -436,7 +436,9 @@ describe("guest home", () => {
   it("offers Google as the only sign-in method outside local development", async () => {
     const html = await renderHome();
     expect(html).toContain("Sign in with Google");
-    expect(html.match(/<button/g)).toHaveLength(2);
+    expect(html.match(/Sign in with Google/g)).toHaveLength(2);
+    expect(html).not.toContain("Local sign-in");
+    expect(html).toContain('aria-label="Theme"');
     expect(html).not.toContain('type="password"');
   });
 
@@ -448,7 +450,7 @@ describe("guest home", () => {
       const html = await renderHome();
       expect(html).toContain("Sign in with Google");
       expect(html).toContain("Local sign-in");
-      expect(html.match(/<button/g)).toHaveLength(3);
+      expect(html.match(/Sign in with Google/g)).toHaveLength(2);
     },
   );
 
@@ -473,7 +475,8 @@ describe("guest home", () => {
     const html = await renderHome();
     expect(html).toContain("Sign in with Google");
     expect(html).not.toContain('type="password"');
-    expect(html.match(/<button/g)).toHaveLength(2);
+    expect(html.match(/Sign in with Google/g)).toHaveLength(2);
+    expect(html).not.toContain("Local sign-in");
   });
 
   it("displays a generic callback error rather than provider details", async () => {

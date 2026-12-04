@@ -10,12 +10,14 @@ import {
 import Link from "next/link";
 import { useRef } from "react";
 import { signOut } from "@/app/auth/actions";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -63,6 +65,10 @@ export function UserMenu({
               <LogOutIcon data-icon="inline-start" aria-hidden="true" />
               Log out
             </DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Theme</DropdownMenuLabel>
+            <ThemeToggle inMenu />
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>

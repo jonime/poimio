@@ -184,7 +184,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [031](specs/031-installable-app.md)                 | Installable app: web manifest and icons, no service worker                                      | 6    | Draft                            |
 | [032](specs/032-onboarding-topics.md)               | Onboarding: topic picks on the feed become saved preferences (no LLM)                           | 6    | Done                             |
 | [033](specs/033-more-like-this.md)                  | "More like this": similar items under a card, across languages                                  | 6    | Done                             |
-| [034](specs/034-dark-mode.md)                       | Dark mode: system setting plus a Light/Dark/System choice                                       | 6    | Draft                            |
+| [034](specs/034-dark-mode.md)                       | Dark mode: system setting plus a Light/Dark/System choice                                       | 6    | Done                             |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 

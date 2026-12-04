@@ -15,3 +15,15 @@ it("describes the aggregate scoring and admin fallback used by catalog discovery
   expect(text).toContain("Candidates contain no personal data");
   dom.window.close();
 });
+
+it("explains where the theme choice is stored", async () => {
+  const stream = await renderToReadableStream(PrivacyPage());
+  await stream.allReady;
+  const dom = new JSDOM(await new Response(stream).text());
+  const text = dom.window.document.body.textContent ?? "";
+
+  expect(text).toContain(
+    "Your theme choice (Light, Dark, or System) is stored in your browser's local storage and is not sent to Poimio.",
+  );
+  dom.window.close();
+});

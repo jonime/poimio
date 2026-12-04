@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { logFeedServed } from "@/lib/feed-served";
@@ -109,6 +110,9 @@ async function HomeContent({
     }
     return (
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8 sm:py-12">
+        <div className="flex justify-end">
+          <ThemeToggle />
+        </div>
         <AccountDeletedNotice show={params.account === "deleted"} />
         <script
           type="application/ld+json"
@@ -122,7 +126,7 @@ async function HomeContent({
             width={2172}
             height={724}
             priority
-            className="h-auto w-44"
+            className="theme-logo h-auto w-44"
           />
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Poimio, your {productTerm}

@@ -1,13 +1,14 @@
 # 034 — Dark mode
 
-**Status:** Approved  
+**Status:** Done
+
 **Milestone:** Final (week 6)  
 **Depends on:** 031 (theme color, manifest)  
 **Estimate:** 4 h
 
 ## Goal
 
-Show Poimio in dark colors when the system uses dark mode, and let signed-in users choose Light, Dark, or System from the user menu. The theme applies before the first paint, so pages never flash. No new dependency.
+Show Poimio in dark colors when the system uses dark mode, and let users choose Light, Dark, or System from the user menu or anonymous landing page. The theme applies before the first paint, so pages never flash. No new dependency.
 
 ## Context
 
@@ -21,15 +22,16 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 ## In scope
 
 - An inline theme script in `<head>`, `color-scheme`, and per-mode theme color.
-- A Light / Dark / System choice in the user menu, stored in the browser.
-- A white outline for both logos in dark mode.
+- A Light / Dark / System icon toggle in the user menu, stored in the browser.
+- An icon toggle for the same choices on the anonymous landing page.
+- A white single-color version of both logos in dark mode.
 - A visual pass over every page in both modes.
 
 ## Out of scope
 
 - New dark-mode logo files.
 - Storing the theme per account or on the server.
-- A theme choice for signed-out visitors (they follow the system setting).
+- Theme controls on signed-out pages other than the landing page.
 - Changing the light theme or the dark token values, except where the visual pass finds unreadable contrast.
 
 ## Design notes
@@ -49,11 +51,11 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 **CSS**
 
 - `:root { color-scheme: light; }` and `.dark { color-scheme: dark; }`, so scrollbars and form controls match.
-- Dark logos: in dark mode both logo images get a thin white outline with stacked `drop-shadow(0 0 1px white)` filters (a utility class in `app/globals.css`, applied only under `.dark`). The image files stay the same. If the visual pass finds the outline poor, the fallback is a small light rounded background behind the logo, still with the same file.
+- Dark logos: in dark mode both logo images render in white with a CSS filter (a utility class in `app/globals.css`, applied only under `.dark`). The image files stay the same.
 
 **Menu** (`components/user-menu.tsx`)
 
-- A "Theme" group with `DropdownMenuRadioGroup` and three `DropdownMenuRadioItem`s: Light, Dark, System, with System as the default.
+- A "Theme" group with the same Light, Dark, and System icons as the landing page. In the menu, these use `DropdownMenuRadioGroup` and `DropdownMenuRadioItem` so the existing menu keyboard navigation remains available.
 - Selecting one calls `window.__poimioSetTheme` and updates the checked item; the menu reads the stored choice on mount.
 - `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, and `DropdownMenuLabel` are added to `components/ui/dropdown-menu.tsx` from the shadcn `base-nova` source. The change is previewed with `pnpm dlx shadcn@latest add dropdown-menu --diff` and merged by hand, without `--overwrite`.
 
@@ -61,6 +63,10 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 
 - Every page in both modes on desktop and phone widths: the guest home, feed (cards, exploration and preference reasons, "Also covered by", onboarding card, related list), Liked, History, Tune feed, Sources, Account, the admin pages, About, Contact, Privacy, the login page, toasts, menus, dialogs, swipe backgrounds, and skeletons.
 - Any text or control that is hard to read is fixed with semantic tokens, never raw colors or manual `dark:` color overrides.
+
+**Anonymous landing page**
+
+- A visible icon toggle offers Light, Dark, and System, with accessible labels and the same browser preference as the user menu. The selected choice cannot be deselected.
 
 **Privacy page**
 
@@ -71,28 +77,38 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 1. **Task 1 — theme script, CSS, and logos**
    1. Unit tests for the script logic (as a pure function): stored values, invalid and missing values, unavailable storage, system resolution, class toggling, theme-color update, and the media-query listener only for `system`.
    2. `pnpm build` passes and the privacy page stays a static shell. In a production-mode local server with the system set to dark, there is no light flash on load (checked with a throttled reload or a Playwright screenshot at first paint), and the `theme-color` meta matches the mode.
-   3. The logos have the white outline only in dark mode; the visual check of both logos is recorded with screenshots (and the fallback applied if needed).
+   3. The logos render in white only in dark mode; the visual check of both logos is recorded with screenshots.
+      [Wordmark: dark](screenshots/034/wordmark-dark.png), [light](screenshots/034/wordmark-light.png); [header: dark](screenshots/034/header-dark.png), [light](screenshots/034/header-light.png).
 2. **Task 2 — menu**
    1. Component tests: the three radio items, System as the default, the checked state from storage, and selection calling the setter. Keyboard access as for other menu items.
    2. The `dropdown-menu.tsx` change keeps the existing exports and behavior; existing menu tests pass.
-3. **Task 3 — visual pass, privacy, and docs**
+3. **Task 2a — anonymous theme control**
+   1. Component tests cover the three labeled choices, the default and stored selection, and selecting a choice. The toggle works with keyboard input and persists the choice through the existing theme setter.
+   2. The toggle is visible and usable on the anonymous landing page at desktop and phone widths.
+4. **Task 2b — matching signed-in theme control**
+   1. The user menu displays the same icon choices, selection, and browser preference as the landing page; component tests cover the choices and selection.
+   2. The menu choices are accessible with the keyboard and preserve existing menu navigation.
+5. **Task 3 — visual pass, privacy, and docs**
    1. The visual pass is done in both modes at both widths. Fixes use semantic tokens. Screenshots of the feed, the onboarding card, and the related list in dark mode are attached to the AI log entry.
    2. The privacy page includes the text above.
    3. design.md §7 (theme) is updated; plan.md §7.1 marks the spec; the AI log entry follows AGENTS.md (the agent asks the user to confirm the model first).
-4. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
+6. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
 
 ## Tasks
 
-- [ ] 1. Theme script, `color-scheme`, theme color, logo outline (criterion 1).
-- [ ] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
-- [ ] 3. Visual pass, privacy text, docs (criterion 3).
+- [x] 1. Theme script, `color-scheme`, theme color, single-color dark logos (criterion 1).
+- [x] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
+- [x] 2a. Anonymous landing-page theme toggle (criterion 3).
+- [x] 2b. Matching signed-in theme control (criterion 4).
+- [x] 3. Visual pass, privacy text, docs (criterion 5).
 
 ## Decisions
 
 - An inline script instead of `next-themes`: about 20 lines, no new dependency, and it keeps the root layout static.
 - The choice is stored in `localStorage`, per browser, not per account: it is a display preference and needs no server data.
+- A saved browser choice remains active after sign-out; without a saved choice, the system setting applies.
 - The existing class-based `dark` variant and tokens are kept; only the class is applied now.
-- Logos get a CSS outline in dark mode instead of new files, so there is one logo to maintain.
+- Logos render in white in dark mode instead of using new files, so there is one logo to maintain.
 
 ## Open questions
 

@@ -20,7 +20,7 @@ export function AppHeader({
           aria-label="Poimio home"
           className="flex shrink-0 items-center gap-2 font-medium"
         >
-          <Image src="/icon.png" alt="" width={1254} height={1254} className="size-7" />
+          <Image src="/icon.png" alt="" width={1254} height={1254} className="theme-logo size-7" />
           <span className="hidden sm:inline">Poimio</span>
         </Link>
         <AppNav guest={guest} />

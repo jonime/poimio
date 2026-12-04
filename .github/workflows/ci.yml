@@ -97,6 +97,14 @@ jobs:
       - name: Run integration tests
         run: pnpm test:integration
 
+      - name: Collect database diagnostics
+        if: failure()
+        run: |
+          db=$(docker ps --filter name=supabase_db_ --format '{{.Names}}' | head -n 1)
+          docker logs --tail 150 "$db" 2>&1 || true
+          docker exec "$db" psql -U postgres -c "select relname, n_live_tup, n_dead_tup, last_autovacuum, last_autoanalyze from pg_stat_user_tables where relname in ('feedback_events','feed_served')" || true
+          docker exec "$db" psql -U postgres -c "select pid, state, wait_event_type, wait_event, left(query, 80) as query from pg_stat_activity where datname = 'postgres' and pid <> pg_backend_pid()" || true
+
   production-ci-gate:
     name: Production CI gate
     needs: [checks, integration]

@@ -1,6 +1,6 @@
 # 030 — Account deletion and data export
 
-**Status:** Draft  
+**Status:** Approved  
 **Milestone:** Final (weeks 6–7)  
 **Depends on:** 029 (usage logs), 027 (`admins`, admin fallback scores), 026 (`item_clicks`), 022 (`hidden_sources`), 021 (`feed_preferences`, `llm_usage`), 002 (`feedback`)  
 **Estimate:** 9 h

@@ -181,12 +181,9 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [028](specs/028-trending-stories.md)                | Trending stories from 3+ publishers (embeddings only)                                           | 6    | Cut: too few qualifying stories in data check |
 | [029](specs/029-usage-metrics.md)                   | Usage metrics: feedback and served logs, admin aggregates, JSON export                          | 6    | Done |
 | [030](specs/030-account-deletion-export.md)         | Account page: JSON data export and immediate account deletion                                   | 6–7  | Done                             |
+| [031](specs/031-installable-app.md)                 | Installable app: web manifest and icons, no service worker                                      | 6    | Draft                            |
 
-**Planned, not yet drafted** (in order)
-
-| Spec      | Content                                                                      | Week |
-| --------- | ---------------------------------------------------------------------------- | ---- |
-| next free | Polish: keyboard shortcuts, installable app (PWA), guest cache (008 task 6)  | 6–7  |
+**Planned, not yet drafted:** none. Keyboard shortcuts were considered and dropped; the guest preview cache (spec 008 task 6) awaits a production timing check.
 
 ## 8. Risks
 

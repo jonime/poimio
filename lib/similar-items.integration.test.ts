@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { parseSupabaseQueryResult } from "../test/supabase-query-result.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
 const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:55321";
@@ -299,10 +300,8 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("get_similar_items", () => 
       ],
       { encoding: "utf8" },
     );
-    const parsed = JSON.parse(result.slice(result.indexOf("{"))) as {
-      rows: Record<string, boolean>[];
-    };
-    expect(Object.values(parsed.rows[0] ?? {})).toEqual([true, true, true, true, true]);
+    const [row] = parseSupabaseQueryResult(result).rows as Record<string, boolean>[];
+    expect(Object.values(row ?? {})).toEqual([true, true, true, true, true]);
     const guard = spawnSync(
       "supabase",
       ["db", "query", `select * from public.get_similar_items('${id("anchor")}')`],

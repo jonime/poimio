@@ -30,7 +30,7 @@ export function ThemeToggle({ inMenu = false }: { inMenu?: boolean }) {
 
   if (inMenu) {
     return (
-      <DropdownMenuRadioGroup value={theme} onValueChange={chooseTheme} className="flex w-fit">
+      <DropdownMenuRadioGroup value={theme} onValueChange={chooseTheme} className="flex w-full">
         {choices.map(({ value, label, icon: Icon }) => (
           <DropdownMenuRadioItem
             key={value}
@@ -42,7 +42,7 @@ export function ThemeToggle({ inMenu = false }: { inMenu?: boolean }) {
               variant: "outline",
               size: "sm",
               className:
-                "rounded-none border-l-0 px-2 py-0 first:rounded-l-lg first:border-l last:rounded-r-lg aria-checked:bg-muted [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden",
+                "flex-1 rounded-none border-l-0 px-2 py-0 first:rounded-l-lg first:border-l last:rounded-r-lg aria-checked:bg-muted [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden",
             })}
           >
             <Icon aria-hidden="true" />

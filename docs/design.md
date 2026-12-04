@@ -147,6 +147,8 @@ Limitations: the validation window was used for selection, so these numbers are 
 
 With no eligible positive signals, the feed round-robins sources, newest first within each source. Candidates with similarity at least $\theta = 0.4$ to any eligible _Not interested_ item or `less` preference follow all other candidates, with source round-robin within each group. Explanations say "Recent from source". Personalization starts after the first eligible like or `more` preference; clicks alone do not start it. The closest positive signal is the explanation; a tie prefers a like over a preference over a click. MMR and exploration still require eligible likes, so a preference-only or click-only feed has no exploration slots.
 
+Onboarding topics ([spec 032](specs/032-onboarding-topics.md)) are a cold-start aid. A signed-in feed can offer up to eight fixed topics whose embeddings are committed in advance. Saving 1–5 picks inserts them as ordinary eligible `more` preferences and does not call an LLM. `has_positive_signal()` uses the same eligibility rule as the scorer: an eligible like, including one older than the candidate windows, or an eligible `more` preference. Clicks, `less` preferences, stale models, and another user's rows do not count. The card is shown only when that check is false and the session dismissal cookie is absent; a failed check omits the card.
+
 ### 2.4 Baselines (evaluation only)
 
 - **Average vector:** rank by similarity to the mean embedding of liked items.
@@ -503,6 +505,8 @@ Each row records a user, page ID, item, representative, card position, reason, a
 ## 7. User interaction
 
 The feed is a single column of compact cards, responsive for phone and desktop. Each card shows title, source, time, thumbnail (if any), and a one-line explanation.
+
+A cold-start feed shows an onboarding card above the list when `has_positive_signal()` is false and `poimio_onboarding_dismissed` is not set. The user picks 1–5 topics or chooses **Not now**. Saving rerenders the feed once without the card. **Not now** sets a host-only session cookie and hides the card until a new browser session.
 
 ### 7.1 Actions
 

@@ -29,6 +29,8 @@
     "eval:replay": "node --env-file=.env.local scripts/evaluation-replay.mts",
     "eval:tune": "node --env-file=.env.local scripts/evaluation-tune.mts",
     "eval:preferences": "node --env-file=.env.local scripts/evaluation-preferences.mts",
+    "onboarding:embed": "node --env-file-if-exists=.env.local scripts/onboarding-embed.mts",
+    "onboarding:check": "node --env-file=.env.local scripts/onboarding-check.mts",
     "eval:story-groups": "node scripts/evaluation-story-groups.mts",
     "eval:freeze": "node scripts/freeze-evaluation.mts",
     "lint": "biome check .",

@@ -11,7 +11,7 @@ import { PasswordSignInForm } from "../login/password-sign-in-form";
 import { signInWithPassword, signOut } from "./actions";
 import { GET } from "./callback/route";
 
-const { auth, createClient, rpc, usePathname, logFeedServed } = vi.hoisted(() => ({
+const { auth, createClient, rpc, usePathname, logFeedServed, cookies } = vi.hoisted(() => ({
   auth: {
     getClaims: vi.fn(),
     signInWithPassword: vi.fn(),
@@ -22,6 +22,7 @@ const { auth, createClient, rpc, usePathname, logFeedServed } = vi.hoisted(() =>
   createClient: vi.fn(),
   usePathname: vi.fn(),
   logFeedServed: vi.fn(),
+  cookies: vi.fn(),
 }));
 
 vi.mock("../../lib/supabase/server", () => ({ createClient }));
@@ -29,6 +30,7 @@ vi.mock("../../lib/feed-served", () => ({ logFeedServed }));
 vi.mock("../feed/guest-preview", () => ({
   GuestPreview: vi.fn(() => createElement("div", null, "Public preview cards")),
 }));
+vi.mock("next/headers", () => ({ cookies }));
 vi.mock("next/navigation", () => ({
   redirect: (destination: string): never => {
     throw new Error(`REDIRECT:${destination}`);
@@ -47,6 +49,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   usePathname.mockReturnValue("/");
   createClient.mockResolvedValue({ auth, rpc });
+  cookies.mockResolvedValue({ get: () => undefined });
   auth.getClaims.mockResolvedValue(verifiedClaims);
   auth.signOut.mockResolvedValue({ error: null });
   auth.signInWithPassword.mockResolvedValue({ error: null });
@@ -161,7 +164,8 @@ describe("signed-in page", () => {
 
     const html = await renderHome();
 
-    expect(rpc).toHaveBeenCalledExactlyOnceWith("get_feed", { p_limit: 30 });
+    expect(rpc).toHaveBeenCalledWith("get_feed", { p_limit: 30 });
+    expect(rpc).toHaveBeenCalledWith("has_positive_signal");
     expect(logFeedServed).toHaveBeenCalledExactlyOnceWith(
       { auth, rpc },
       expect.arrayContaining([expect.objectContaining({ id: "item-1" })]),
@@ -180,6 +184,90 @@ describe("signed-in page", () => {
     expect(html).toContain('referrerPolicy="no-referrer"');
     expect(html).toContain('action="/" method="get"');
     expect(html).toContain("Refresh feed");
+  });
+
+  it("shows the topic card only for a cold-start feed without a dismissal cookie", async () => {
+    rpc.mockImplementation((name: string) =>
+      Promise.resolve(
+        name === "has_positive_signal"
+          ? { data: false, error: null }
+          : {
+              data: [
+                {
+                  id: "item-1",
+                  url: "https://publisher.example/story",
+                  title: "A useful article",
+                  summary: "A short summary",
+                  summary_origin: "feed",
+                  type: "article",
+                  language: "en",
+                  thumbnail_url: null,
+                  published_at: new Date().toISOString(),
+                  source_name: "Example News",
+                  score: 0.1,
+                  reason: "recent",
+                  because_item_id: null,
+                  because_title: null,
+                },
+              ],
+              error: null,
+            },
+      ),
+    );
+    const cold = await renderHome();
+    expect(cold).toContain("What are you interested in?");
+    expect(cold).toContain("A useful article");
+    expect(logFeedServed).toHaveBeenCalledOnce();
+
+    logFeedServed.mockClear();
+    rpc.mockImplementation((name: string) =>
+      Promise.resolve(
+        name === "has_positive_signal" ? { data: true, error: null } : { data: [], error: null },
+      ),
+    );
+    const personal = await renderHome();
+    expect(personal).not.toContain("What are you interested in?");
+    expect(logFeedServed).toHaveBeenCalledOnce();
+
+    logFeedServed.mockClear();
+    cookies.mockResolvedValue({ get: () => ({ value: "1" }) });
+    rpc.mockImplementation((name: string) =>
+      Promise.resolve(
+        name === "has_positive_signal" ? { data: false, error: null } : { data: [], error: null },
+      ),
+    );
+    expect(await renderHome()).not.toContain("What are you interested in?");
+
+    rpc.mockImplementation((name: string) =>
+      Promise.resolve(
+        name === "has_positive_signal"
+          ? { data: null, error: { message: "failed" } }
+          : {
+              data: [
+                {
+                  id: "item-1",
+                  url: "https://publisher.example/story",
+                  title: "A useful article",
+                  summary: "A short summary",
+                  summary_origin: "feed",
+                  type: "article",
+                  language: "en",
+                  thumbnail_url: null,
+                  published_at: new Date().toISOString(),
+                  source_name: "Example News",
+                  score: 0.1,
+                  reason: "recent",
+                  because_item_id: null,
+                  because_title: null,
+                },
+              ],
+              error: null,
+            },
+      ),
+    );
+    const failedCheck = await renderHome();
+    expect(failedCheck).not.toContain("What are you interested in?");
+    expect(failedCheck).toContain("A useful article");
   });
 
   it("does not log a failed first feed page", async () => {
@@ -410,6 +498,10 @@ describe("privacy page", () => {
     expect(html).toContain("one day on Free, seven days on Pro");
     expect(html).toContain("https://myaccount.google.com/connections");
     expect(html).toContain("download a copy of the data stored for your account");
+    expect(html).toContain("poimio_onboarding_dismissed");
+    expect(html).toContain(
+      "a session cookie that only remembers that the topic picker was dismissed in this browser session",
+    );
     expect(html).toContain("OpenAI");
     expect(html).toContain("Supabase");
     expect(html).toContain("Vercel");

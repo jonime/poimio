@@ -28,6 +28,11 @@ export const otherRoutes = new Set([
   "/sitemap.xml",
   "/full.png",
   "/icon.png",
+  "/manifest.webmanifest",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/icon-maskable-512.png",
+  "/icons/apple-touch-icon.png",
   "/llms.txt",
 ]);
 

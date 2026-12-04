@@ -229,16 +229,23 @@ describe("session refresh proxy", () => {
     expect(getClaims).toHaveBeenCalledExactlyOnceWith();
   });
 
-  it.each([...otherRoutes, "/%69con.png"])(
-    "lets Next.js handle %s without refreshing the session",
-    async (url) => {
-      const response = await proxy(
-        new NextRequest(`http://localhost:3001${url}`, { headers: { accept: "text/markdown" } }),
-      );
-      expect(response.headers.get("x-middleware-next")).toBe("1");
-      expect(createServerClient).not.toHaveBeenCalled();
-    },
-  );
+  it.each(
+    ["GET", "HEAD"].flatMap((method) =>
+      [...otherRoutes, "/%69con.png"].map((url) => [method, url]),
+    ),
+  )("lets Next.js handle %s %s without refreshing the session", async (method, url) => {
+    const response = await proxy(
+      new NextRequest(`http://localhost:3001${url}`, {
+        method,
+        headers: { accept: "text/markdown" },
+      }),
+    );
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expect(response.status).toBe(200);
+    expect(response.headers.has("location")).toBe(false);
+    expect(response.headers.has("content-type")).toBe(false);
+    expect(createServerClient).not.toHaveBeenCalled();
+  });
 
   it.each([
     "/_next",

@@ -261,7 +261,11 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("usage logs", () => {
       (select bool_and(not prosecdef and proconfig = array['search_path=""']) from pg_proc
         where oid in ('public.prune_usage_logs()'::regprocedure, 'public.log_feedback_event()'::regprocedure)) as invoker_empty_path,
       (select count(*) from pg_indexes where schemaname = 'public' and indexname in
-        ('feedback_events_created_at_idx', 'feedback_events_user_item_created_idx', 'feed_served_served_at_idx', 'feed_served_user_item_served_idx')) as indexes`);
+        ('feedback_events_created_at_idx', 'feedback_events_user_item_created_idx', 'feed_served_served_at_idx', 'feed_served_user_item_served_idx')) as indexes,
+      (select bool_and(
+        indexdef like '%(created_at, id)' or indexdef like '%(served_at, id)'
+      ) from pg_indexes where schemaname = 'public' and indexname in
+        ('feedback_events_created_at_idx', 'feed_served_served_at_idx')) as ordered_prune_indexes`);
     expect(result.rows[0]).toMatchObject({
       public_denied: true,
       anon_denied: true,
@@ -272,6 +276,7 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("usage logs", () => {
       trigger_installed: true,
       invoker_empty_path: true,
       indexes: 4,
+      ordered_prune_indexes: true,
     });
   });
 });

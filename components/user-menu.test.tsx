@@ -16,6 +16,10 @@ vi.mock("next/link", () => ({
 }));
 vi.mock("@/components/ui/dropdown-menu", async () => {
   const React = await import("react");
+  const RadioContext = React.createContext({
+    value: "system",
+    onValueChange: (_value: string) => {},
+  });
   return {
     DropdownMenu: ({ children }: { children: React.ReactNode }) =>
       React.createElement(React.Fragment, null, children),
@@ -30,6 +34,30 @@ vi.mock("@/components/ui/dropdown-menu", async () => {
       React.createElement("div", { role: "menu" }, children),
     DropdownMenuGroup: ({ children }: { children: React.ReactNode }) =>
       React.createElement("div", { role: "group" }, children),
+    DropdownMenuLabel: ({ children }: { children: React.ReactNode }) =>
+      React.createElement("div", null, children),
+    DropdownMenuRadioGroup: ({
+      children,
+      value,
+      onValueChange,
+    }: {
+      children: React.ReactNode;
+      value: string;
+      onValueChange: (value: string) => void;
+    }) => React.createElement(RadioContext.Provider, { value: { value, onValueChange } }, children),
+    DropdownMenuRadioItem: ({ children, value }: { children: React.ReactNode; value: string }) => {
+      const group = React.useContext(RadioContext);
+      return React.createElement(
+        "button",
+        {
+          type: "button",
+          role: "menuitemradio",
+          "aria-checked": group.value === value,
+          onClick: () => group.onValueChange(value),
+        },
+        children,
+      );
+    },
     DropdownMenuLinkItem: ({
       children,
       render,
@@ -109,4 +137,56 @@ it("submits the hidden sign-out form from the Log out item", async () => {
   assert(logout, "Log out menu item must exist");
   await act(async () => logout.click());
   expect(requestSubmit).toHaveBeenCalledExactlyOnceWith();
+});
+
+it("shows the three theme options with System selected by default", () => {
+  const items = [...container.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
+  expect(items.map((item) => item.textContent)).toEqual(["Light", "Dark", "System"]);
+  expect(items.map((item) => item.getAttribute("aria-checked"))).toEqual([
+    "false",
+    "false",
+    "true",
+  ]);
+});
+
+it.each(["light", "dark", "system"])('reads the saved "%s" choice', async (choice) => {
+  (dom.window as unknown as Window).localStorage.setItem("poimio-theme", choice);
+  await act(async () => root?.render(null));
+  await act(async () => root?.render(createElement(UserMenu, { displayName: "Joni" })));
+  const checked = container.querySelector('[role="menuitemradio"][aria-checked="true"]');
+  expect(checked?.textContent?.toLowerCase()).toBe(choice);
+});
+
+it("defaults to System for an invalid saved choice", async () => {
+  (dom.window as unknown as Window).localStorage.setItem("poimio-theme", "invalid");
+  await act(async () => root?.render(null));
+  await act(async () => root?.render(createElement(UserMenu, { displayName: "Joni" })));
+  expect(container.querySelector('[role="menuitemradio"][aria-checked="true"]')?.textContent).toBe(
+    "System",
+  );
+});
+
+it("defaults to System when storage is unavailable", async () => {
+  Object.defineProperty(dom.window, "localStorage", {
+    get() {
+      throw new Error("Storage unavailable");
+    },
+  });
+  await act(async () => root?.render(null));
+  await act(async () => root?.render(createElement(UserMenu, { displayName: "Joni" })));
+  expect(container.querySelector('[role="menuitemradio"][aria-checked="true"]')?.textContent).toBe(
+    "System",
+  );
+});
+
+it.each(["Light", "Dark", "System"])("selects %s and calls the theme setter", async (choice) => {
+  const setter = vi.fn();
+  (dom.window as unknown as Window).__poimioSetTheme = setter;
+  const item = [...container.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(
+    (radio) => radio.textContent === choice,
+  );
+  assert(item, "Theme item must exist");
+  await act(async () => item.click());
+  expect(setter).toHaveBeenCalledExactlyOnceWith(choice.toLowerCase());
+  expect(item.getAttribute("aria-checked")).toBe("true");
 });

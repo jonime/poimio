@@ -85,7 +85,7 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 ## Tasks
 
 - [x] 1. Theme script, `color-scheme`, theme color, single-color dark logos (criterion 1).
-- [ ] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
+- [x] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
 - [ ] 3. Visual pass, privacy text, docs (criterion 3).
 
 ## Decisions

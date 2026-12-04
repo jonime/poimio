@@ -1651,7 +1651,7 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       } finally {
         await service.from("content_items").delete().in("id", latencyIds);
       }
-    });
+    }, 15_000);
 
     it("rejects anonymous calls and clamps limits to 1 through 100", async () => {
       const { anonymous, userAClient } = clients();

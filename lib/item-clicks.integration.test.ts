@@ -113,11 +113,14 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)("item clicks"
 
   afterAll(async () => {
     const { service } = ready();
-    if (sourceId) {
-      await service.from("sources").delete().eq("id", sourceId);
-    }
     for (const userId of [userAId, userBId]) {
       if (userId) await service.auth.admin.deleteUser(userId);
+    }
+    if (sourceId) {
+      expect(
+        (await service.from("content_items").delete().eq("source_id", sourceId)).error,
+      ).toBeNull();
+      expect((await service.from("sources").delete().eq("id", sourceId)).error).toBeNull();
     }
   });
 

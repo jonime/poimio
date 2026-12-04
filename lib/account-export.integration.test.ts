@@ -150,7 +150,12 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("account export", () => {
 
   afterAll(async () => {
     for (const id of [userA, userB]) if (id) await service.auth.admin.deleteUser(id);
-    if (source) await service.from("sources").delete().eq("id", source);
+    if (source) {
+      expect(
+        (await service.from("content_items").delete().eq("source_id", source)).error,
+      ).toBeNull();
+      expect((await service.from("sources").delete().eq("id", source)).error).toBeNull();
+    }
   });
 
   it("exports all keyset pages for the caller and never exposes another user's rows", async () => {

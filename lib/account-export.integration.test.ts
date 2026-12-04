@@ -2,7 +2,10 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient, type User } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { parseSupabaseQueryResult } from "../test/supabase-query-result.ts";
+import {
+  parseSupabaseQueryError,
+  parseSupabaseQueryResult,
+} from "../test/supabase-query-result.ts";
 import { buildAccountExport, exportedUserTableKeys } from "./account-export.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
@@ -64,18 +67,13 @@ function sqlTransactionWithFixture(query: string) {
   );
   if (result.status === 0) throw new Error("Completeness fixture transaction did not roll back.");
   const output = `${result.stdout}${result.stderr}`;
-  const responseStart = output.indexOf('{"target"');
-  if (responseStart < 0) throw new Error("Completeness fixture did not return a diagnostic.");
-  const responseEnd = output.lastIndexOf("}");
-  const response = JSON.parse(output.slice(responseStart, responseEnd + 1)) as {
-    error?: { message?: string };
-  };
+  const message = parseSupabaseQueryError(output);
   const marker = "ACCOUNT_EXPORT_GUARD_FIXTURE:";
-  const markerAt = response.error?.message?.indexOf(marker) ?? -1;
-  if (markerAt < 0 || !response.error?.message) {
+  const markerAt = message.indexOf(marker);
+  if (markerAt < 0) {
     throw new Error("Completeness fixture diagnostic is missing.");
   }
-  return JSON.parse(response.error.message.slice(markerAt + marker.length)) as unknown[];
+  return JSON.parse(message.slice(markerAt + marker.length)) as unknown[];
 }
 
 describe.skipIf(!enabled || !anonKey || !serviceKey)("account export", () => {

@@ -28,7 +28,7 @@ function jsonValueEnd(output: string, start: number): number | null {
   return null;
 }
 
-export function parseSupabaseQueryResult(output: string): { rows: unknown[] } {
+function* jsonValues(output: string): Generator<unknown> {
   for (let searchFrom = 0; searchFrom < output.length; searchFrom += 1) {
     const nextObject = output.indexOf("{", searchFrom);
     const nextArray = output.indexOf("[", searchFrom);
@@ -39,19 +39,42 @@ export function parseSupabaseQueryResult(output: string): { rows: unknown[] } {
     if (end === null) continue;
     try {
       const value: unknown = JSON.parse(output.slice(start, end));
-      if (Array.isArray(value)) return { rows: value };
-      if (
-        typeof value === "object" &&
-        value !== null &&
-        "rows" in value &&
-        Array.isArray(value.rows)
-      ) {
-        return { rows: value.rows };
-      }
+      yield value;
     } catch {
       // Continue past log status objects and incomplete values.
     }
     searchFrom = end - 1;
   }
+}
+
+export function parseSupabaseQueryResult(output: string): { rows: unknown[] } {
+  for (const value of jsonValues(output)) {
+    if (Array.isArray(value)) return { rows: value };
+    if (
+      typeof value === "object" &&
+      value !== null &&
+      "rows" in value &&
+      Array.isArray(value.rows)
+    ) {
+      return { rows: value.rows };
+    }
+  }
   throw new Error("Supabase CLI returned no JSON query rows.");
+}
+
+export function parseSupabaseQueryError(output: string): string {
+  for (const value of jsonValues(output)) {
+    if (
+      typeof value === "object" &&
+      value !== null &&
+      "error" in value &&
+      typeof value.error === "object" &&
+      value.error !== null &&
+      "message" in value.error &&
+      typeof value.error.message === "string"
+    ) {
+      return value.error.message;
+    }
+  }
+  throw new Error("Supabase CLI returned no JSON query error.");
 }

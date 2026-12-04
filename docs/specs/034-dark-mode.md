@@ -7,7 +7,7 @@
 
 ## Goal
 
-Show Poimio in dark colors when the system uses dark mode, and let signed-in users choose Light, Dark, or System from the user menu. The theme applies before the first paint, so pages never flash. No new dependency.
+Show Poimio in dark colors when the system uses dark mode, and let users choose Light, Dark, or System from the user menu or anonymous landing page. The theme applies before the first paint, so pages never flash. No new dependency.
 
 ## Context
 
@@ -22,6 +22,7 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 
 - An inline theme script in `<head>`, `color-scheme`, and per-mode theme color.
 - A Light / Dark / System choice in the user menu, stored in the browser.
+- An icon toggle for the same choices on the anonymous landing page.
 - A white single-color version of both logos in dark mode.
 - A visual pass over every page in both modes.
 
@@ -29,7 +30,7 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 
 - New dark-mode logo files.
 - Storing the theme per account or on the server.
-- A theme control for signed-out visitors (an existing browser choice still applies).
+- Theme controls on signed-out pages other than the landing page.
 - Changing the light theme or the dark token values, except where the visual pass finds unreadable contrast.
 
 ## Design notes
@@ -62,6 +63,10 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 - Every page in both modes on desktop and phone widths: the guest home, feed (cards, exploration and preference reasons, "Also covered by", onboarding card, related list), Liked, History, Tune feed, Sources, Account, the admin pages, About, Contact, Privacy, the login page, toasts, menus, dialogs, swipe backgrounds, and skeletons.
 - Any text or control that is hard to read is fixed with semantic tokens, never raw colors or manual `dark:` color overrides.
 
+**Anonymous landing page**
+
+- A visible icon toggle offers Light, Dark, and System, with accessible labels and the same browser preference as the user menu. The selected choice cannot be deselected.
+
 **Privacy page**
 
 - Add to the cookies section: "Your theme choice (Light, Dark, or System) is stored in your browser's local storage and is not sent to Poimio."
@@ -76,17 +81,21 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 2. **Task 2 — menu**
    1. Component tests: the three radio items, System as the default, the checked state from storage, and selection calling the setter. Keyboard access as for other menu items.
    2. The `dropdown-menu.tsx` change keeps the existing exports and behavior; existing menu tests pass.
-3. **Task 3 — visual pass, privacy, and docs**
+3. **Task 2a — anonymous theme control**
+   1. Component tests cover the three labeled choices, the default and stored selection, and selecting a choice. The toggle works with keyboard input and persists the choice through the existing theme setter.
+   2. The toggle is visible and usable on the anonymous landing page at desktop and phone widths.
+4. **Task 3 — visual pass, privacy, and docs**
    1. The visual pass is done in both modes at both widths. Fixes use semantic tokens. Screenshots of the feed, the onboarding card, and the related list in dark mode are attached to the AI log entry.
    2. The privacy page includes the text above.
    3. design.md §7 (theme) is updated; plan.md §7.1 marks the spec; the AI log entry follows AGENTS.md (the agent asks the user to confirm the model first).
-4. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
+5. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
 
 ## Tasks
 
 - [x] 1. Theme script, `color-scheme`, theme color, single-color dark logos (criterion 1).
 - [x] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
-- [ ] 3. Visual pass, privacy text, docs (criterion 3).
+- [x] 2a. Anonymous landing-page theme toggle (criterion 3).
+- [ ] 3. Visual pass, privacy text, docs (criterion 4).
 
 ## Decisions
 

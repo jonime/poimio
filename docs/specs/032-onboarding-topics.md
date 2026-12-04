@@ -1,6 +1,6 @@
 # 032 — Onboarding with topic picks
 
-**Status:** Approved  
+**Status:** Done  
 **Milestone:** Final (week 6)  
 **Depends on:** 021 (`feed_preferences`, preference signals in the scorer), 030 (export covers `feed_preferences`)  
 **Estimate:** 5 h implementation, plus about 1.5 h for the corpus import and the topic review
@@ -111,9 +111,9 @@ A new user starts with a generic feed, because nothing is known about them yet. 
 
 ## Tasks
 
-- [ ] 1. Catalog, `pnpm onboarding:embed`, fresh import, `pnpm onboarding:check`, review, approved topics frozen (criterion 1).
-- [ ] 2. `has_positive_signal()`, onboarding card, `saveOnboardingTopics`, `dismissOnboarding`, tests (criterion 2).
-- [ ] 3. Privacy cookie text and docs (criterion 3).
+- [x] 1. Catalog, `pnpm onboarding:embed`, fresh import, `pnpm onboarding:check`, review, approved topics frozen (criterion 1).
+- [x] 2. `has_positive_signal()`, onboarding card, `saveOnboardingTopics`, `dismissOnboarding`, tests (criterion 2).
+- [x] 3. Privacy cookie text and docs (criterion 3).
 
 ## Decisions
 

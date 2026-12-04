@@ -143,6 +143,10 @@ export default function PrivacyPage() {
           Poimio uses necessary authentication cookies to maintain your session. Google and websites
           you visit through external links may use their own cookies under their own policies.
         </p>
+        <p>
+          <code>poimio_onboarding_dismissed</code>: a session cookie that only remembers that the
+          topic picker was dismissed in this browser session.
+        </p>
       </section>
 
       <section aria-labelledby="retention">

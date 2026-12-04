@@ -1,5 +1,6 @@
 import { CircleAlertIcon } from "lucide-react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -7,6 +8,8 @@ import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { logFeedServed } from "@/lib/feed-served";
 import type { FeedItem } from "@/lib/feed-ui";
+import { ONBOARDING_DISMISSED_COOKIE } from "@/lib/onboarding";
+import { onboardingTopicChoices } from "@/lib/onboarding-catalog";
 import { homeDescription, homeTitle, productTerm, siteUrl } from "@/lib/public-home";
 import { operatorName, privacyEmail } from "@/lib/public-operator";
 import { isLocalPasswordLoginEnabled } from "@/lib/supabase/local-password-login";
@@ -18,6 +21,7 @@ import { LocalSignInDialog } from "../login/local-sign-in-dialog";
 import { SignInButton } from "../login/sign-in-button";
 import { AccountDeletedNotice } from "./account-deleted-notice";
 import HomeLoading from "./home-loading";
+import { OnboardingCard } from "./onboarding-card";
 
 export const instant = true;
 
@@ -202,10 +206,19 @@ async function HomeContent({
 }
 
 async function PersonalFeed({ supabase }: { supabase: Awaited<ReturnType<typeof createClient>> }) {
-  const { data: feedData, error: feedError } = await supabase.rpc("get_feed", { p_limit: 30 });
+  const [{ data: feedData, error: feedError }, signal, cookieStore] = await Promise.all([
+    supabase.rpc("get_feed", { p_limit: 30 }),
+    supabase.rpc("has_positive_signal"),
+    cookies(),
+  ]);
   const renderedAt = new Date().toISOString();
   const items = (feedData ?? []) as FeedItem[];
   if (!feedError) await logFeedServed(supabase, items, 0);
+  const showOnboarding =
+    !feedError &&
+    signal.error == null &&
+    signal.data === false &&
+    cookieStore.get(ONBOARDING_DISMISSED_COOKIE)?.value !== "1";
 
   return feedError ? (
     <Alert variant="destructive">
@@ -213,6 +226,9 @@ async function PersonalFeed({ supabase }: { supabase: Awaited<ReturnType<typeof 
       <AlertTitle>The feed could not be loaded. Please try again.</AlertTitle>
     </Alert>
   ) : (
-    <FeedList key={renderedAt} initialItems={items} renderedAt={renderedAt} />
+    <>
+      {showOnboarding ? <OnboardingCard topics={onboardingTopicChoices()} /> : null}
+      <FeedList key={renderedAt} initialItems={items} renderedAt={renderedAt} />
+    </>
   );
 }

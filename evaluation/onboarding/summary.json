@@ -1,0 +1,57 @@
+{
+  "embedding_model": "text-embedding-3-small@512",
+  "baseline": {
+    "row_count": 10,
+    "on_topic": 10
+  },
+  "topics": [
+    {
+      "id": "ai-software",
+      "row_count": 10,
+      "on_topic": 10,
+      "status": "approved"
+    },
+    {
+      "id": "cars-engineering",
+      "row_count": 10,
+      "on_topic": 8,
+      "status": "approved"
+    },
+    {
+      "id": "science-space",
+      "row_count": 10,
+      "on_topic": 8,
+      "status": "approved"
+    },
+    {
+      "id": "finnish-sports",
+      "row_count": 10,
+      "on_topic": 7,
+      "status": "approved"
+    },
+    {
+      "id": "cybersecurity",
+      "row_count": 10,
+      "on_topic": 10,
+      "status": "approved"
+    },
+    {
+      "id": "finnish-news",
+      "row_count": 10,
+      "on_topic": 10,
+      "status": "approved"
+    },
+    {
+      "id": "world-news",
+      "row_count": 10,
+      "on_topic": 9,
+      "status": "approved"
+    },
+    {
+      "id": "culture-arts",
+      "row_count": 10,
+      "on_topic": 8,
+      "status": "approved"
+    }
+  ]
+}

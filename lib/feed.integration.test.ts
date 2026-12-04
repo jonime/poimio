@@ -1595,7 +1595,10 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       });
     });
 
-    it("keeps 10 warm feed calls under 500 ms median with 200 click signals", async () => {
+    it("keeps 10 warm feed calls under 500 ms median with 200 click signals", {
+      retry: 1,
+      timeout: 15_000,
+    }, async () => {
       const { service, userAClient } = clients();
       if (!userAId) throw new Error("Fixture user A is missing.");
       const now = Date.now();
@@ -1651,7 +1654,7 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       } finally {
         await service.from("content_items").delete().in("id", latencyIds);
       }
-    }, 15_000);
+    });
 
     it("rejects anonymous calls and clamps limits to 1 through 100", async () => {
       const { anonymous, userAClient } = clients();

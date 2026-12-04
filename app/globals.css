@@ -141,5 +141,7 @@
   }
   html {
     @apply font-sans;
+    /* Reserve the scrollbar's width so centered pages don't shift between short and long pages. */
+    scrollbar-gutter: stable;
   }
 }

@@ -139,6 +139,26 @@ describe("signed-in page", () => {
     expect(html).toContain('aria-label="User menu"');
   });
 
+  it("keeps a header frame in the shell while the session is still loading", async () => {
+    auth.getClaims.mockReturnValue(new Promise(() => {}));
+    const renderShell = async () => {
+      const controller = new AbortController();
+      const stream = await renderToReadableStream(withAppLayout(createElement("main")), {
+        signal: controller.signal,
+        onError: () => {},
+      });
+      controller.abort();
+      return new Response(stream).text();
+    };
+    usePathname.mockReturnValue("/privacy");
+    const shell = await renderShell();
+    expect(shell).toContain("<header");
+    expect(shell).toContain('aria-label="Poimio home"');
+    expect(shell).not.toContain('aria-label="User menu"');
+    usePathname.mockReturnValue("/");
+    expect(await renderShell()).not.toContain("<header");
+  });
+
   it("loads and renders the first feed page with a refresh control", async () => {
     rpc.mockResolvedValueOnce({
       data: [

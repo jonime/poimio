@@ -1,14 +1,20 @@
 import { type ReactNode, Suspense } from "react";
-import { AppHeader } from "@/components/app-header";
+import { AppHeader, AppHeaderFallback } from "@/components/app-header";
 import { displayNameFromClaims } from "@/lib/app-access";
 import { isSourceDiscoveryAdmin } from "@/lib/source-discovery-access";
 import { createClient } from "@/lib/supabase/server";
-import { GuestHeader } from "./guest-header";
+import { GuestHeader, HeaderFallback } from "./guest-header";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          <HeaderFallback>
+            <AppHeaderFallback />
+          </HeaderFallback>
+        }
+      >
         <SessionHeader />
       </Suspense>
       {children}

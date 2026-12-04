@@ -22,14 +22,14 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 
 - An inline theme script in `<head>`, `color-scheme`, and per-mode theme color.
 - A Light / Dark / System choice in the user menu, stored in the browser.
-- A white outline for both logos in dark mode.
+- A white single-color version of both logos in dark mode.
 - A visual pass over every page in both modes.
 
 ## Out of scope
 
 - New dark-mode logo files.
 - Storing the theme per account or on the server.
-- A theme choice for signed-out visitors (they follow the system setting).
+- A theme control for signed-out visitors (an existing browser choice still applies).
 - Changing the light theme or the dark token values, except where the visual pass finds unreadable contrast.
 
 ## Design notes
@@ -49,7 +49,7 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 **CSS**
 
 - `:root { color-scheme: light; }` and `.dark { color-scheme: dark; }`, so scrollbars and form controls match.
-- Dark logos: in dark mode both logo images get a thin white outline with stacked `drop-shadow(0 0 1px white)` filters (a utility class in `app/globals.css`, applied only under `.dark`). The image files stay the same. If the visual pass finds the outline poor, the fallback is a small light rounded background behind the logo, still with the same file.
+- Dark logos: in dark mode both logo images render in white with a CSS filter (a utility class in `app/globals.css`, applied only under `.dark`). The image files stay the same.
 
 **Menu** (`components/user-menu.tsx`)
 
@@ -71,7 +71,8 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 1. **Task 1 — theme script, CSS, and logos**
    1. Unit tests for the script logic (as a pure function): stored values, invalid and missing values, unavailable storage, system resolution, class toggling, theme-color update, and the media-query listener only for `system`.
    2. `pnpm build` passes and the privacy page stays a static shell. In a production-mode local server with the system set to dark, there is no light flash on load (checked with a throttled reload or a Playwright screenshot at first paint), and the `theme-color` meta matches the mode.
-   3. The logos have the white outline only in dark mode; the visual check of both logos is recorded with screenshots (and the fallback applied if needed).
+   3. The logos render in white only in dark mode; the visual check of both logos is recorded with screenshots.
+      [Wordmark: dark](screenshots/034/wordmark-dark.png), [light](screenshots/034/wordmark-light.png); [header: dark](screenshots/034/header-dark.png), [light](screenshots/034/header-light.png).
 2. **Task 2 — menu**
    1. Component tests: the three radio items, System as the default, the checked state from storage, and selection calling the setter. Keyboard access as for other menu items.
    2. The `dropdown-menu.tsx` change keeps the existing exports and behavior; existing menu tests pass.
@@ -83,7 +84,7 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 
 ## Tasks
 
-- [ ] 1. Theme script, `color-scheme`, theme color, logo outline (criterion 1).
+- [x] 1. Theme script, `color-scheme`, theme color, single-color dark logos (criterion 1).
 - [ ] 2. Theme choice in the user menu, dropdown radio items (criterion 2).
 - [ ] 3. Visual pass, privacy text, docs (criterion 3).
 
@@ -91,8 +92,9 @@ Show Poimio in dark colors when the system uses dark mode, and let signed-in use
 
 - An inline script instead of `next-themes`: about 20 lines, no new dependency, and it keeps the root layout static.
 - The choice is stored in `localStorage`, per browser, not per account: it is a display preference and needs no server data.
+- A saved browser choice remains active after sign-out; without a saved choice, the system setting applies.
 - The existing class-based `dark` variant and tokens are kept; only the class is applied now.
-- Logos get a CSS outline in dark mode instead of new files, so there is one logo to maintain.
+- Logos render in white in dark mode instead of using new files, so there is one logo to maintain.
 
 ## Open questions
 

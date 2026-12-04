@@ -122,7 +122,7 @@ async function HomeContent({
             width={2172}
             height={724}
             priority
-            className="h-auto w-44"
+            className="theme-logo h-auto w-44"
           />
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Poimio, your {productTerm}

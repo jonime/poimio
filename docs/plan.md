@@ -181,18 +181,18 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [028](specs/028-trending-stories.md)                | Trending stories from 3+ publishers (embeddings only)                                           | 6    | Cut: too few qualifying stories in data check |
 | [029](specs/029-usage-metrics.md)                   | Usage metrics: feedback and served logs, admin aggregates, JSON export                          | 6    | Done |
 | [030](specs/030-account-deletion-export.md)         | Account page: JSON data export and immediate account deletion                                   | 6–7  | Done                             |
-| [031](specs/031-installable-app.md)                 | Installable app: web manifest and icons, no service worker                                      | 6    | Draft                            |
+| [031](specs/031-installable-app.md)                 | Installable app: web manifest and icons, no service worker                                      | 6    | Implemented; device checks pending |
 | [032](specs/032-onboarding-topics.md)               | Onboarding: topic picks on the feed become saved preferences (no LLM)                           | 6    | Done                             |
 | [033](specs/033-more-like-this.md)                  | "More like this": similar items under a card, across languages                                  | 6    | Done                             |
 | [034](specs/034-dark-mode.md)                       | Dark mode: system setting plus a Light/Dark/System choice                                       | 6    | Done                             |
+| [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Draft                            |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 
 | Spec      | Content                                                                                      | Week |
 | --------- | -------------------------------------------------------------------------------------------- | ---- |
-| next free | Search in your own words across languages (one embedding per query, per-user limit)          | 6–7  |
 | next free | Interest map: 2D map of liked items' embeddings                                              | 6–7  |
-| next free | Demo recording: static demo dataset, prepared users, scripted Playwright video with a human-like cursor | 7    |
+| next free | Demo recording: prepared demo account on the deployed app, scripted Playwright capture with a deterministic cursor; see [final-video/plan.md](course/final-video/plan.md) | 7    |
 
 Keyboard shortcuts were considered and dropped; the guest preview cache (spec 008 task 6) awaits a production timing check.
 

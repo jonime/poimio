@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { nextOnboardingSelection, type OnboardingChoice } from "@/lib/onboarding";
+import { nextOnboardingSelection, type OnboardingChoice } from "@/lib/onboarding-selection";
 import { dismissOnboarding, saveOnboardingTopics } from "../feed/onboarding-actions";
 
 export function OnboardingCard({ topics }: { topics: readonly OnboardingChoice[] }) {

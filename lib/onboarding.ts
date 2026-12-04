@@ -1,17 +1,18 @@
 import { createHash } from "node:crypto";
 import { onboardingCatalog } from "./onboarding-catalog.ts";
+import { MAX_ONBOARDING_PICKS } from "./onboarding-selection.ts";
+
+export {
+  MAX_ONBOARDING_PICKS,
+  nextOnboardingSelection,
+  type OnboardingChoice,
+} from "./onboarding-selection.ts";
 
 export const ONBOARDING_DISMISSED_COOKIE = "poimio_onboarding_dismissed";
 export const ONBOARDING_PREFERENCE_NAMESPACE = "9c1e5b70-2a4d-4f8b-9e16-7d3a0c5b8f21";
-export const MAX_ONBOARDING_PICKS = 5;
 export const PREFERENCE_CAP_MESSAGE = "A user can have at most 20 active preferences";
 
 const uuidPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-
-export interface OnboardingChoice {
-  id: string;
-  label: string;
-}
 
 export type OnboardingSaveError =
   | "unauthenticated"
@@ -110,14 +111,6 @@ export function onboardingPreferenceId(userId: string, topicId: string): string 
   bytes[8] = (variant & 0x3f) | 0x80;
   const hex = bytes.toString("hex");
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-}
-
-export function nextOnboardingSelection(
-  current: readonly string[],
-  next: readonly string[],
-): string[] {
-  if (next.length > MAX_ONBOARDING_PICKS) return [...current];
-  return [...next];
 }
 
 export function onboardingDismissalCookie(secure: boolean): {

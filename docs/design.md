@@ -516,6 +516,8 @@ The feed is a single column of compact cards, responsive for phone and desktop. 
 
 A cold-start feed shows an onboarding card above the list when `has_positive_signal()` is false and `poimio_onboarding_dismissed` is not set. The user picks 1–5 topics or chooses **Not now**. Saving rerenders the feed once without the card. **Not now** sets a host-only session cookie and hides the card until a new browser session.
 
+The theme follows the system setting by default. Users can choose Light, Dark, or System in the user menu or on the anonymous landing page. The choice stays in browser local storage and is not tied to an account. An inline script applies the theme before first paint, updates the browser theme color, and follows system changes when System is selected.
+
 ### 7.1 Actions
 
 | Action           | Control   | Touch gesture | Meaning           | Effect in the feed                                                           |

@@ -147,6 +147,10 @@ export default function PrivacyPage() {
           <code>poimio_onboarding_dismissed</code>: a session cookie that only remembers that the
           topic picker was dismissed in this browser session.
         </p>
+        <p>
+          Your theme choice (Light, Dark, or System) is stored in your browser&apos;s local storage
+          and is not sent to Poimio.
+        </p>
       </section>
 
       <section aria-labelledby="retention">

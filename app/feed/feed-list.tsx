@@ -18,6 +18,7 @@ import {
   useState,
 } from "react";
 import { ContentCard } from "@/components/content-card";
+import { SimilarItemsList, useSimilarItems } from "@/components/similar-items";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { CardFooter } from "@/components/ui/card";
@@ -86,7 +87,11 @@ function FeedCard({
   const [menuOpen, setMenuOpen] = useState(false);
   const queueRef = useRef<FeedbackMutationQueue | null>(null);
   const gestureRef = useRef<SwipeGesture | null>(null);
-  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const similar = useSimilarItems(
+    item.id,
+    members.map((member) => member.id),
+  );
+  const menuTriggerRef = similar.triggerRef;
   const suppressMenuFinalFocusRef = useRef(false);
   const suppressClick = useRef(false);
   if (queueRef.current === null) {
@@ -268,18 +273,28 @@ function FeedCard({
                       variant="ghost"
                       size="icon-sm"
                       type="button"
-                      aria-label="More actions"
+                      aria-label={`More actions for ${item.title}`}
                     />
                   }
                 >
                   <EllipsisVerticalIcon aria-hidden="true" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
+                  className="w-max min-w-48 max-w-[min(20rem,calc(100vw-2rem))]"
                   align="end"
                   finalFocus={() => !suppressMenuFinalFocusRef.current}
                 >
                   <DropdownMenuGroup>
                     <DropdownMenuItem
+                      onClick={() => {
+                        suppressMenuFinalFocusRef.current = !similar.open;
+                        similar.toggle();
+                      }}
+                    >
+                      More like this
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      className="break-all"
                       disabled={sourcePending}
                       onClick={() => {
                         suppressMenuFinalFocusRef.current = true;
@@ -340,6 +355,12 @@ function FeedCard({
           )}
         </ContentCard>
       </article>
+      <SimilarItemsList
+        title={item.title}
+        language={item.language}
+        renderedAt={renderedAt}
+        similar={similar}
+      />
     </div>
   );
 }

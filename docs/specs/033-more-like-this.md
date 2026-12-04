@@ -1,6 +1,7 @@
 # 033 — More like this
 
-**Status:** Approved  
+**Status:** Done
+
 **Milestone:** Final (week 6)  
 **Depends on:** 025 (centered similarity, 0.74 near-duplicate threshold, grouping), 022 (hidden sources, masking), 026 (opened items, History), 032 (eligibility predicates in `has_positive_signal()`)  
 **Estimate:** 6 h, with the SQL benchmark and the review check time-boxed to 2 h
@@ -108,9 +109,9 @@ From any card, show a few items that are most similar to it, in Finnish and Engl
 
 ## Tasks
 
-- [ ] 1. `get_similar_items` with tests; benchmark; `pnpm related:check` and review (criterion 1). Time-boxed to 2 h for the benchmark and review.
-- [ ] 2. `loadSimilarItems`, menu items, related list on Feed, Liked, and History, browser check (criterion 2).
-- [ ] 3. Docs (criterion 3).
+- [x] 1. `get_similar_items` with tests; benchmark; `pnpm related:check` and review (criterion 1). Time-boxed to 2 h for the benchmark and review.
+- [x] 2. `loadSimilarItems`, menu items, related list on Feed, Liked, and History, browser check (criterion 2).
+- [x] 3. Docs (criterion 3).
 
 ## Decisions
 

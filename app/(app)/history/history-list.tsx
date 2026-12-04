@@ -10,6 +10,7 @@ import {
 import { useState } from "react";
 import { clearFeedback, setFeedback } from "@/app/feedback/actions";
 import { ContentCard } from "@/components/content-card";
+import { SimilarItemsList, SimilarMenu, useSimilarItems } from "@/components/similar-items";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ function HistoryCard({
   pending: boolean;
   onFeedback: (itemId: string, kind: FeedbackKind) => void;
 }) {
+  const similar = useSimilarItems(item.id, []);
   return (
     <article data-history-item-id={item.id}>
       <ContentCard
@@ -69,6 +71,7 @@ function HistoryCard({
                 </Button>
               );
             })}
+            <SimilarMenu title={item.title} similar={similar} />
           </CardFooter>
         }
       >
@@ -77,6 +80,12 @@ function HistoryCard({
           {item.seen && <Badge variant="outline">Seen</Badge>}
         </div>
       </ContentCard>
+      <SimilarItemsList
+        title={item.title}
+        language={item.language}
+        renderedAt={renderedAt}
+        similar={similar}
+      />
     </article>
   );
 }

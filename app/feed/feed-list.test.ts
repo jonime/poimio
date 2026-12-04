@@ -15,6 +15,7 @@ import {
 } from "../feedback/actions";
 import { loadMoreFeed } from "./actions";
 import FeedList from "./feed-list";
+import { loadSimilarItems } from "./similar-actions";
 
 vi.mock("../feedback/actions", () => ({
   setFeedback: vi.fn(),
@@ -24,6 +25,7 @@ vi.mock("../feedback/actions", () => ({
   recordClick: vi.fn(),
 }));
 vi.mock("./actions", () => ({ loadMoreFeed: vi.fn() }));
+vi.mock("./similar-actions", () => ({ loadSimilarItems: vi.fn() }));
 vi.mock("@/components/ui/dropdown-menu", async () => {
   const React = await import("react");
   type MenuContextValue = { open: boolean; onOpenChange: (open: boolean) => void };
@@ -162,7 +164,7 @@ async function openMenu(trigger: HTMLButtonElement) {
 
 async function chooseHideItem(index: number) {
   const triggers = [
-    ...container.querySelectorAll<HTMLButtonElement>('[aria-label="More actions"]'),
+    ...container.querySelectorAll<HTMLButtonElement>('[aria-label^="More actions for "]'),
   ];
   const trigger = triggers[index];
   assert(trigger, `Menu trigger ${index} must be rendered`);
@@ -189,6 +191,7 @@ beforeEach(async () => {
   });
   vi.mocked(showSource).mockResolvedValue({ ok: true, sourceId: "source-a" });
   vi.mocked(loadMoreFeed).mockResolvedValue([]);
+  vi.mocked(loadSimilarItems).mockResolvedValue([]);
   vi.mocked(recordClick).mockResolvedValue({ ok: true });
   dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost:3001/" });
   const view = dom.window as unknown as Window & typeof globalThis;
@@ -361,7 +364,7 @@ it("sends one hide request while the source is pending and moves focus to a visi
   const other = { ...item, id: "other-item", source_id: "source-b", source_name: "Other" };
   await renderItems([item, other]);
   const triggers = [
-    ...container.querySelectorAll<HTMLButtonElement>('[aria-label="More actions"]'),
+    ...container.querySelectorAll<HTMLButtonElement>('[aria-label^="More actions for "]'),
   ];
   assert(triggers[0], "First menu trigger must exist");
   await openMenu(triggers[0]);
@@ -459,7 +462,7 @@ it("masks a source in a page that arrives after hiding", async () => {
 });
 
 it("does not start swiping from the menu trigger or an open menu", async () => {
-  const trigger = container.querySelector<HTMLButtonElement>('[aria-label="More actions"]');
+  const trigger = container.querySelector<HTMLButtonElement>('[aria-label^="More actions for "]');
   assert(trigger, "Menu trigger must exist");
   const pointer = (target: Element, name: string, x: number) => {
     const event = new PointerEvent(name, {
@@ -784,4 +787,61 @@ it("masks groups when representative source is hidden, omits hidden-source membe
   expect(
     articleFor("stand-b").querySelector('a[aria-label="Source A: Late Member A"]'),
   ).not.toBeNull();
+});
+
+it("loads related items excluding visible members and preserves the list through hide and undo", async () => {
+  const member = {
+    ...item,
+    id: "member",
+    title: "Member",
+    source_id: "source-b",
+    duplicate_of: item.id,
+  };
+  vi.mocked(loadSimilarItems).mockResolvedValue([
+    {
+      id: "related",
+      title: "Related",
+      url: "https://example.com/related",
+      source_name: "Other",
+      language: "fi",
+      type: "video",
+      published_at: item.published_at,
+      similarity: 0.4,
+    },
+  ]);
+  await renderItems([item, member]);
+  const trigger = container.querySelector<HTMLButtonElement>('[aria-label^="More actions for "]');
+  assert(trigger);
+  await openMenu(trigger);
+  const option = dom.window.document.querySelector<HTMLElement>('[data-slot="dropdown-menu-item"]');
+  assert(option);
+  await act(async () => {
+    option.click();
+    await Promise.resolve();
+  });
+  expect(loadSimilarItems).toHaveBeenCalledExactlyOnceWith(item.id, [member.id]);
+  const region = container.querySelector<HTMLElement>('[aria-label="More like Interactive story"]');
+  assert(region);
+  expect(region.textContent).toContain("Related");
+  expect(region.textContent).toContain("Suomeksi");
+  expect(region.textContent).toContain("Video");
+  expect(dom.window.document.activeElement).toBe(region.querySelector("h3"));
+  expect(articleFor(item.id).contains(region)).toBe(false);
+  await chooseHideItem(0);
+  expect(region.closest("[hidden]")).not.toBeNull();
+  const undo = vi.mocked(toast.add).mock.lastCall?.[0].actionProps?.onClick;
+  assert(undo);
+  await act(async () => {
+    undo({} as never);
+    await Promise.resolve();
+  });
+  expect(region.closest("[hidden]")).toBeNull();
+  expect(loadSimilarItems).toHaveBeenCalledTimes(1);
+  const close = [...region.querySelectorAll("button")].find(
+    (button) => button.textContent === "Close",
+  );
+  assert(close);
+  await act(async () => close.click());
+  expect(container.querySelector('[aria-label="More like Interactive story"]')).toBeNull();
+  expect(dom.window.document.activeElement).toBe(trigger);
 });

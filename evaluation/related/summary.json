@@ -1,0 +1,410 @@
+{
+  "floor": 0.2,
+  "coverage": 50,
+  "precision": 0.7,
+  "verdict": "pass",
+  "cross_language_rows": 11,
+  "demo_anchor_id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+  "rows": [
+    {
+      "anchor_id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+      "anchor_language": "fi",
+      "item_id": "8418edc6-97d9-47fa-a27d-dc42b9229aea",
+      "language": "fi",
+      "similarity": 0.376497208562708,
+      "related": true
+    },
+    {
+      "anchor_id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+      "anchor_language": "fi",
+      "item_id": "22d977f6-f51d-4764-809b-eb50b0c742b9",
+      "language": "fi",
+      "similarity": 0.347428281264951,
+      "related": true
+    },
+    {
+      "anchor_id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+      "anchor_language": "fi",
+      "item_id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+      "language": "en",
+      "similarity": 0.305575125074581,
+      "related": true
+    },
+    {
+      "anchor_id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+      "anchor_language": "fi",
+      "item_id": "66f7ffb1-1df7-43dd-bc2f-c4bf2e13f183",
+      "language": "fi",
+      "similarity": 0.302136027858979,
+      "related": false
+    },
+    {
+      "anchor_id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+      "anchor_language": "fi",
+      "item_id": "7c76eb9c-f8a4-4fc7-9d4f-9a54cbbfa541",
+      "language": "fi",
+      "similarity": 0.297841549031493,
+      "related": false
+    },
+    {
+      "anchor_id": "6ec5d956-31ed-4c8e-a02c-660c8e9a0b41",
+      "anchor_language": "fi",
+      "item_id": "82f6db21-c728-41b4-b781-712e59bb6306",
+      "language": "fi",
+      "similarity": 0.694703292819156,
+      "related": true
+    },
+    {
+      "anchor_id": "6ec5d956-31ed-4c8e-a02c-660c8e9a0b41",
+      "anchor_language": "fi",
+      "item_id": "17d1d265-3a2e-41f1-b78b-cf382c51e92c",
+      "language": "fi",
+      "similarity": 0.587587929546282,
+      "related": true
+    },
+    {
+      "anchor_id": "6ec5d956-31ed-4c8e-a02c-660c8e9a0b41",
+      "anchor_language": "fi",
+      "item_id": "b7b1b8eb-aed1-4f24-89dc-330e8f32a344",
+      "language": "fi",
+      "similarity": 0.557837933180398,
+      "related": true
+    },
+    {
+      "anchor_id": "6ec5d956-31ed-4c8e-a02c-660c8e9a0b41",
+      "anchor_language": "fi",
+      "item_id": "3a71ce6b-8a62-4d2c-87ad-e21b0fc2eb71",
+      "language": "fi",
+      "similarity": 0.540013302894604,
+      "related": true
+    },
+    {
+      "anchor_id": "6ec5d956-31ed-4c8e-a02c-660c8e9a0b41",
+      "anchor_language": "fi",
+      "item_id": "bd2cded9-e823-4d47-a1ad-4de1f997ef64",
+      "language": "fi",
+      "similarity": 0.503359629225009,
+      "related": true
+    },
+    {
+      "anchor_id": "f68cb1e3-5593-4ba9-8c1b-f497e8bb7662",
+      "anchor_language": "fi",
+      "item_id": "aeecf5b7-5a03-4262-8bbb-25280827f968",
+      "language": "fi",
+      "similarity": 0.417359850916613,
+      "related": true
+    },
+    {
+      "anchor_id": "f68cb1e3-5593-4ba9-8c1b-f497e8bb7662",
+      "anchor_language": "fi",
+      "item_id": "c8e8253e-0937-4705-98e9-08ef735d94b9",
+      "language": "fi",
+      "similarity": 0.353721099199856,
+      "related": true
+    },
+    {
+      "anchor_id": "f68cb1e3-5593-4ba9-8c1b-f497e8bb7662",
+      "anchor_language": "fi",
+      "item_id": "d371397d-1290-4b7a-9f31-8355bebaf0cc",
+      "language": "en",
+      "similarity": 0.336197496558842,
+      "related": true
+    },
+    {
+      "anchor_id": "f68cb1e3-5593-4ba9-8c1b-f497e8bb7662",
+      "anchor_language": "fi",
+      "item_id": "b827c181-70f4-4b4f-b5d3-2861af065dd1",
+      "language": "fi",
+      "similarity": 0.31247942415214,
+      "related": false
+    },
+    {
+      "anchor_id": "f68cb1e3-5593-4ba9-8c1b-f497e8bb7662",
+      "anchor_language": "fi",
+      "item_id": "8573f14b-269b-4972-9269-63b17d8d06a4",
+      "language": "fi",
+      "similarity": 0.308489730353715,
+      "related": false
+    },
+    {
+      "anchor_id": "abd72ce1-bba5-49e6-94fd-9492f8f27b16",
+      "anchor_language": "fi",
+      "item_id": "84bf2247-97dc-4d60-bf19-7a930c41e9a8",
+      "language": "fi",
+      "similarity": 0.295920585240073,
+      "related": false
+    },
+    {
+      "anchor_id": "abd72ce1-bba5-49e6-94fd-9492f8f27b16",
+      "anchor_language": "fi",
+      "item_id": "c9a55e3e-39f9-4dea-8e2d-74dbc677d45e",
+      "language": "fi",
+      "similarity": 0.25779902373999,
+      "related": false
+    },
+    {
+      "anchor_id": "abd72ce1-bba5-49e6-94fd-9492f8f27b16",
+      "anchor_language": "fi",
+      "item_id": "200e1bd3-b3d4-45a9-b1e7-aa8d0e74605a",
+      "language": "en",
+      "similarity": 0.25647138191254,
+      "related": false
+    },
+    {
+      "anchor_id": "abd72ce1-bba5-49e6-94fd-9492f8f27b16",
+      "anchor_language": "fi",
+      "item_id": "cea4fcc7-7b9e-429e-bde0-e3325dae648f",
+      "language": "fi",
+      "similarity": 0.251471706392766,
+      "related": false
+    },
+    {
+      "anchor_id": "abd72ce1-bba5-49e6-94fd-9492f8f27b16",
+      "anchor_language": "fi",
+      "item_id": "b2bf39e7-660a-4b1e-9c0c-47578f4bcd99",
+      "language": "fi",
+      "similarity": 0.244586008192426,
+      "related": false
+    },
+    {
+      "anchor_id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+      "anchor_language": "en",
+      "item_id": "388e25bd-668d-43bb-9c0d-28b778c6d6c9",
+      "language": "en",
+      "similarity": 0.531789491604022,
+      "related": true
+    },
+    {
+      "anchor_id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+      "anchor_language": "en",
+      "item_id": "b5f94919-de81-4f48-a71d-a56545b0fca4",
+      "language": "en",
+      "similarity": 0.519285915890733,
+      "related": true
+    },
+    {
+      "anchor_id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+      "anchor_language": "en",
+      "item_id": "7a30b6cf-5443-4d3b-8b37-d249cd05022b",
+      "language": "fi",
+      "similarity": 0.450688705499575,
+      "related": true
+    },
+    {
+      "anchor_id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+      "anchor_language": "en",
+      "item_id": "8d53d58c-5839-40a4-98f6-9050028cdcfd",
+      "language": "en",
+      "similarity": 0.449122961820966,
+      "related": true
+    },
+    {
+      "anchor_id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+      "anchor_language": "en",
+      "item_id": "63ef0dc2-fb71-4b32-8805-fa3218803f2e",
+      "language": "fi",
+      "similarity": 0.441827520108325,
+      "related": true
+    },
+    {
+      "anchor_id": "c5bffc3e-9f76-465b-b3bc-8c945d4d43b0",
+      "anchor_language": "en",
+      "item_id": "ac62282a-2439-4e82-ae05-90213e07bbc5",
+      "language": "fi",
+      "similarity": 0.320751166127417,
+      "related": false
+    },
+    {
+      "anchor_id": "c5bffc3e-9f76-465b-b3bc-8c945d4d43b0",
+      "anchor_language": "en",
+      "item_id": "67077729-b4e2-4473-9162-6d538d727366",
+      "language": "en",
+      "similarity": 0.316480234571142,
+      "related": false
+    },
+    {
+      "anchor_id": "c5bffc3e-9f76-465b-b3bc-8c945d4d43b0",
+      "anchor_language": "en",
+      "item_id": "1118be61-19da-4d1c-9271-4817e5a8947b",
+      "language": "en",
+      "similarity": 0.315527983695166,
+      "related": false
+    },
+    {
+      "anchor_id": "c5bffc3e-9f76-465b-b3bc-8c945d4d43b0",
+      "anchor_language": "en",
+      "item_id": "7dbabc82-789b-43e0-95fc-4b5fa820c1dc",
+      "language": "en",
+      "similarity": 0.312320874634585,
+      "related": false
+    },
+    {
+      "anchor_id": "c5bffc3e-9f76-465b-b3bc-8c945d4d43b0",
+      "anchor_language": "en",
+      "item_id": "3fa87212-cc50-4143-affc-152173b11996",
+      "language": "fi",
+      "similarity": 0.303573090779906,
+      "related": false
+    },
+    {
+      "anchor_id": "19e3ede2-fcfe-4aa0-ac13-6df34c3d0262",
+      "anchor_language": "en",
+      "item_id": "4766d824-d55d-4e45-af8c-0e1a13738c15",
+      "language": "en",
+      "similarity": 0.553925017516755,
+      "related": true
+    },
+    {
+      "anchor_id": "19e3ede2-fcfe-4aa0-ac13-6df34c3d0262",
+      "anchor_language": "en",
+      "item_id": "72191bec-abef-4f69-8d09-7a5da45a703f",
+      "language": "en",
+      "similarity": 0.538424016103809,
+      "related": true
+    },
+    {
+      "anchor_id": "19e3ede2-fcfe-4aa0-ac13-6df34c3d0262",
+      "anchor_language": "en",
+      "item_id": "8d256b2b-a91b-486c-8cf9-634018e5b975",
+      "language": "en",
+      "similarity": 0.521393616754312,
+      "related": true
+    },
+    {
+      "anchor_id": "19e3ede2-fcfe-4aa0-ac13-6df34c3d0262",
+      "anchor_language": "en",
+      "item_id": "2a73e0b5-3ed3-4936-adb8-5aa165d61024",
+      "language": "en",
+      "similarity": 0.499314175388342,
+      "related": true
+    },
+    {
+      "anchor_id": "19e3ede2-fcfe-4aa0-ac13-6df34c3d0262",
+      "anchor_language": "en",
+      "item_id": "0d295c7f-51b4-467f-85e6-543a44b682df",
+      "language": "en",
+      "similarity": 0.453610378132538,
+      "related": true
+    },
+    {
+      "anchor_id": "24160730-c19e-4a6f-b725-bbcbe994251e",
+      "anchor_language": "en",
+      "item_id": "89e376af-642f-42ec-bb6b-0a48a17e8ec2",
+      "language": "en",
+      "similarity": 0.432494393220593,
+      "related": true
+    },
+    {
+      "anchor_id": "24160730-c19e-4a6f-b725-bbcbe994251e",
+      "anchor_language": "en",
+      "item_id": "29785bab-5c80-4d96-971a-fd04a0125ae9",
+      "language": "en",
+      "similarity": 0.421932650440438,
+      "related": true
+    },
+    {
+      "anchor_id": "24160730-c19e-4a6f-b725-bbcbe994251e",
+      "anchor_language": "en",
+      "item_id": "303885b7-f5ad-448b-9bf4-2e0ded327651",
+      "language": "en",
+      "similarity": 0.395285292369191,
+      "related": true
+    },
+    {
+      "anchor_id": "24160730-c19e-4a6f-b725-bbcbe994251e",
+      "anchor_language": "en",
+      "item_id": "1c0bd5cf-29d3-493a-99e3-77a82769ae44",
+      "language": "en",
+      "similarity": 0.389013274530468,
+      "related": true
+    },
+    {
+      "anchor_id": "24160730-c19e-4a6f-b725-bbcbe994251e",
+      "anchor_language": "en",
+      "item_id": "252bc1ba-68c7-4a69-be90-dab62a6e8ff5",
+      "language": "en",
+      "similarity": 0.388271307118943,
+      "related": true
+    },
+    {
+      "anchor_id": "319a5b38-74b7-4435-ba72-b456fd31430c",
+      "anchor_language": "en",
+      "item_id": "bfd3e088-e634-43fa-bb19-25a84033669b",
+      "language": "en",
+      "similarity": 0.577515950759398,
+      "related": true
+    },
+    {
+      "anchor_id": "319a5b38-74b7-4435-ba72-b456fd31430c",
+      "anchor_language": "en",
+      "item_id": "383783ec-3916-4cba-905e-807590e12eb2",
+      "language": "en",
+      "similarity": 0.536414172420328,
+      "related": true
+    },
+    {
+      "anchor_id": "319a5b38-74b7-4435-ba72-b456fd31430c",
+      "anchor_language": "en",
+      "item_id": "5f69a222-201c-4492-a243-b3c258157789",
+      "language": "en",
+      "similarity": 0.471209899448046,
+      "related": true
+    },
+    {
+      "anchor_id": "319a5b38-74b7-4435-ba72-b456fd31430c",
+      "anchor_language": "en",
+      "item_id": "031214ba-21d2-4ad5-a5f1-d954d5f9ef92",
+      "language": "en",
+      "similarity": 0.465013958246272,
+      "related": true
+    },
+    {
+      "anchor_id": "319a5b38-74b7-4435-ba72-b456fd31430c",
+      "anchor_language": "en",
+      "item_id": "0aba11a2-e948-4126-9c90-bc3d4fbcb6a8",
+      "language": "en",
+      "similarity": 0.412345280374859,
+      "related": true
+    },
+    {
+      "anchor_id": "7a65907c-c60f-4cbd-bec5-360e7aab735b",
+      "anchor_language": "en",
+      "item_id": "d27f33b9-5d1e-4c59-a080-f1f7d84fa049",
+      "language": "fi",
+      "similarity": 0.247045552304692,
+      "related": true
+    },
+    {
+      "anchor_id": "7a65907c-c60f-4cbd-bec5-360e7aab735b",
+      "anchor_language": "en",
+      "item_id": "c05fbbd9-fd2e-4c0d-b290-1246b3592499",
+      "language": "fi",
+      "similarity": 0.24686660713557,
+      "related": true
+    },
+    {
+      "anchor_id": "7a65907c-c60f-4cbd-bec5-360e7aab735b",
+      "anchor_language": "en",
+      "item_id": "b6465265-fea7-4c48-855e-2358dfcd059a",
+      "language": "fi",
+      "similarity": 0.240115101042042,
+      "related": false
+    },
+    {
+      "anchor_id": "7a65907c-c60f-4cbd-bec5-360e7aab735b",
+      "anchor_language": "en",
+      "item_id": "cf9bd217-ae08-4cc3-84d4-0cd59e6fb0a3",
+      "language": "en",
+      "similarity": 0.221165916883322,
+      "related": true
+    },
+    {
+      "anchor_id": "7a65907c-c60f-4cbd-bec5-360e7aab735b",
+      "anchor_language": "en",
+      "item_id": "ea0612bc-bd78-4e1f-967f-d2026260ff51",
+      "language": "fi",
+      "similarity": 0.220395302917946,
+      "related": true
+    }
+  ]
+}

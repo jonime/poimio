@@ -44,6 +44,7 @@ evaluation/description-style/review.csv
 evaluation/description-style/key.json
 evaluation/story-groups/review.csv
 evaluation/onboarding/review.csv
+evaluation/related/review.csv
 .vercel
 
 # Source descriptions pending human review

@@ -211,6 +211,14 @@ All 4 improved.
 
 The B-exclusive share fell in all 12 cases. The A-exclusive share rose in all 12. Composite precision@10 fell in 7, stayed the same in 4, and rose in 1. That is the expected cost of a soft penalty: unwanted items become less common, but some relevant items can move down with them. The held-out ranking table without preferences is in [§4.5](#45-held-out-test-run).
 
+### 2.7 More like this
+
+`get_similar_items` ([spec 033](specs/033-more-like-this.md)) finds related links using centered embeddings, without changing feed ranking or calling an LLM. Any eligible item can be the anchor, including an old, rated, opened, hidden-source, or inactive-source item. Eligibility requires a completed enrichment, a nonblank summary, an active-model embedding, and a matching language mean; a missing or ineligible anchor or a zero-length centered vector yields no results.
+
+Candidates must be eligible items from active sources, published within the last 30 days and not in the future. The anchor, the card's visible group members, hidden-source items, and the caller's rated or opened items are excluded. Candidates need centered similarity of at least 0.20 and below 0.74 to the anchor. In descending similarity order, candidates at or above 0.74 to an already accepted result are skipped, regardless of language; this removes near-duplicates, not every version of a story. Up to five results are shown, with no language quota.
+
+The fixed-anchor review returned 50 rows, of which the user marked 35 related (70%); 11 rows were cross-language. The local benchmark's warm median was about 39 ms using 3,282 candidates per anchor, although the imported snapshot represented only about 14 days of volume. The 0.20 floor remains provisional. Results and the demo anchor are recorded in [the review summary](../evaluation/related/summary.json).
+
 ## 3. Source discovery (stretch goal)
 
 Discovery proposes additions to the shared source pool; it never adds a source to ingestion without administrator approval. Release A implements stage (a). Stage (b) remains gated on spec 001 task 15's post-deployment scheduled-run check and handling code-scanning alert #2. The core recommender works without either stage.
@@ -530,6 +538,8 @@ A cold-start feed shows an onboarding card above the list when `has_positive_sig
 The Liked page searches the titles, full summaries, and source names of items already loaded by the page. It trims the query and matches it as a case-insensitive substring in any one field, preserving accents, punctuation, and newest-liked-first order. The result count is relative to the loaded list, which can be smaller than the user's full liked history. The query stays active when the mounted list refreshes after Unlike and starts empty on a new mount.
 
 History is in the signed-in main navigation after Liked. It shows opened and _Seen_ items newest by latest event time, with both badges when applicable, and 20-row keyset pagination through **Load more**. Cards keep their feedback controls and mounted order; subsequent fresh loads reflect current membership.
+
+On Feed, Liked, and History, **More like this** in the card's action menu opens up to five related links directly below the card. The list shows source and relative time, a video badge when applicable, and a language badge when the result's language differs from the card's. It has loading, retry, and empty states; selecting the menu item again or **Close** collapses it. Opening moves focus to the list heading, and closing returns focus to the menu trigger. Related links open in a new tab and do not record opens or feedback. Hiding a feed card's source also hides its list; Undo restores the open list and its loaded rows.
 
 ### 7.2 Gesture safeguards
 

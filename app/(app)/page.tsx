@@ -16,6 +16,7 @@ import { GuestPreview } from "../feed/guest-preview";
 import { RefreshFeedButton } from "../feed/refresh-feed-button";
 import { LocalSignInDialog } from "../login/local-sign-in-dialog";
 import { SignInButton } from "../login/sign-in-button";
+import { AccountDeletedNotice } from "./account-deleted-notice";
 import HomeLoading from "./home-loading";
 
 export const instant = true;
@@ -74,7 +75,9 @@ function CallbackError() {
   );
 }
 
-export default function Home(props: { searchParams: Promise<{ error?: string | string[] }> }) {
+export default function Home(props: {
+  searchParams: Promise<{ account?: string | string[]; error?: string | string[] }>;
+}) {
   return (
     <Suspense fallback={<HomeLoading />}>
       <HomeContent {...props} />
@@ -85,7 +88,7 @@ export default function Home(props: { searchParams: Promise<{ error?: string | s
 async function HomeContent({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string | string[] }>;
+  searchParams: Promise<{ account?: string | string[]; error?: string | string[] }>;
 }) {
   // createClient enters the request-time boundary; identity and personal feed
   // data never enter the shared public preview cache.
@@ -102,6 +105,7 @@ async function HomeContent({
     }
     return (
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8 sm:py-12">
+        <AccountDeletedNotice show={params.account === "deleted"} />
         <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD escapes markup before serialization into HTML.
@@ -164,6 +168,7 @@ async function HomeContent({
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-6">
+      <AccountDeletedNotice show={params.account === "deleted"} />
       {params.error === "callback" && <CallbackError />}
       {params.error === "sign-out" && (
         <Alert variant="destructive">

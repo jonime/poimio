@@ -50,6 +50,10 @@ export function UserMenu({
               <RssIcon data-icon="inline-start" aria-hidden="true" />
               Sources
             </DropdownMenuLinkItem>
+            <DropdownMenuLinkItem render={<Link href="/preferences/account" />} closeOnClick>
+              <UserRoundIcon data-icon="inline-start" aria-hidden="true" />
+              Account
+            </DropdownMenuLinkItem>
             {isAdmin && (
               <DropdownMenuLinkItem render={<Link href="/admin/sources" />} closeOnClick>
                 Source discovery

@@ -83,6 +83,9 @@ it("links the user menu to tune feed and hidden sources", () => {
   expect(container.querySelector('a[href="/preferences/sources"]')?.textContent).toContain(
     "Sources",
   );
+  expect(container.querySelector('a[href="/preferences/account"]')?.textContent).toContain(
+    "Account",
+  );
   expect(container.querySelector('a[href="/admin/sources"]')).toBeNull();
 });
 

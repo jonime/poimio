@@ -1,63 +1,59 @@
 # Final Video Script
 
-Draft narration for [plan.md](plan.md). The timestamps below are estimates; after generating the voice clips, replace them with measured durations and time each scene to its speech. Keep the complete edit under 10 minutes.
+Draft narration for [plan.md](plan.md). Timings are rough scene allocations, not measured speech durations. Generate and review the narration, pace the app actions, and update the timings after a rehearsal. The app footage is captured automatically from a prepared local demo using a fixed selection of real articles and videos; the evaluation uses a separate frozen dataset.
 
 ## 0:00–0:20 — Intro
 
-On screen: browser-rendered title animation; bilingual story cards assemble into the Poimio feed.
+On screen: short title, then the feed.
 
-> This is Poimio, a personal content-discovery app for Finnish and English articles and videos. I'm using a prepared demo account and selected content to make the walkthrough repeatable. The evaluation later uses a separate frozen dataset.
+> Finding interesting things to read and watch across different sources takes time. Poimio brings Finnish and English articles and videos into one feed and learns what interests you. For this demonstration, I've prepared an account and selected real content so the examples are repeatable.
 
-## 0:20–1:05 — Cold start
+## 0:20–0:55 — Getting started
 
-On screen: onboarding topics, then the feed; pause on a card marked with an AI-generated description.
+On screen: select topics and show the feed; pause on a description marked as AI-generated.
 
-> A new account can start with a few topic picks. These become saved preferences directly, without calling a language model. The feed brings together different sources and both languages. When a publisher doesn't provide a usable description, Poimio can generate one and mark it clearly. Recommendations link to the original publishers.
+> A new user can pick a few topics to get started. The feed brings together stories and videos from different sources. When a publisher doesn't provide a usable description, Poimio can generate one with AI and marks it clearly. Each item links to the original source.
 
-## 1:05–2:10 — Feedback loop
+## 0:55–2:00 — Learning interests
 
-On screen: Like an item, refresh, pause on a recommendation explanation; show the cross-language match, then Not interested, Seen, and an exploration card.
+On screen: like a relevant story, refresh, and pause on a recommendation explanation. Show a verified cross-language match, then Not interested and Seen.
 
-> I can like a story and refresh the feed. This Finnish article is recommended because it matches an English story I liked. Not interested is a negative topic signal. Seen is different: it hides an item without teaching the recommender that I dislike its subject. Poimio also reserves a few places for exploration, so the feed can introduce sources I haven't liked yet.
+> When I like a story, Poimio uses that feedback to find related content. Here, it recommends a Finnish article because it's related to an English story I liked. I can also say I'm not interested in a topic. If I've simply seen something already, I can mark it Seen without teaching Poimio that I dislike the subject.
 
-## 2:10–2:55 — Tune feed
+## 2:00–2:45 — Tune feed
 
-On screen: a previously saved preference and its direction; return to the feed.
+On screen: show a prepared request and its editable more/less preferences. Return to a relevant feed result if verified in the demo.
 
-> For a more direct adjustment, I can describe what I want in ordinary language. Poimio turns that request into editable more or less preferences. The language model helps create the preference; ranking uses its saved representation and does not call the model for every feed item.
+> I can also describe what I want in everyday language. This prepared request asks for more electric cars and less motorsport. A language model helps turn it into preferences I can review and edit. Those preferences then help shape the feed.
 
-## 2:55–3:40 — Find more
+## 2:45–3:25 — Discover more
 
-On screen: expand a same-story group, then open More like this.
+On screen: open a verified More like this result, ideally across languages. Show a same-story group if the prepared content supports it.
 
-> When several publishers cover the same story, Poimio can group near-duplicates and keep links to the other coverage. More like this finds related items across languages. These use embeddings and do not change the main feed ranking.
+> If a story catches my eye, More like this finds related articles and videos, including in the other language. When multiple publishers cover the same story, Poimio can also group their coverage together.
 
-## 3:40–4:10 — Sources
+## 3:25–3:45 — Other features
 
-On screen: show a reviewed source description, hide a source, and show the hidden-sources preferences page.
+On screen: briefly show source controls and one or two of History, guest preview, or dark mode.
 
-> The Sources page has a short description for each publisher and lets me control which sources appear. Hiding a source is separate from disliking a topic, and I can restore it later.
+> I can choose which sources appear, and find items I've opened or marked Seen in History. There is also a preview for visitors who haven't signed in.
 
-## 4:10–5:10 — Feature montage
+Adjust the last sentence to match the shots actually included.
 
-On screen: quick cuts of History, Liked search, dark-mode switch, signed-out guest preview, and the Account page. Show the deletion confirmation but do not submit it.
+## 3:45–4:20 — How AI helps
 
-> Opened stories and items marked Seen are available in History. Opening a story is a weak signal, while explicit feedback matters more. Search helps me find an item I previously liked. I can also browse a guest preview, switch the app's theme, and manage my account data: download an export or delete the account. This is only a quick look at those controls.
+On screen: a simple feeds → meaning → personalized feed graphic.
 
-## 5:10–6:35 — Evaluation
+> Poimio collects content from feeds and uses AI embeddings—representations of meaning—to compare stories with the topics and content a user likes. This helps it find related content even when the words or languages differ. A language model also helps with written preferences and missing descriptions.
 
-On screen: an animated browser-rendered chart. Highlight the production blend, average-vector, and nearest-liked; reveal the coverage trade-off and proxy-label caveat as the narration reaches them.
+## 4:20–5:10 — Evaluation
 
-> I evaluated a frozen ranking against the same held-out data and relevance labels. The production blend scored 0.8297 on the evaluation objective, mean precision at ten averaged across four feedback-history sizes, compared with 0.7722 for nearest-liked. Average-vector scored slightly higher at 0.8485, but its persona coverage was lower: 0.4375 versus 0.5833 for production. Newest-first and random scored 0.0400 and 0.2140. These labels were generated by an AI judge, not real users, so the numbers are useful comparisons, not proof of user satisfaction. The result also shows why one headline score is not enough.
+On screen: a simple chart showing the production approach and one comparison, with the relevance and interest-coverage trade-off labeled. Use the held-out results in design §4.5.
 
-## 6:35–7:15 — How it works
+> I compared several recommendation approaches on a separate held-out dataset. The approach used in Poimio balanced relevance with coverage of different interests. Another approach scored a little higher for relevance, but covered fewer interests. An AI model provided the relevance labels, so these results help compare approaches; they don't tell us how satisfied real users would be.
 
-On screen: an animated HTML/SVG pipeline; bring in each stage as it is named.
+## 5:10–5:40 — Lesson and close
 
-> Scheduled jobs collect and normalize feeds. Missing descriptions are handled before embeddings are created. PostgreSQL with pgvector stores the content, and SQL ranks candidates from a user's feedback and preferences. Row-level security protects per-user data, with automated tests checking that users cannot access each other's records.
+On screen: a simple Finnish/English topic visual, then the app URL.
 
-## 7:15–7:50 — Lessons and close
-
-On screen: browser-rendered language-centering visual, then a typographic closing frame with the app URL.
-
-> I learned that multilingual embeddings can confuse language with topic, and that language-centering helped cross-language matching. I also learned that an early ranking result may not hold for people with several interests, so I added validation and a held-out test before choosing the final blend. The next important step is evaluation with real users. Poimio is available at poimio dot C C.
+> One lesson was that the system could sometimes group content by language instead of topic. I adjusted how it compares content to improve cross-language matching. Testing with real users is an important next step. Poimio is available at poimio dot C C.

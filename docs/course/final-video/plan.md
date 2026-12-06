@@ -1,38 +1,36 @@
 # Final Video Plan
 
-Target length: about 8 minutes; hard maximum: 10 minutes. Generate the narration first, then time each app recording and browser-made graphic to its voice clip. Record the deployed app at https://poimio.cc, with short explanatory graphics between demo scenes.
+Target length: about 5–6 minutes; hard maximum: 10 minutes. Show what Poimio does, where AI helps, and how its recommendations were evaluated. Keep the explanation accessible and let the app demonstration carry the story. The timings are provisional: generate and review narration, then adjust the scene lengths to the clips and a paced rehearsal.
 
 ## Run of show
 
-| Time | Segment | What to show |
+| Approx. time | Segment | What to show |
 | --- | --- | --- |
-| 0:00–0:20 | Intro | Browser-rendered animated title: Finnish and English story cards assemble into the Poimio feed. Identify the prepared demo account and distinguish demo content from evaluation data. |
-| 0:20–1:05 | Cold start | Show onboarding topics and the mixed Finnish/English feed. Point out that topic picks initialize preferences without an LLM call; pause on an AI-generated description. |
-| 1:05–2:10 | Feedback loop | Like a relevant story, refresh, and show a recommendation explanation, including a cross-language match. Mark another item Not interested; distinguish Seen as neutral. Show an exploration item and its label. |
-| 2:10–2:55 | Tune feed | Show a saved natural-language preference and its editable more/less direction. Briefly show the feed reflecting it; avoid depending on a live model call. |
-| 2:55–3:40 | Find more | Show a same-story group and open More like this on a card, including a cross-language result if one is available. Optional (only if spec 035 passes its review gate): search one rehearsed query, e.g. "sähköautot", and point out English results; trim the More like this shot to keep the slot length. |
-| 3:40–4:10 | Sources | Show a reviewed source description, hide that source, and show where to restore it. |
-| 4:10–5:10 | Feature montage | Quick, clean cuts: open an item and find it in History; search Liked; switch dark mode; show the signed-out guest preview; show Account export and deletion controls without deleting the demo account. |
-| 5:10–6:35 | Evaluation | Animate a clean browser-rendered comparison chart for production, average-vector, and nearest-liked. Explain the coverage trade-off and that scores use LLM proxy labels, not user satisfaction. |
-| 6:35–7:15 | How it works | Animate the pipeline: feeds → bounded enrichment and embeddings → Supabase/pgvector → personalized ranking. Mention owner-only feedback and automated RLS tests. Optional (only if the interest map ships): a few seconds of the demo account's interest map as the embeddings step, shortening the animation to keep the slot length. |
-| 7:15–7:50 | Lessons and close | Use a simple language-centering visual, then a typographic closing frame. Mention that multi-interest testing changed the selected ranking and real-user evaluation remains future work. End on the live app URL. |
+| 0:00–0:20 | Intro | Brief title and feed. Introduce the problem and Poimio; identify the prepared demo and real, selected content. |
+| 0:20–0:55 | Getting started | Select onboarding topics and show the mixed Finnish/English feed. Pause on a clearly marked AI-generated description. |
+| 0:55–2:00 | Learning interests | Like a relevant story, refresh, and show a useful recommendation explanation, ideally connecting English and Finnish content. Briefly show Not interested and Seen. |
+| 2:00–2:45 | Tune feed | Show a prepared natural-language request, its editable more/less preferences, and a relevant feed result if reproducible. Make clear the request was prepared. |
+| 2:45–3:25 | Discover more | Show More like this, ideally across languages, and a same-story group if the selected content makes it clear. |
+| 3:25–3:45 | Other features | Brief shots of source controls and one or two of History, guest preview, or dark mode. |
+| 3:45–4:20 | How AI helps | A simple graphic: feeds → representations of meaning → personalized feed. Explain embeddings and the separate language-model uses in everyday language. |
+| 4:20–5:10 | Evaluation | Simple graphic with the result and the relevance/interest-coverage trade-off. Explain that AI-generated labels are a proxy, not real-user satisfaction. |
+| 5:10–5:40 | Lesson and close | Explain the cross-language lesson in plain language, mention real-user evaluation as future work, and end with the app URL. |
 
-## Browser-Graphics Experiment
+## Automated recording and demo content
 
-- Build a small local scene page with HTML/CSS and inline SVG or Canvas; start without a new dependency. Make scenes addressable individually so Playwright can capture them deterministically.
-- Generate and review narration clips first. Use each clip's measured duration to set its scene length, with short fixed transitions; leave the app-demo actions paced to the narration.
-- Use browser graphics for the title, recommendation concept, evaluation chart, architecture pipeline, and language-centering visual. Use real evaluation values only on the evaluation scene; keep curated or synthetic articles in a local/demo database or browser fixture, never production, and never present them as evaluation evidence.
-- Record at a fixed viewport with Playwright. Keep motion deterministic; use a controlled cursor path only for app interactions, not randomized behavior that could make captures flaky.
+- Record the **local app**, not the deployed app, with a script such as Playwright controlling the browser, capturing repeatable scene clips at a fixed viewport, and following a deterministic cursor path. Build and verify this recording workflow before relying on it; it does not exist just because it is described here. No manual screen recording should be necessary.
+- Select a small, visually useful fixed set of **real articles and videos** from a read-only production export: include Finnish and English examples, recognizable sources, a good cross-language match, a marked AI-generated description, and useful related or same-story results where available. Review titles, descriptions, thumbnails, links, and the actual in-app behavior before selecting scenes. Do not invent articles or present prepared examples as random live recommendations.
+- Reuse the existing evaluation snapshot export/import workflow where suitable, or prepare a separate demo snapshot with the fields and embeddings the local app needs. The existing import expects an empty local content database and language means; verify compatibility before using it. Do not overwrite the frozen evaluation dataset or its results. Keep a reproducible manifest of selected items and provenance, and keep exported content in an appropriate ignored local location.
+- Confirm the environment target before any database operation. Production access is read-only and uses `.env.production.local` explicitly; all demo accounts, feedback, preferences, and other writes belong in local Supabase. Never seed production or copy production user data. Prepare a dedicated demo account without personal information.
+- Make repeated captures start from a known local state: restore the same content and account feedback before each run, disable ingestion and other background changes during capture, and verify exact scene outcomes. Feed eligibility depends on publication windows, so plan a consistent local recording time or other explicit local-only approach; if dates are adjusted, disclose that the items are real and their demo dates were adjusted. Do not silently present adjusted dates as original publication dates.
+- Prepare narration clips, then capture paced app actions and any short browser-rendered graphics to match. Assemble the clips and narration in a repeatable script or equivalent automated workflow. Re-run a timed rehearsal and inspect the resulting video, including action timing and legibility. Ask before adding any new dependency.
+- Distinguish the curated demonstration from the separately frozen evaluation. Use only the actual held-out results in `docs/design.md` §4.5 in the evaluation graphic; the results measure the ranking scorer, not every behavior in the final feed.
 
-## Preparation
+## Preparation checklist
 
-- [ ] Use a dedicated local/demo environment and account with no personal information; prepare its onboarding, likes, saved preference, History, hidden source, and feed state in advance. Do not seed synthetic content into production.
-- [ ] Rehearse the exact refresh and feedback sequence; restore the demo account afterwards.
-- [ ] Verify an AI-generated description, an exploration item, a same-story group, and a useful More like this result are available; skip or use isolated demo fixtures if live data does not support a scene.
-- [ ] Prepare the guest preview, dark-mode transition, liked search, and Account page as separate short captures. Never confirm account deletion.
-- [ ] Optional search shot: use the cross-language query verified in spec 035's review, rehearse it in the recording environment shortly before recording, and drop the shot if its results drift. Each attempt uses the demo account's daily search limit (30).
-- [ ] Optional interest-map shot: include it only if the feature ships and the demo account's map shows clear, labeled clusters.
-- [ ] Generate the narration and record clip durations before scheduling scenes.
-- [ ] Prototype the title, evaluation chart, and pipeline as browser-rendered scenes; verify the evaluation graphic uses the frozen held-out results in `docs/design.md` §4.5 and labels them as proxy-label estimates.
-- [ ] Keep synthetic/curated demo content separate from evaluation graphics; do not expose credentials, private user data, or admin-only screens.
-- [ ] Record a timed rehearsal. Keep the final edit below 10 minutes, including title and transitions.
+- [ ] Select and review a fixed set of real production content using read-only access; record its provenance and verify suitable cross-language and AI-feature examples.
+- [ ] Prepare an isolated local database, demo account, and reproducible reset procedure; verify feed date windows and disable background changes during recording.
+- [ ] Rehearse the scripted onboarding, feedback, preference, and related-content sequences; verify that each produces the result described in the narration.
+- [ ] Generate and review narration; create simple browser graphics and an evaluation chart with correctly labeled proxy results.
+- [ ] Implement and run the automated browser capture and assembly workflow; inspect the full output and keep it under 10 minutes including transitions.
+- [ ] Check that no credentials, personal data, admin-only screens, or misleading demo or evaluation claims appear in the video.

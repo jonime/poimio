@@ -188,6 +188,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Done                             |
 | [036](specs/036-source-management.md) | Group sources and submit feeds for admin review | 7 | Implemented |
 | [037](specs/037-interest-map.md)                    | Interest map: UMAP of likes and preferences, groups named by topic                              | 7    | Draft                            |
+| [038](specs/038-web-source-discovery.md)            | Web-search source discovery (replaces 027 stage b), reusing 036 feed lookup                     | 7    | Draft                            |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 

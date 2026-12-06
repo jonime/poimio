@@ -72,6 +72,7 @@ try {
       "lib/source-discovery.integration.test.ts",
       "lib/feed.integration.test.ts",
       "lib/similar-items.integration.test.ts",
+      "lib/search.integration.test.ts",
       "lib/onboarding.integration.test.ts",
       "lib/guest-feed.integration.test.ts",
       "lib/thumbnails/backfill.integration.test.ts",

@@ -32,6 +32,7 @@
     "onboarding:embed": "node --env-file-if-exists=.env.local scripts/onboarding-embed.mts",
     "onboarding:check": "node --env-file=.env.local scripts/onboarding-check.mts",
     "related:check": "node --env-file=.env.local scripts/related-check.mts",
+    "search:check": "node --env-file=.env.local scripts/search-check.mts",
     "eval:story-groups": "node scripts/evaluation-story-groups.mts",
     "eval:freeze": "node scripts/freeze-evaluation.mts",
     "lint": "biome check .",

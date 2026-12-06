@@ -1,0 +1,74 @@
+{
+  "queries": [
+    {
+      "id": "q01-ev",
+      "language": "fi",
+      "query": "sähköautot",
+      "crossLanguageDirection": "fi->en",
+      "rubric": "Electric vehicles, EV batteries, charging, or EV automakers."
+    },
+    {
+      "id": "q02-cyber",
+      "language": "fi",
+      "query": "tietoturva ja kyberhyökkäykset",
+      "crossLanguageDirection": "fi->en",
+      "rubric": "Cybersecurity, vulnerabilities, data breaches, malware, or ransomware."
+    },
+    {
+      "id": "q03-ai",
+      "language": "fi",
+      "query": "tekoäly",
+      "crossLanguageDirection": null,
+      "rubric": "Artificial intelligence, LLMs, AI tools, or AI regulation and business."
+    },
+    {
+      "id": "q04-hockey",
+      "language": "fi",
+      "query": "jääkiekko ja talviurheilu",
+      "crossLanguageDirection": null,
+      "rubric": "Ice hockey, winter sports, or Finnish sports leagues."
+    },
+    {
+      "id": "q05-culture",
+      "language": "fi",
+      "query": "suomalainen kulttuuri ja elokuvat",
+      "crossLanguageDirection": null,
+      "rubric": "Finnish culture, music, film, books, or arts."
+    },
+    {
+      "id": "q06-fi-politics",
+      "language": "en",
+      "query": "Finnish politics and economy",
+      "crossLanguageDirection": "en->fi",
+      "rubric": "Finnish government, politics, parliament, public policy, or Finland's economy."
+    },
+    {
+      "id": "q07-space",
+      "language": "en",
+      "query": "Mars missions and space exploration",
+      "crossLanguageDirection": null,
+      "rubric": "Spaceflight, NASA missions, Mars, rockets, or astronomy."
+    },
+    {
+      "id": "q08-climate",
+      "language": "en",
+      "query": "climate change and renewable energy",
+      "crossLanguageDirection": null,
+      "rubric": "Climate change, emissions, renewable energy, or environmental policy."
+    },
+    {
+      "id": "q09-oss",
+      "language": "en",
+      "query": "open source software and Linux",
+      "crossLanguageDirection": null,
+      "rubric": "Open-source software, Linux, programming tools, or developer ecosystems."
+    },
+    {
+      "id": "q10-gadgets",
+      "language": "en",
+      "query": "smartphones and consumer gadgets",
+      "crossLanguageDirection": null,
+      "rubric": "Smartphones, laptops, consumer hardware, or personal tech devices."
+    }
+  ]
+}

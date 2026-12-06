@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   typedRoutes: true,
+  logging: { serverFunctions: false },
   // Keep the RSC header visible so Proxy can defer navigation requests to Next.js.
   skipProxyUrlNormalize: true,
   async redirects() {

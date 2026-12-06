@@ -23,11 +23,16 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-it("shows History only for signed-in navigation", async () => {
+it("shows History and Search only for signed-in navigation", async () => {
   await act(async () => root.render(<AppNav />));
   expect(container.querySelector('a[href="/history"]')?.textContent).toBe("History");
+  const searchLink = container.querySelector('a[href="/search"]');
+  expect(searchLink?.getAttribute("aria-label")).toBe("Search");
+  expect(searchLink?.textContent).toContain("Search");
+  expect(searchLink?.querySelector("svg")).not.toBeNull();
 
   await act(async () => root.render(<AppNav guest />));
   expect(container.querySelector('a[href="/history"]')).toBeNull();
+  expect(container.querySelector('a[href="/search"]')).toBeNull();
   expect(container.textContent).toContain("Home");
 });

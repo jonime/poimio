@@ -7,7 +7,7 @@ Poimio is a personal content discovery app: it ingests Finnish and English RSS/A
 - [docs/plan.md](docs/plan.md) — scope, deliverables, schedule, decisions
 - [docs/design.md](docs/design.md) — architecture, recommender, security rules, data model
 - [docs/specs/](docs/specs/) — feature specs; **read the relevant spec before implementing**
-- [docs/ai-log.md](docs/ai-log.md) — log of significant AI-assisted work
+- [docs/ai-log.md](docs/ai-log.md) — index for significant AI-assisted work in `docs/ai-log/`
 
 ## Workflow (spec-driven)
 
@@ -15,7 +15,7 @@ Poimio is a personal content discovery app: it ingests Finnish and English RSS/A
 2. Implement only what the spec asks for. If something is unclear or missing, stop and ask instead of guessing; propose spec changes explicitly.
 3. Each task is done when its acceptance criteria pass and `lint`, `typecheck`, and `test` pass.
 4. Tick off the task in the spec. The human reviews the diff and commits.
-5. Significant AI-assisted steps get a short entry in `docs/ai-log.md`. Very small bug fixes and minor tweaks (for example, copy edits, small styling adjustments, or narrowly scoped fixes) do not need an entry; do not ask for a model confirmation for those changes. Before each edit to `docs/ai-log.md`, ask the user to confirm the exact model for that entry. Never infer or reuse a model from earlier messages or existing log entries, including when the model selector is set to Auto. If the user has not confirmed the model for this entry, do not edit the AI log.
+5. Significant AI-assisted steps get a short entry in a new file in `docs/ai-log/`. Name it `YYYY-MM-DD-task-unique-suffix.md` using a short random suffix, and include the date, task, tool, exact model, what the AI did, and what the human decided, changed, or verified. Do not maintain a shared list of entries. Very small bug fixes and minor tweaks (for example, copy edits, small styling adjustments, or narrowly scoped fixes) do not need an entry; do not ask for a model confirmation for those changes. Before creating or editing an entry in `docs/ai-log/`, ask the user to confirm the exact model for that entry. Never infer or reuse a model from earlier messages or existing log entries, including when the model selector is set to Auto. If the user has not confirmed the model for this entry, do not create or edit that entry.
 
 ## Stack
 

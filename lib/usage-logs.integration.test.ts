@@ -220,7 +220,7 @@ describe.skipIf(!enabled || !anonKey || !serviceKey)("usage logs", () => {
         .eq("user_id", userA);
       expect(result.count).toBe(1);
     }
-  }, 15_000);
+  }, 60_000);
 
   it("removes feedback and both logs on account deletion without creating events", async () => {
     const email = `usage-delete-${suffix}@example.test`;

@@ -606,6 +606,65 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       }
     });
 
+    it("keeps cold-start click filtering and negative signals identical to Seen", async () => {
+      const { userAClient, userBClient } = clients();
+      if (!userAId || !userBId) throw new Error("Fixture users are missing.");
+
+      expect(
+        (await userAClient.rpc("record_click", { p_item_id: itemIds.get("candidate-close") }))
+          .error,
+      ).toBeNull();
+      await setFeedback(userBClient, "candidate-close", "seen");
+      for (const [client, userId] of [
+        [userAClient, userAId],
+        [userBClient, userBId],
+      ] as const) {
+        await setFeedback(client, "disliked-fi", "not_interested");
+        await insertPreference({
+          userId,
+          label: "Less of a topic",
+          direction: "less",
+          fi: axisVector(1),
+          en: addVectors(meanVectors.en, axisVector(31)),
+        });
+      }
+
+      const clicked = await getFeed(userAClient);
+      const seen = await getFeed(userBClient);
+      expect(clicked.length).toBeGreaterThan(0);
+      expect(clicked.map(({ score: _score, ...row }) => row)).toEqual(
+        seen.map(({ score: _score, ...row }) => row),
+      );
+      clicked.forEach((row, index) => {
+        expect(row.score).toBeCloseTo(seen[index]?.score ?? Number.NaN, 4);
+        expect(row.reason).not.toBe("opened");
+      });
+      for (const key of ["candidate-close", "candidate-cross-related"]) {
+        expect(clicked.some((row) => row.id === itemIds.get(key))).toBe(false);
+      }
+    });
+
+    it("still scores clicks when an eligible more preference starts personalization", async () => {
+      const { userAClient } = clients();
+      if (!userAId) throw new Error("Fixture user A is missing.");
+      await insertPreference({
+        userId: userAId,
+        label: "More of a topic",
+        direction: "more",
+        fi: axisVector(2),
+        en: addVectors(meanVectors.en, axisVector(30)),
+      });
+      expect(
+        (await userAClient.rpc("record_click", { p_item_id: itemIds.get("candidate-close") }))
+          .error,
+      ).toBeNull();
+
+      const feed = await getFeed(userAClient);
+      const opened = feed.find((row) => row.id === itemIds.get("liked-fi"));
+      expect(opened?.reason).toBe("opened");
+      expect(opened?.because_item_id).toBe(itemIds.get("candidate-close"));
+    });
+
     it("uses clicks as opened explanations and filters same-story references in either language", async () => {
       const { userAClient } = clients();
       await setFeedback(userAClient, "page-old-like", "like");

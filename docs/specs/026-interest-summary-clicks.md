@@ -1,6 +1,6 @@
 # 026 — Interest summary and click tracking
 
-**Status:** Done (click release complete; failed optional interest summary cut)
+**Status:** Done (click release complete; cold-start performance follow-up complete; optional interest summary cut)
 **Milestone:** Final (week 6)  
 **Depends on:** 021 (`llm_usage`, `reserve_llm_call`, Tune feed page, scorer signals), 025 (current `get_feed`, member links)  
 **Estimate:** 18 h
@@ -146,6 +146,10 @@ Each criterion belongs to one task. Tasks 1–4 (clicks, History, and their priv
    2. The privacy page states the summary storage, Clear, and what is sent to OpenAI, as described above.
    3. design.md §2.1 (click weighting, no tuning), §2.2 (opened items excluded and used as story references; `get_feed` is `STABLE`), §2.5 (interest summary), §6 (new tables, `llm_usage` kinds), and §7 (opened explanation, recording, History page) are updated; plan.md §7.1 marks the spec; the AI log entry follows AGENTS.md (the agent asks the user to confirm the model first).
 7. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass; tasks touching the database also pass `pnpm test:integration` with 0 skipped.
+8. **Task 7 — cold-start feed performance follow-up**
+   1. When there is no eligible like or `more` preference, avoid scoring clicks in `get_feed`; still exclude opened items and use them as covered-story references. Preserve cold-start ordering, scores, explanations, grouping, dislikes and `less` preferences.
+   2. Eligible likes and `more` preferences still use click signals; scorer API, function attributes, grants, isolation, and personalized behavior remain unchanged. Integration tests cover both paths and their output parity.
+   3. On a disposable local fixture with approximately 3,200 recent candidates and four clicks, record warm `get_feed` timings before and after the migration under the same conditions. The optimized cold-start path must improve on the baseline.
 
 ## Tasks
 
@@ -155,6 +159,9 @@ Each criterion belongs to one task. Tasks 1–4 (clicks, History, and their priv
 - [x] 4. Record clicks from feed and member links; "which you opened" explanation; browser check; click privacy text (criterion 4). Tasks 1–4 ship together.
 - [x] 5. Cut the interest-summary backend and usage kind after the check failed; remove the shipped table in a forward migration.
 - [x] 6. Keep Tune feed focused on preferences, remove summary privacy text, and document the cut decision plus the required AI-log entry.
+- [x] 7. Optimize cold-start click scoring with a forward migration, parity tests, and local timing comparison (criterion 8).
+
+Task 7 verification (6 Dec 2026): on an isolated local Supabase stack, 3,204 recent items across 10 sources and four clicks with no positive signals returned 30 rows. After one warm-up, the median of 10 database calls fell from 768.7 ms to 69.5 ms. A comparison in one transaction, using the same database clock, returned identical rows including scores. Lint, typecheck, unit tests, and all 171 integration tests passed; the integration runner's local-port checks were adjusted only in the disposable test copy. A local browser check signed in, navigated History → Feed, and displayed 30 cards without the four opened items.
 
 ## Decisions
 

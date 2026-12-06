@@ -175,8 +175,8 @@ describe("admin source discovery page", () => {
   it("sorts candidates, separates statuses, hides terminal rows, and renders text safely", async () => {
     const dom = new JSDOM(await renderPage());
     const text = dom.window.document.body.textContent ?? "";
-    const names = [...dom.window.document.querySelectorAll('[role="group"]')].map((card) =>
-      card.getAttribute("aria-label"),
+    const names = [...dom.window.document.querySelectorAll('[role="group"][aria-label]')].map(
+      (card) => card.getAttribute("aria-label"),
     );
 
     expect(text).toContain("Last run:");

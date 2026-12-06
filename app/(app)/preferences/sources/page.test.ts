@@ -3,12 +3,13 @@ import { renderToReadableStream } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SourcesPage from "./page";
 
-const { auth, createClient, from, select, eq } = vi.hoisted(() => ({
+const { auth, createClient, from, select, eq, rpc } = vi.hoisted(() => ({
   auth: { getClaims: vi.fn() },
   createClient: vi.fn(),
   from: vi.fn(),
   select: vi.fn(),
   eq: vi.fn(),
+  rpc: vi.fn(),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
@@ -36,7 +37,8 @@ const sources = [
 
 beforeEach(() => {
   vi.resetAllMocks();
-  createClient.mockResolvedValue({ auth, from });
+  createClient.mockResolvedValue({ auth, from, rpc });
+  rpc.mockResolvedValue({ data: false, error: null });
   auth.getClaims.mockResolvedValue(claims);
   from.mockReturnValue({ select });
   select.mockReturnValue({ eq });
@@ -67,6 +69,9 @@ describe("Sources page", () => {
       ["is_active", true],
       ["user_id", "user-a"],
     ]);
+    expect(
+      [...document.querySelectorAll("section h2")].map((heading) => heading.textContent),
+    ).toEqual(["Feeds", "Videos"]);
     const rows = [...document.querySelectorAll('[data-slot="field"]')];
     expect(rows.map((row) => row.querySelector("label")?.textContent)).toEqual([
       "Alpha",
@@ -85,6 +90,40 @@ describe("Sources page", () => {
       rows.map((row) => row.querySelector('[role="switch"]')?.getAttribute("aria-checked")),
     ).toEqual(["true", "true", "false"]);
     dom.window.close();
+  });
+
+  it("sorts enabled sources first within each group on page load", async () => {
+    const implementation = eq.getMockImplementation();
+    eq.mockImplementation((column, value) =>
+      column === "user_id"
+        ? Promise.resolve({ data: [{ source_id: "a" }, { source_id: "b" }], error: null })
+        : implementation?.(column, value),
+    );
+    const dom = new JSDOM(await html());
+    expect(
+      [...dom.window.document.querySelectorAll('[data-slot="field"] label')].map(
+        (label) => label.textContent,
+      ),
+    ).toEqual(["Zebra", "Alpha", "alpha"]);
+    dom.window.close();
+  });
+
+  it("omits an empty source group", async () => {
+    eq.mockResolvedValueOnce({ data: [sources[0]], error: null });
+    const dom = new JSDOM(await html());
+    expect(
+      [...dom.window.document.querySelectorAll("section h2")].map((heading) => heading.textContent),
+    ).toEqual(["Feeds"]);
+    dom.window.close();
+  });
+
+  it("shows the add source button only to verified admins", async () => {
+    rpc.mockResolvedValue({ data: true, error: null });
+    expect(await html()).toContain("Add source");
+    rpc.mockResolvedValue({ data: false, error: null });
+    expect(await html()).not.toContain("Add source");
+    rpc.mockResolvedValue({ data: null, error: new Error("failed") });
+    expect(await html()).not.toContain("Add source");
   });
 
   it("shows an empty state when there are no active sources", async () => {

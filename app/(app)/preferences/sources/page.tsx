@@ -2,12 +2,12 @@ import { CircleAlertIcon } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
-import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
-import { FieldGroup } from "@/components/ui/field";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isSourceDiscoveryAdmin } from "@/lib/source-discovery-access";
 import { createClient } from "@/lib/supabase/server";
-import { SourceRow } from "./source-row";
+import { AddSourceDialog } from "./add-source-dialog";
+import { SourceGroups } from "./source-groups";
 
 export const instant = true;
 
@@ -37,9 +37,10 @@ async function SourcesContent() {
   const userId = data?.claims?.sub;
   if (error || !userId) redirect("/login");
 
-  const [sources, hidden] = await Promise.all([
+  const [sources, hidden, isAdmin] = await Promise.all([
     supabase.from("sources").select("id,name,language,kind,description").eq("is_active", true),
     supabase.from("hidden_sources").select("source_id").eq("user_id", userId),
+    isSourceDiscoveryAdmin(supabase),
   ]);
 
   if (sources.error || hidden.error) {
@@ -53,50 +54,29 @@ async function SourcesContent() {
 
   if (sources.data.length === 0) {
     return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyTitle>No active sources</EmptyTitle>
-        </EmptyHeader>
-      </Empty>
+      <>
+        {isAdmin && <AddSourceDialog />}
+        <Empty>
+          <EmptyHeader>
+            <EmptyTitle>No active sources</EmptyTitle>
+          </EmptyHeader>
+        </Empty>
+      </>
     );
   }
 
   const hiddenIds = new Set(hidden.data.map((row) => row.source_id));
   const sortedSources = sources.data.toSorted(
-    (a, b) => sourceNameOrder.compare(a.name, b.name) || a.id.localeCompare(b.id),
+    (a, b) =>
+      Number(hiddenIds.has(a.id)) - Number(hiddenIds.has(b.id)) ||
+      sourceNameOrder.compare(a.name, b.name) ||
+      a.id.localeCompare(b.id),
   );
 
   return (
     <div className="flex flex-col gap-6">
-      {(
-        [
-          ["rss", "Feeds"],
-          ["youtube", "Videos"],
-        ] as const
-      ).map(([kind, title]) => {
-        const group = sortedSources.filter((source) => source.kind === kind);
-        if (group.length === 0) return null;
-        return (
-          <section key={kind} aria-labelledby={`sources-${kind}`} className="flex flex-col gap-3">
-            <h2 id={`sources-${kind}`} className="text-lg font-semibold">
-              {title}
-            </h2>
-            <Card>
-              <CardContent>
-                <FieldGroup>
-                  {group.map((source) => (
-                    <SourceRow
-                      key={source.id}
-                      source={source}
-                      visible={!hiddenIds.has(source.id)}
-                    />
-                  ))}
-                </FieldGroup>
-              </CardContent>
-            </Card>
-          </section>
-        );
-      })}
+      {isAdmin && <AddSourceDialog />}
+      <SourceGroups sources={sortedSources} hiddenIds={[...hiddenIds]} />
     </div>
   );
 }

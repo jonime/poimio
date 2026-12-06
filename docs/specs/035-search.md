@@ -1,6 +1,6 @@
 # 035 — Search in your own words
 
-**Status:** Approved  
+**Status:** Done  
 **Milestone:** Final (weeks 6–7)  
 **Depends on:** 033 (related-items walk, compact link rows), 021 (`llm_usage`, `reserve_llm_call`), 022 (hidden sources)  
 **Estimate:** 5 h implementation; setup, the review, and human judgments about 2 h, time-boxed before UI work

@@ -1,5 +1,5 @@
+import { JSDOM } from "jsdom";
 import { detectFormat, parseFeed } from "./normalize/parse.ts";
-import { decodeEntities } from "./normalize/text.ts";
 import { fetchPublicUrl } from "./public-http.ts";
 import { normalizeSourceFeedUrl } from "./source-discovery.ts";
 
@@ -12,24 +12,14 @@ export type ManualSource = {
   sampleTitles: string[];
 };
 
-function attributes(tag: string): Record<string, string | undefined> {
-  const result: Record<string, string | undefined> = {};
-  for (const match of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
-    result[(match[1] ?? "").toLowerCase()] = decodeEntities(match[2] ?? match[3] ?? match[4] ?? "");
-  }
-  return result;
-}
-
 export function findFeedLink(html: string, base: string): string | null {
-  const head = html
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
-  for (const tag of head.match(/<link\b[^>]*>/gi) ?? []) {
-    const attrs = attributes(tag);
-    if (!attrs.rel?.toLowerCase().split(/\s+/).includes("alternate")) continue;
-    if (!/^(application\/(rss|atom)\+xml)$/i.test(attrs.type ?? "") || !attrs.href) continue;
+  const document = new JSDOM(html, { url: base }).window.document;
+  for (const link of document.querySelectorAll<HTMLLinkElement>("link")) {
+    if (!link.relList.contains("alternate")) continue;
+    if (!/^(application\/(rss|atom)\+xml)$/i.test(link.type) || !link.hasAttribute("href"))
+      continue;
     try {
-      return new URL(attrs.href, base).href;
+      return new URL(link.href).href;
     } catch {
       return null;
     }

@@ -29,6 +29,10 @@ describe("manual source discovery", () => {
     const html = `<head><script>const text = '<link rel="alternate" type="application/rss+xml" href="https://wrong.example/feed">';</script></head><body><link rel="alternate" type="application/atom+xml" href="/videos"></body>`;
     expect(findFeedLink(html, "https://example.com/")).toBe("https://example.com/videos");
   });
+  it("ignores feed links inside comments", () => {
+    const html = `<head><!-- <link rel="alternate" type="application/rss+xml" href="/comment-feed"> --></head>`;
+    expect(findFeedLink(html, "https://example.com/")).toBeNull();
+  });
   it("fetches the discovered feed and allows an empty feed", async () => {
     fetchMock.mockResolvedValueOnce(
       response(

@@ -1,6 +1,7 @@
 import { Buffer } from "node:buffer";
 import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, EMBEDDING_MODEL_VERSION } from "./embeddings.ts";
 import { compositePersonas } from "./evaluation-replay.ts";
+import { readLimitedJson } from "./openai-response.ts";
 import { requireDefined } from "./required.ts";
 
 export const PREFERENCE_EMBEDDING_TIMEOUT_MS = 10_000;
@@ -288,8 +289,21 @@ export async function embedPreferenceDescriptions(input: {
     body,
     signal: AbortSignal.timeout(timeoutMs),
   });
-  const payload = (await response.json()) as EmbeddingResponse;
-  if (!response.ok || !Array.isArray(payload.data) || payload.data.length !== texts.length) {
+  if (!response.ok) {
+    await response.body?.cancel();
+    const error = new Error(
+      `OpenAI embeddings request failed: HTTP ${response.status}`,
+    ) as Error & {
+      status?: number;
+    };
+    error.status = response.status;
+    throw error;
+  }
+  const payload = (await readLimitedJson(
+    response,
+    PREFERENCE_EMBEDDING_MAX_BODY_BYTES,
+  )) as EmbeddingResponse;
+  if (!Array.isArray(payload.data) || payload.data.length !== texts.length) {
     throw new Error(`OpenAI embeddings request failed: HTTP ${response.status}`);
   }
   const ordered = new Array<number[]>(texts.length);

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       subtitle={
         <p className="text-sm text-muted-foreground">
-          Last updated: <time dateTime="2026-12-04">4 December 2026</time>
+          Last updated: <time dateTime="2026-12-06">6 December 2026</time>
         </p>
       }
     >
@@ -104,8 +104,11 @@ export default function PrivacyPage() {
         </p>
         <p>
           OpenAI processes public feed titles and descriptions to create numerical representations
-          used for recommendations. Tune feed requests send the request text you enter. Poimio does
-          not send source names, account information, click history, or seen-item history to OpenAI.
+          used for recommendations. Tune feed requests send the request text you enter. When you
+          search, Poimio sends your search text to OpenAI to find similar items, under OpenAI&apos;s
+          API data policy. Poimio does not store or log your search text. An account-linked record
+          of the search&apos;s kind and time counts toward the daily limit. Poimio does not send
+          source names, account information, click history, or seen-item history to OpenAI.
           Recommendation comparisons run in the database.
         </p>
         <p>

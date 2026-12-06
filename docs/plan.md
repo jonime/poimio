@@ -185,7 +185,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [032](specs/032-onboarding-topics.md)               | Onboarding: topic picks on the feed become saved preferences (no LLM)                           | 6    | Done                             |
 | [033](specs/033-more-like-this.md)                  | "More like this": similar items under a card, across languages                                  | 6    | Done                             |
 | [034](specs/034-dark-mode.md)                       | Dark mode: system setting plus a Light/Dark/System choice                                       | 6    | Done                             |
-| [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Draft                            |
+| [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Done                             |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 

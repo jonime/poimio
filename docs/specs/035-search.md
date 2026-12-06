@@ -127,9 +127,9 @@ Let a signed-in user search recent items by meaning, in Finnish or English, and 
 
 ## Tasks
 
-- [ ] 1. `search_items`, `search` usage kind, metrics fix, integration tests, benchmark, `pnpm search:check`, review, floor (criterion 1). Time-boxed; stop if the gate fails.
-- [ ] 2. `searchItems`, Search page, navigation (criterion 2).
-- [ ] 3. Privacy text and docs (criterion 3).
+- [x] 1. `search_items`, `search` usage kind, metrics fix, integration tests, benchmark, `pnpm search:check`, review, floor (criterion 1). Time-boxed; stop if the gate fails.
+- [x] 2. `searchItems`, Search page, navigation (criterion 2).
+- [x] 3. Privacy text and docs (criterion 3).
 
 ## Decisions
 

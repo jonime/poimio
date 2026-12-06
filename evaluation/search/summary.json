@@ -1,0 +1,3927 @@
+{
+  "as_of": "2026-12-06T08:38:31.808Z",
+  "snapshot_manifest_sha256": "6a8057e2a2278c945d167a21e3cff344a45bfecc5a5d259cb944ab400bd4b314",
+  "means": [
+    {
+      "language": "en",
+      "item_count": 522,
+      "mean_prefix": [
+        0.0033874582,
+        0.0046200966,
+        0.017631933,
+        0.028716227
+      ]
+    },
+    {
+      "language": "fi",
+      "item_count": 239,
+      "mean_prefix": [
+        -0.014226,
+        -0.019126253,
+        0.02120162,
+        0.003366452
+      ]
+    }
+  ],
+  "benchmark": {
+    "eligible_items": 1181,
+    "cold_ms": 22.283592999999996,
+    "warm_median_ms": 10.805910000000267,
+    "warm_p95_ms": 14.417617000000064,
+    "target_met": true,
+    "per_query": [
+      {
+        "id": "q01-ev",
+        "median_ms": 11.673343500000001,
+        "p95_ms": 12.662110999999982
+      },
+      {
+        "id": "q02-cyber",
+        "median_ms": 11.452962000000014,
+        "p95_ms": 14.252584999999954
+      },
+      {
+        "id": "q03-ai",
+        "median_ms": 10.121615499999962,
+        "p95_ms": 11.554262000000108
+      },
+      {
+        "id": "q04-hockey",
+        "median_ms": 11.462225500000159,
+        "p95_ms": 14.419373000000178
+      },
+      {
+        "id": "q05-culture",
+        "median_ms": 12.037739999999985,
+        "p95_ms": 13.904871000000185
+      },
+      {
+        "id": "q06-fi-politics",
+        "median_ms": 12.142170000000078,
+        "p95_ms": 14.610418000000209
+      },
+      {
+        "id": "q07-space",
+        "median_ms": 10.013911500000177,
+        "p95_ms": 10.800807000000532
+      },
+      {
+        "id": "q08-climate",
+        "median_ms": 10.172132499999407,
+        "p95_ms": 11.490238999999747
+      },
+      {
+        "id": "q09-oss",
+        "median_ms": 13.181566000000203,
+        "p95_ms": 15.479529000000184
+      },
+      {
+        "id": "q10-gadgets",
+        "median_ms": 11.590346000000409,
+        "p95_ms": 14.646118999999999
+      }
+    ]
+  },
+  "queries": [
+    {
+      "id": "q01-ev",
+      "language": "fi",
+      "query": "sähköautot",
+      "crossLanguageDirection": "fi->en",
+      "rubric": "Electric vehicles, EV batteries, charging, or EV automakers.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "d27f33b9-5d1e-4c59-a080-f1f7d84fa049",
+          "title": "Sähköauton matka katkeaa useammin rengasrikkoon kuin akkuongelmiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.380235958436596
+        },
+        {
+          "rank": 2,
+          "id": "f53d21b7-bfc7-4d52-991c-3aeca9cdf379",
+          "title": "Sähköpotkulautailuun liittyvät onnettomuudet vähenivät Helsingissä lähes kolmanneksen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.325036879470699
+        },
+        {
+          "rank": 3,
+          "id": "b6465265-fea7-4c48-855e-2358dfcd059a",
+          "title": "Kainuussa epämääräisiä sähkölaitteiden tarkastuksia kotiovilla – sähköverkkoyhtiö: Emme tee tällaisia",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.287453050696285
+        },
+        {
+          "rank": 4,
+          "id": "1f377bb9-281f-4e77-ab57-eea933981464",
+          "title": "Real Motors’ Project Ares is a cyberpunk fantasy made real",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.260754710564706
+        },
+        {
+          "rank": 5,
+          "id": "3e5eb93a-c48f-40ae-92fe-b894c3217f61",
+          "title": "Pörssisähkön hinta alkaa nousta iltapäivällä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.227533220561518
+        },
+        {
+          "rank": 6,
+          "id": "669781a6-716d-4389-919b-63cde7be5937",
+          "title": "Parking-app convenience fees in 312 U.S. cities (median $0.35 per session)",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.221468872103925
+        },
+        {
+          "rank": 7,
+          "id": "ea0612bc-bd78-4e1f-967f-d2026260ff51",
+          "title": "Lupa tuli: Teslalla saa nyt ajaa ”ilman käsiä”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.217870417275418
+        },
+        {
+          "rank": 8,
+          "id": "fc7520f7-3acf-4185-b9be-92217dde0b4b",
+          "title": "Tesla expands robotaxi service to San Antonio",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.201301384791131
+        },
+        {
+          "rank": 9,
+          "id": "a8bc91e1-e967-48c0-b745-df71bd4439ae",
+          "title": "No more Cybertrucks; Musk moves on from the angular metallic flop",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.199791106610973
+        },
+        {
+          "rank": 10,
+          "id": "a5b8894d-2f5f-4045-bd11-a1feca240497",
+          "title": "Tesla will stop making the Cybertruck in 2027",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.195166150850701
+        },
+        {
+          "rank": 11,
+          "id": "15081f7d-814d-4d81-9fec-c74035377222",
+          "title": "Toyota brand Scion is back and it's going to sell a kei truck in America",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.194363962513815
+        },
+        {
+          "rank": 12,
+          "id": "97f5d19f-4d06-4bc5-8feb-3c318bf037e8",
+          "title": "TechCrunch Mobility: The Cybertruck experiment is over",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.192822276849522
+        },
+        {
+          "rank": 13,
+          "id": "9c20f30b-a2cd-4d5f-a8a0-5f105baa80c2",
+          "title": "Only 16% of U.S. fast-charging stations meet federal NEVI standards (open data)",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.192790475498585
+        },
+        {
+          "rank": 14,
+          "id": "a4f9ee92-da5c-46c3-8112-62990161d78a",
+          "title": "Espoo jatkaa johtajien autoetuja kritiikistä huolimatta: kulut yli 1,7 miljoonaa sopimuskaudelta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.192197555555307
+        },
+        {
+          "rank": 15,
+          "id": "72fa3727-0bd1-4ff9-8ea6-771b5e5ff074",
+          "title": "Pyöräilijä jäi pakettiauton alle ja kuoli Mynämäellä – kuljettaja väittää oikeudessa uhrin ajaneen keskellä autotietä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.187372682374639
+        },
+        {
+          "rank": 16,
+          "id": "482c537a-1520-4cfa-b5cc-6b243947cf77",
+          "title": "Tesla to wind down Cybertruck production",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.187107003991392
+        },
+        {
+          "rank": 17,
+          "id": "cc38b21d-223b-4398-9f51-90430e13d3d0",
+          "title": "Smart home devices should work without the internet",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.183824488186856
+        },
+        {
+          "rank": 18,
+          "id": "71744c4f-4c99-4377-9107-1799a5c3df1c",
+          "title": "YK:n ilmastokokouksessa alkaa Turkissa – nyt väännetään sähköistymisestä, joka voisi vähentää maailman päästöjä isosti",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.181490528599109
+        },
+        {
+          "rank": 19,
+          "id": "51ac712a-9b16-44d1-aced-3e523b220995",
+          "title": "Unlocking any car from X brand in most of the world",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.177221812728208
+        },
+        {
+          "rank": 20,
+          "id": "e11d847d-59a0-4f0c-b0f5-4ebc262c0ff9",
+          "title": "Vedättikö puhelinliittymän myyjä sinua? Kerro kokemuksestasi",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.17716033231545
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "d27f33b9-5d1e-4c59-a080-f1f7d84fa049",
+          "title": "Sähköauton matka katkeaa useammin rengasrikkoon kuin akkuongelmiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.390914155483614
+        },
+        {
+          "rank": 2,
+          "id": "f53d21b7-bfc7-4d52-991c-3aeca9cdf379",
+          "title": "Sähköpotkulautailuun liittyvät onnettomuudet vähenivät Helsingissä lähes kolmanneksen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.331351246410581
+        },
+        {
+          "rank": 3,
+          "id": "1f377bb9-281f-4e77-ab57-eea933981464",
+          "title": "Real Motors’ Project Ares is a cyberpunk fantasy made real",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.290682024029113
+        },
+        {
+          "rank": 4,
+          "id": "b6465265-fea7-4c48-855e-2358dfcd059a",
+          "title": "Kainuussa epämääräisiä sähkölaitteiden tarkastuksia kotiovilla – sähköverkkoyhtiö: Emme tee tällaisia",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.288955449851518
+        },
+        {
+          "rank": 5,
+          "id": "ea0612bc-bd78-4e1f-967f-d2026260ff51",
+          "title": "Lupa tuli: Teslalla saa nyt ajaa ”ilman käsiä”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.236502507049048
+        },
+        {
+          "rank": 6,
+          "id": "346a2ac2-87f4-4ec9-a50b-d18669374d64",
+          "title": "Blind customers shut out by touchscreen payment terminals in shops",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.228401543602014
+        },
+        {
+          "rank": 7,
+          "id": "3e5eb93a-c48f-40ae-92fe-b894c3217f61",
+          "title": "Pörssisähkön hinta alkaa nousta iltapäivällä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.227457272902854
+        },
+        {
+          "rank": 8,
+          "id": "669781a6-716d-4389-919b-63cde7be5937",
+          "title": "Parking-app convenience fees in 312 U.S. cities (median $0.35 per session)",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.221502346577247
+        },
+        {
+          "rank": 9,
+          "id": "97f5d19f-4d06-4bc5-8feb-3c318bf037e8",
+          "title": "TechCrunch Mobility: The Cybertruck experiment is over",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.218472922994336
+        },
+        {
+          "rank": 10,
+          "id": "fc7520f7-3acf-4185-b9be-92217dde0b4b",
+          "title": "Tesla expands robotaxi service to San Antonio",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.216653114274177
+        },
+        {
+          "rank": 11,
+          "id": "be3ed6cb-e542-459d-8850-f06e4762589e",
+          "title": "Helsinki trams could change colour, at an estimated cost of €1.2m",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.216605583830361
+        },
+        {
+          "rank": 12,
+          "id": "a5b8894d-2f5f-4045-bd11-a1feca240497",
+          "title": "Tesla will stop making the Cybertruck in 2027",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.215631794002161
+        },
+        {
+          "rank": 13,
+          "id": "a8bc91e1-e967-48c0-b745-df71bd4439ae",
+          "title": "No more Cybertrucks; Musk moves on from the angular metallic flop",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.208544065366689
+        },
+        {
+          "rank": 14,
+          "id": "9c20f30b-a2cd-4d5f-a8a0-5f105baa80c2",
+          "title": "Only 16% of U.S. fast-charging stations meet federal NEVI standards (open data)",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.207265835535231
+        },
+        {
+          "rank": 15,
+          "id": "cc38b21d-223b-4398-9f51-90430e13d3d0",
+          "title": "Smart home devices should work without the internet",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.201453814556329
+        },
+        {
+          "rank": 16,
+          "id": "15081f7d-814d-4d81-9fec-c74035377222",
+          "title": "Toyota brand Scion is back and it's going to sell a kei truck in America",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.19935069424958
+        },
+        {
+          "rank": 17,
+          "id": "a4f9ee92-da5c-46c3-8112-62990161d78a",
+          "title": "Espoo jatkaa johtajien autoetuja kritiikistä huolimatta: kulut yli 1,7 miljoonaa sopimuskaudelta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.195073250277277
+        },
+        {
+          "rank": 18,
+          "id": "eb33ffe4-f690-467b-a305-19ca039239a9",
+          "title": "Seurue lappasi kaupungin polttopuut autoonsa keskellä päivää – Joensuu tuskastui jatkuviin varkauksiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.194332208669151
+        },
+        {
+          "rank": 19,
+          "id": "482c537a-1520-4cfa-b5cc-6b243947cf77",
+          "title": "Tesla to wind down Cybertruck production",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.193648202324769
+        },
+        {
+          "rank": 20,
+          "id": "2f5e772a-28b2-4cc3-af25-4b3c1ac5cbe5",
+          "title": "Uusien autojen myynti 103-vuotiaassa perheyrityksessä loppui, vaikka kauppa kävi: maahantuoja antoi oikeudet isommalle",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.192257099008881
+        }
+      ]
+    },
+    {
+      "id": "q02-cyber",
+      "language": "fi",
+      "query": "tietoturva ja kyberhyökkäykset",
+      "crossLanguageDirection": "fi->en",
+      "rubric": "Cybersecurity, vulnerabilities, data breaches, malware, or ransomware.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "0444de2d-03ba-4a23-8784-45b94f548444",
+          "title": "Traficom varoitti kylmälaitteiden kyberuhasta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.353608512297168
+        },
+        {
+          "rank": 2,
+          "id": "3d0950a7-7c92-47dd-a32c-713afa4226cd",
+          "title": "Chainalysis says hackers stole credentials and tokens for all of its customers",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.315957810913431
+        },
+        {
+          "rank": 3,
+          "id": "521e9237-8770-4f8d-bed7-092082dc01a3",
+          "title": "Turla hackers use new Cereal malware to spy on govt Exchange servers",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.309544546777857
+        },
+        {
+          "rank": 4,
+          "id": "6ed29041-ef85-4ddc-b516-e74a14f6bb05",
+          "title": "Fake security tools on GitHub push backdoors and infostealers",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.305368779362895
+        },
+        {
+          "rank": 5,
+          "id": "29785bab-5c80-4d96-971a-fd04a0125ae9",
+          "title": "Cyberattacks threaten to make open-source AI a little less open, Hugging Face exec warns",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.296411122522877
+        },
+        {
+          "rank": 6,
+          "id": "4288faa4-d207-4fe3-a61c-e95de1ac1c52",
+          "title": "Ranska syyttää Iranin vallankumouskaartia kyberhyökkäyksestä supermarkettien jääkaappeihin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.296341007269863
+        },
+        {
+          "rank": 7,
+          "id": "bcdfe572-9b44-4850-866e-fe0479adf74b",
+          "title": "Vanderbilt University hit in BYOD ransomware attack, data theft claimed",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.292352095930958
+        },
+        {
+          "rank": 8,
+          "id": "c8e9296e-778b-4897-a17a-32bbb0feb736",
+          "title": "N-able takes its remote access service offline after researcher publishes dozens of zero-day bugs",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.269469043027126
+        },
+        {
+          "rank": 9,
+          "id": "a3fd889b-2427-46e7-a492-3dfa344e8446",
+          "title": "Pommiuhkauksia on tullut lisää, mutta Helsinki-Vantaan matkustajat eivät anna pelolle valtaa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.269166434317089
+        },
+        {
+          "rank": 10,
+          "id": "ee339a32-5579-43d1-ad80-c9d57a7947de",
+          "title": "Protecting SSH Keys with macOS Secure Enclave",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.263124868662693
+        },
+        {
+          "rank": 11,
+          "id": "9e41736c-ad56-4741-9df7-16c38e84ad7f",
+          "title": "IMSI vs IMEI: What Your Phone Broadcasts and Who Can Read It",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.262204422740572
+        },
+        {
+          "rank": 12,
+          "id": "a10e1e81-b7fd-404b-9401-86ac0730e0ff",
+          "title": "Hackers pull off $133 million French bank heist via service provider",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.262134281804479
+        },
+        {
+          "rank": 13,
+          "id": "7356afcb-83d6-42ac-bd15-d7d204590a58",
+          "title": "rVPN – stealth VPN with end-to-end encryption",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.255998059751583
+        },
+        {
+          "rank": 14,
+          "id": "eb08bb5b-a45d-4cab-b0eb-e7d2252d7fe4",
+          "title": "Vulnerability that lets hackers SSH into Linux devices is under active exploitation",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.251454706439182
+        },
+        {
+          "rank": 15,
+          "id": "54f850c1-37f7-4a1e-8759-d4fe069167cc",
+          "title": "SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.249103896702903
+        },
+        {
+          "rank": 16,
+          "id": "28662c48-532f-464f-abe6-2e15c149f933",
+          "title": "Russian cloud firm Beget rebuilds from scratch after data wiper attack",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.247119531473112
+        },
+        {
+          "rank": 17,
+          "id": "86f9cf22-2c62-4a92-92ca-bb7c267a04e1",
+          "title": "Binance warns of iOS flaw that could leak crypto wallet secrets",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.246520714885106
+        },
+        {
+          "rank": 18,
+          "id": "5ff31c70-b9c0-4ffb-ba36-83710d030ddd",
+          "title": "Nyt tulivat luvut: näin paljon vanhoja Windows-koneita uhkaa joutua kierrätykseen ennen aikojaan",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.241738434279752
+        },
+        {
+          "rank": 19,
+          "id": "ce5d41db-cfa9-465c-aa9a-7db70331c036",
+          "title": "Designing Rust APIs around KEM, AEAD and key derivation workflows",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.240062076321461
+        },
+        {
+          "rank": 20,
+          "id": "12517b30-4b27-4d93-ad04-f1cbecd06dfd",
+          "title": "Hackers now exploit critical Barracuda ESG flaws to gain root access",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.239668049885195
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "0444de2d-03ba-4a23-8784-45b94f548444",
+          "title": "Traficom varoitti kylmälaitteiden kyberuhasta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.376073392313696
+        },
+        {
+          "rank": 2,
+          "id": "6ed29041-ef85-4ddc-b516-e74a14f6bb05",
+          "title": "Fake security tools on GitHub push backdoors and infostealers",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.342560956091706
+        },
+        {
+          "rank": 3,
+          "id": "4288faa4-d207-4fe3-a61c-e95de1ac1c52",
+          "title": "Ranska syyttää Iranin vallankumouskaartia kyberhyökkäyksestä supermarkettien jääkaappeihin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.33124959651433
+        },
+        {
+          "rank": 4,
+          "id": "3d0950a7-7c92-47dd-a32c-713afa4226cd",
+          "title": "Chainalysis says hackers stole credentials and tokens for all of its customers",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.330321581367944
+        },
+        {
+          "rank": 5,
+          "id": "29785bab-5c80-4d96-971a-fd04a0125ae9",
+          "title": "Cyberattacks threaten to make open-source AI a little less open, Hugging Face exec warns",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.319487917171694
+        },
+        {
+          "rank": 6,
+          "id": "521e9237-8770-4f8d-bed7-092082dc01a3",
+          "title": "Turla hackers use new Cereal malware to spy on govt Exchange servers",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.318555488867603
+        },
+        {
+          "rank": 7,
+          "id": "5ff31c70-b9c0-4ffb-ba36-83710d030ddd",
+          "title": "Nyt tulivat luvut: näin paljon vanhoja Windows-koneita uhkaa joutua kierrätykseen ennen aikojaan",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.295165191674367
+        },
+        {
+          "rank": 8,
+          "id": "bcdfe572-9b44-4850-866e-fe0479adf74b",
+          "title": "Vanderbilt University hit in BYOD ransomware attack, data theft claimed",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.292490758569539
+        },
+        {
+          "rank": 9,
+          "id": "a3fd889b-2427-46e7-a492-3dfa344e8446",
+          "title": "Pommiuhkauksia on tullut lisää, mutta Helsinki-Vantaan matkustajat eivät anna pelolle valtaa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.286603835444662
+        },
+        {
+          "rank": 10,
+          "id": "c8e9296e-778b-4897-a17a-32bbb0feb736",
+          "title": "N-able takes its remote access service offline after researcher publishes dozens of zero-day bugs",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.284840178254056
+        },
+        {
+          "rank": 11,
+          "id": "c23aa071-b7be-478f-8ec9-32bf1603647d",
+          "title": "Borrowing a Microsoft-signed shim to abuse Secure Boot on corporate hardware",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.277067462226934
+        },
+        {
+          "rank": 12,
+          "id": "86f9cf22-2c62-4a92-92ca-bb7c267a04e1",
+          "title": "Binance warns of iOS flaw that could leak crypto wallet secrets",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.27436179575726
+        },
+        {
+          "rank": 13,
+          "id": "3ec808d2-749e-4ff3-a094-45b8262fbea3",
+          "title": "Ranska ei sulje pois vaihtoehtoja vastatessaan pakastinhakkerointiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.271573582189374
+        },
+        {
+          "rank": 14,
+          "id": "28662c48-532f-464f-abe6-2e15c149f933",
+          "title": "Russian cloud firm Beget rebuilds from scratch after data wiper attack",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.267488592417931
+        },
+        {
+          "rank": 15,
+          "id": "9e41736c-ad56-4741-9df7-16c38e84ad7f",
+          "title": "IMSI vs IMEI: What Your Phone Broadcasts and Who Can Read It",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.2673096525049
+        },
+        {
+          "rank": 16,
+          "id": "fd9ebe37-4cc9-4433-901b-27b87a37805c",
+          "title": "AI broke the cybersecurity world. What’s next?",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.264578789880022
+        },
+        {
+          "rank": 17,
+          "id": "ce5d41db-cfa9-465c-aa9a-7db70331c036",
+          "title": "Designing Rust APIs around KEM, AEAD and key derivation workflows",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.261817094910741
+        },
+        {
+          "rank": 18,
+          "id": "a10e1e81-b7fd-404b-9401-86ac0730e0ff",
+          "title": "Hackers pull off $133 million French bank heist via service provider",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.258003751520727
+        },
+        {
+          "rank": 19,
+          "id": "ee339a32-5579-43d1-ad80-c9d57a7947de",
+          "title": "Protecting SSH Keys with macOS Secure Enclave",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.257582532027255
+        },
+        {
+          "rank": 20,
+          "id": "54f850c1-37f7-4a1e-8759-d4fe069167cc",
+          "title": "SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.256656689252262
+        }
+      ]
+    },
+    {
+      "id": "q03-ai",
+      "language": "fi",
+      "query": "tekoäly",
+      "crossLanguageDirection": null,
+      "rubric": "Artificial intelligence, LLMs, AI tools, or AI regulation and business.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "807c2aa4-1bda-4233-a7a2-9afce7590541",
+          "title": "Tekoäly voi parantaa arvosanoja, mutta myös tehdä työn opiskelijan puolesta – lukio etsii nyt tasapainoa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.325056094165133
+        },
+        {
+          "rank": 2,
+          "id": "b86f6037-88bc-45b7-ad3d-955bc98e4d20",
+          "title": "Sanoittajakonkari Heikki Salo luottaa tekoälyyn: ”Mitä sillä on väliä, vaikka lyriikan kirjoittaisi kissa”",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.281783995056544
+        },
+        {
+          "rank": 3,
+          "id": "2cc66600-62ba-43c9-955b-30a5f95d052b",
+          "title": "Torniolaisten koteja halutaan lämmittää biokoksilla, mutta sen raaka-aine voi syttyä itsekseen tuleen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.234091814561609
+        },
+        {
+          "rank": 4,
+          "id": "06964fec-af70-46da-beed-5b454dc9102a",
+          "title": "Vuoden tärkein ilmatorjuntaharjoitus kerää 1 500 sotilasta lennokintorjuntaharjoitukseen Kokkolaan",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.228237703106803
+        },
+        {
+          "rank": 5,
+          "id": "3343669b-83e4-4be0-bc94-761898fa3306",
+          "title": "Ergodic Literature",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.211905444655474
+        },
+        {
+          "rank": 6,
+          "id": "5619acea-64f1-490f-b9fc-087f90a8735e",
+          "title": "Drones built to look like birds evaded detection at Air Force tech exercise",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.209437025552506
+        },
+        {
+          "rank": 7,
+          "id": "0f70a8e5-985d-43b7-9d46-8535fa38aef1",
+          "title": "NASA Advanced Mid-Power Electric Rocket Challenge",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.201447417707681
+        },
+        {
+          "rank": 8,
+          "id": "39482f52-1b50-4342-ba3d-b4cc1d66ccdb",
+          "title": "Your TV can see through walls",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.201085677260927
+        },
+        {
+          "rank": 9,
+          "id": "e93d07f2-1403-4676-8c0a-f3c8d12b70fa",
+          "title": "Kirlian Photography: Building Your Own Equipment",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.182520667358554
+        },
+        {
+          "rank": 10,
+          "id": "f355b9bc-87ce-4db5-ac8c-452120d113a1",
+          "title": "Porin TNT-räjähdetehtaan luvittamiseen takaisku – korkein hallinto-oikeus päätti, että valitukset on käsiteltävä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.179802815536984
+        },
+        {
+          "rank": 11,
+          "id": "ce5d41db-cfa9-465c-aa9a-7db70331c036",
+          "title": "Designing Rust APIs around KEM, AEAD and key derivation workflows",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.179269421588344
+        },
+        {
+          "rank": 12,
+          "id": "be520d2d-adf2-49bd-a6ac-0b84d6c8ff2a",
+          "title": "Tanskan poliisi tutkii uusia uhkauksia Kööpenhaminan lentokentällä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.178237623616661
+        },
+        {
+          "rank": 13,
+          "id": "21c439ed-786c-40c7-b7bc-db0a784c1ad0",
+          "title": "Sampo Voutilainen ampui vakiopistoolin MM-pronssille",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.17817611915869
+        },
+        {
+          "rank": 14,
+          "id": "930f5f56-bc9d-4689-afe2-fdb2af24939d",
+          "title": "Etätyön valvonnan pelisäännöistä kuuluu kertoa työntekijöille etukäteen – asiantuntija ihmettelee Kelan toimintaa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.16852017414056
+        },
+        {
+          "rank": 15,
+          "id": "79468863-9149-4acb-9734-e23a46f8f493",
+          "title": "MeccanicOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.164591752569049
+        },
+        {
+          "rank": 16,
+          "id": "92806377-d9fc-4cd7-9dc9-878df3541ebe",
+          "title": "Lighting the Skies",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.161009802676439
+        },
+        {
+          "rank": 17,
+          "id": "f4261e25-6479-4d00-88d0-c1f11934ecf4",
+          "title": "”Kuinka pitkälle olemme valmiit suojelemaan itseämme?” kysyy presidentti Niinistö viitaten Venäjän hybridivaikuttamiseen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.160832929288317
+        },
+        {
+          "rank": 18,
+          "id": "f404b9a5-fecd-4060-9698-c5368f659273",
+          "title": "NASA’s ESCAPADE Completes Powered Earth Flybys, Now En Route to Mars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.158738848622958
+        },
+        {
+          "rank": 19,
+          "id": "b4109d41-5583-461d-9138-021b23b870f2",
+          "title": "Puolustusvoimat etsii Hangon golfkentän lammesta epäilyttävää esinettä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.157520963552178
+        },
+        {
+          "rank": 20,
+          "id": "0f2cfbe3-bf4b-4aaf-9862-07131768a9d8",
+          "title": "Jesse Pekonen, 16, teki autotallista mopotallin: ”Rauhan paikka, kun pääsee ruuvaamaan”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.157342561453614
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "807c2aa4-1bda-4233-a7a2-9afce7590541",
+          "title": "Tekoäly voi parantaa arvosanoja, mutta myös tehdä työn opiskelijan puolesta – lukio etsii nyt tasapainoa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.322917027530583
+        },
+        {
+          "rank": 2,
+          "id": "b86f6037-88bc-45b7-ad3d-955bc98e4d20",
+          "title": "Sanoittajakonkari Heikki Salo luottaa tekoälyyn: ”Mitä sillä on väliä, vaikka lyriikan kirjoittaisi kissa”",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.299566840150816
+        },
+        {
+          "rank": 3,
+          "id": "06964fec-af70-46da-beed-5b454dc9102a",
+          "title": "Vuoden tärkein ilmatorjuntaharjoitus kerää 1 500 sotilasta lennokintorjuntaharjoitukseen Kokkolaan",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.241755409439174
+        },
+        {
+          "rank": 4,
+          "id": "2cc66600-62ba-43c9-955b-30a5f95d052b",
+          "title": "Torniolaisten koteja halutaan lämmittää biokoksilla, mutta sen raaka-aine voi syttyä itsekseen tuleen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.238910942972138
+        },
+        {
+          "rank": 5,
+          "id": "5619acea-64f1-490f-b9fc-087f90a8735e",
+          "title": "Drones built to look like birds evaded detection at Air Force tech exercise",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.227494496156067
+        },
+        {
+          "rank": 6,
+          "id": "3343669b-83e4-4be0-bc94-761898fa3306",
+          "title": "Ergodic Literature",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.214977786612642
+        },
+        {
+          "rank": 7,
+          "id": "0f70a8e5-985d-43b7-9d46-8535fa38aef1",
+          "title": "NASA Advanced Mid-Power Electric Rocket Challenge",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.214893644534698
+        },
+        {
+          "rank": 8,
+          "id": "4ca34c14-7c18-4e31-a668-c5ea602f8206",
+          "title": "Finnish peacekeepers head home as UN mission in Lebanon winds down",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.210017519709333
+        },
+        {
+          "rank": 9,
+          "id": "39482f52-1b50-4342-ba3d-b4cc1d66ccdb",
+          "title": "Your TV can see through walls",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.199976090949363
+        },
+        {
+          "rank": 10,
+          "id": "ce5d41db-cfa9-465c-aa9a-7db70331c036",
+          "title": "Designing Rust APIs around KEM, AEAD and key derivation workflows",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.1995438715015
+        },
+        {
+          "rank": 11,
+          "id": "be520d2d-adf2-49bd-a6ac-0b84d6c8ff2a",
+          "title": "Tanskan poliisi tutkii uusia uhkauksia Kööpenhaminan lentokentällä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.198940539500652
+        },
+        {
+          "rank": 12,
+          "id": "21c439ed-786c-40c7-b7bc-db0a784c1ad0",
+          "title": "Sampo Voutilainen ampui vakiopistoolin MM-pronssille",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.193002128399015
+        },
+        {
+          "rank": 13,
+          "id": "b2eae215-cb09-4663-b9c1-750e38200c53",
+          "title": "Finland partially shuts airspace, maritime area amid drone activity",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.191666002620604
+        },
+        {
+          "rank": 14,
+          "id": "1f377bb9-281f-4e77-ab57-eea933981464",
+          "title": "Real Motors’ Project Ares is a cyberpunk fantasy made real",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.185156619842504
+        },
+        {
+          "rank": 15,
+          "id": "79468863-9149-4acb-9734-e23a46f8f493",
+          "title": "MeccanicOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.184253938472002
+        },
+        {
+          "rank": 16,
+          "id": "e93d07f2-1403-4676-8c0a-f3c8d12b70fa",
+          "title": "Kirlian Photography: Building Your Own Equipment",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.178116441515277
+        },
+        {
+          "rank": 17,
+          "id": "f355b9bc-87ce-4db5-ac8c-452120d113a1",
+          "title": "Porin TNT-räjähdetehtaan luvittamiseen takaisku – korkein hallinto-oikeus päätti, että valitukset on käsiteltävä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.17633280872471
+        },
+        {
+          "rank": 18,
+          "id": "f404b9a5-fecd-4060-9698-c5368f659273",
+          "title": "NASA’s ESCAPADE Completes Powered Earth Flybys, Now En Route to Mars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.175937120402307
+        },
+        {
+          "rank": 19,
+          "id": "f4261e25-6479-4d00-88d0-c1f11934ecf4",
+          "title": "”Kuinka pitkälle olemme valmiit suojelemaan itseämme?” kysyy presidentti Niinistö viitaten Venäjän hybridivaikuttamiseen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.172044888463719
+        },
+        {
+          "rank": 20,
+          "id": "1f850a6a-cc75-48f6-b26c-a2507e6d97ea",
+          "title": "WaveDudeNext 2D Wave Simulator",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.172008641218268
+        }
+      ]
+    },
+    {
+      "id": "q04-hockey",
+      "language": "fi",
+      "query": "jääkiekko ja talviurheilu",
+      "crossLanguageDirection": null,
+      "rubric": "Ice hockey, winter sports, or Finnish sports leagues.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "58613709-ee21-4df7-9589-998c81a63e14",
+          "title": "SM-liigakonkari Pekka Jormakka pelaa Jukureissa kauden loppuun saakka",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.290237858999261
+        },
+        {
+          "rank": 2,
+          "id": "9f220477-c108-4baf-b223-5621c6908d02",
+          "title": "Kommentti: Leijonat dominoi jäällä ja kulisseissa - MM-valinnoista turha puhua ennen Venäjä-selkkauksen päätöstä",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.287451551114511
+        },
+        {
+          "rank": 3,
+          "id": "83bb3e50-86e5-4fa7-8780-d6842078e2b9",
+          "title": "Ylen urheiluohjelma Jälkihiki päättyy joulukuussa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.282875884538885
+        },
+        {
+          "rank": 4,
+          "id": "55625b8d-bce7-4ac7-8fea-5e83c20bdff1",
+          "title": "Inter Turku clinch Finnish league title on dramatic final day",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.28203137263486
+        },
+        {
+          "rank": 5,
+          "id": "503d784f-d7b1-4863-b448-bbc315f7cdeb",
+          "title": "Analyysi: IIHF:n heikot perustelut avasivat Venäjälle tien takaisin jääkiekkoon – asiantuntijat ihmettelevät liiton toimintaa",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.281957742392941
+        },
+        {
+          "rank": 6,
+          "id": "a38d8b8f-46ef-4431-acc3-bdddf5190286",
+          "title": "Viisumikiista kuumenee – Venäjä painostaa Kansainvälistä olympiakomiteaa: ”Riistetään Kanadalta nuorten MM-kisat”",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.276962734364092
+        },
+        {
+          "rank": 7,
+          "id": "3fa87212-cc50-4143-affc-152173b11996",
+          "title": "Mediat: Oloksen Tykkikisoihin on ilmoittautunut neljä venäläishiihtäjää",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.276063859846003
+        },
+        {
+          "rank": 8,
+          "id": "c28bea78-b445-434e-b5d5-0dfbd104ea5c",
+          "title": "Kansainvälinen jääkiekkoliitto sulki Valko-Venäjän ulos MM-kisoista – Venäjän osallistumista selvitetään",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.25810790795212
+        },
+        {
+          "rank": 9,
+          "id": "bb2688d7-1613-4878-a17a-1d9db4e15bee",
+          "title": "Sveitsi kieltäytyy pelaamasta Venäjää vastaan nuorten MM-jääkiekossa",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.256165919676934
+        },
+        {
+          "rank": 10,
+          "id": "7e599627-9475-4a97-a658-ee82a9ba1bd7",
+          "title": "SM-jääpallo huipentuu Sorsapuistoon – finaalit ja pronssiottelu samassa tapahtumassa Tampereella",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.254023956384212
+        },
+        {
+          "rank": 11,
+          "id": "c6ff409f-6267-49d2-8389-93223d2294f3",
+          "title": "NHL:ssä suomalaisittain upea tehopisteiden ilta",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.253443490557844
+        },
+        {
+          "rank": 12,
+          "id": "47756cca-2c00-4774-bd85-7dcbf2377287",
+          "title": "KooKoolle ja Tapparalle tappiot CHL-pudotuspeleissä",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.251241093897156
+        },
+        {
+          "rank": 13,
+          "id": "6c6911ef-ad5b-44ab-a758-546e2aafa478",
+          "title": "Kiekkomahdit hurjina MM-kisoissa: maalit yhteensä 21–1",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.242628383291544
+        },
+        {
+          "rank": 14,
+          "id": "3796ba71-bc2b-4af3-8204-e71153206120",
+          "title": "Venäjän ministeri syyttää Pohjoismaita ja Kanadaa urheilun politisoimisesta – ”Marginaalissa maailman urheilussa”",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.240361679646448
+        },
+        {
+          "rank": 15,
+          "id": "9f969873-e890-4212-8632-511350860053",
+          "title": "Snow arriving across Finland this week",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.234257557374076
+        },
+        {
+          "rank": 16,
+          "id": "49b20c5d-405e-44c0-af95-84e27f799264",
+          "title": "Marjut Heinonen ja Eetu Kallioinen ampuivat skeetin MM-kultaa",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.22870752834297
+        },
+        {
+          "rank": 17,
+          "id": "d371397d-1290-4b7a-9f31-8355bebaf0cc",
+          "title": "Samba dancers heat up Rovaniemi's Christmas procession",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.228383095387463
+        },
+        {
+          "rank": 18,
+          "id": "26f77373-2407-45c0-a950-2d47ad01661a",
+          "title": "Cold therapy may be worse than doing nothing for post-exercise recovery",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.227157246365852
+        },
+        {
+          "rank": 19,
+          "id": "94a9d79a-9dbe-4a67-8d1f-abf9f5ff4edf",
+          "title": "Outo näky MM-jääkiekossa: Kanada ilman vaahteranlehteä sopimusriidan takia",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.222700277529404
+        },
+        {
+          "rank": 20,
+          "id": "c44d1801-8569-4b1d-b41c-f5c247aac030",
+          "title": "NHL-miehet tulivat Suomeen – Kaapo Kakko johdattaa joukkoja vapaa-ajan viettoon: ”En ole viemässä jätkiä Linnanmäelle”",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.218475866463502
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "55625b8d-bce7-4ac7-8fea-5e83c20bdff1",
+          "title": "Inter Turku clinch Finnish league title on dramatic final day",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.356139550827488
+        },
+        {
+          "rank": 2,
+          "id": "9f220477-c108-4baf-b223-5621c6908d02",
+          "title": "Kommentti: Leijonat dominoi jäällä ja kulisseissa - MM-valinnoista turha puhua ennen Venäjä-selkkauksen päätöstä",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.303634997027563
+        },
+        {
+          "rank": 3,
+          "id": "503d784f-d7b1-4863-b448-bbc315f7cdeb",
+          "title": "Analyysi: IIHF:n heikot perustelut avasivat Venäjälle tien takaisin jääkiekkoon – asiantuntijat ihmettelevät liiton toimintaa",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.29309734658944
+        },
+        {
+          "rank": 4,
+          "id": "83bb3e50-86e5-4fa7-8780-d6842078e2b9",
+          "title": "Ylen urheiluohjelma Jälkihiki päättyy joulukuussa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.290146805493269
+        },
+        {
+          "rank": 5,
+          "id": "9f969873-e890-4212-8632-511350860053",
+          "title": "Snow arriving across Finland this week",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.287806149053385
+        },
+        {
+          "rank": 6,
+          "id": "58613709-ee21-4df7-9589-998c81a63e14",
+          "title": "SM-liigakonkari Pekka Jormakka pelaa Jukureissa kauden loppuun saakka",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.287588681347662
+        },
+        {
+          "rank": 7,
+          "id": "d371397d-1290-4b7a-9f31-8355bebaf0cc",
+          "title": "Samba dancers heat up Rovaniemi's Christmas procession",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.285215019535187
+        },
+        {
+          "rank": 8,
+          "id": "a38d8b8f-46ef-4431-acc3-bdddf5190286",
+          "title": "Viisumikiista kuumenee – Venäjä painostaa Kansainvälistä olympiakomiteaa: ”Riistetään Kanadalta nuorten MM-kisat”",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.275388209043123
+        },
+        {
+          "rank": 9,
+          "id": "7e599627-9475-4a97-a658-ee82a9ba1bd7",
+          "title": "SM-jääpallo huipentuu Sorsapuistoon – finaalit ja pronssiottelu samassa tapahtumassa Tampereella",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.274357647724127
+        },
+        {
+          "rank": 10,
+          "id": "3fa87212-cc50-4143-affc-152173b11996",
+          "title": "Mediat: Oloksen Tykkikisoihin on ilmoittautunut neljä venäläishiihtäjää",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.272117232255116
+        },
+        {
+          "rank": 11,
+          "id": "c28bea78-b445-434e-b5d5-0dfbd104ea5c",
+          "title": "Kansainvälinen jääkiekkoliitto sulki Valko-Venäjän ulos MM-kisoista – Venäjän osallistumista selvitetään",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.261712964534006
+        },
+        {
+          "rank": 12,
+          "id": "c6ff409f-6267-49d2-8389-93223d2294f3",
+          "title": "NHL:ssä suomalaisittain upea tehopisteiden ilta",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.256857735958033
+        },
+        {
+          "rank": 13,
+          "id": "13cc5dbf-b9aa-4a39-bf39-f024b02c2800",
+          "title": "Kalle Samoojan paluu Euroopan-kiertueelle kariutui, yhden lyönnin ero pudotti hänet karsintafinaalin huipennuksesta",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.250182988055475
+        },
+        {
+          "rank": 14,
+          "id": "6c6911ef-ad5b-44ab-a758-546e2aafa478",
+          "title": "Kiekkomahdit hurjina MM-kisoissa: maalit yhteensä 21–1",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.24978890106279
+        },
+        {
+          "rank": 15,
+          "id": "bb2688d7-1613-4878-a17a-1d9db4e15bee",
+          "title": "Sveitsi kieltäytyy pelaamasta Venäjää vastaan nuorten MM-jääkiekossa",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.24962736946759
+        },
+        {
+          "rank": 16,
+          "id": "47756cca-2c00-4774-bd85-7dcbf2377287",
+          "title": "KooKoolle ja Tapparalle tappiot CHL-pudotuspeleissä",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.24482262959703
+        },
+        {
+          "rank": 17,
+          "id": "94a9d79a-9dbe-4a67-8d1f-abf9f5ff4edf",
+          "title": "Outo näky MM-jääkiekossa: Kanada ilman vaahteranlehteä sopimusriidan takia",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.244373593101477
+        },
+        {
+          "rank": 18,
+          "id": "3796ba71-bc2b-4af3-8204-e71153206120",
+          "title": "Venäjän ministeri syyttää Pohjoismaita ja Kanadaa urheilun politisoimisesta – ”Marginaalissa maailman urheilussa”",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.241696479463399
+        },
+        {
+          "rank": 19,
+          "id": "26f77373-2407-45c0-a950-2d47ad01661a",
+          "title": "Cold therapy may be worse than doing nothing for post-exercise recovery",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.236144273811499
+        },
+        {
+          "rank": 20,
+          "id": "49b20c5d-405e-44c0-af95-84e27f799264",
+          "title": "Marjut Heinonen ja Eetu Kallioinen ampuivat skeetin MM-kultaa",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.227730532070802
+        }
+      ]
+    },
+    {
+      "id": "q05-culture",
+      "language": "fi",
+      "query": "suomalainen kulttuuri ja elokuvat",
+      "crossLanguageDirection": null,
+      "rubric": "Finnish culture, music, film, books, or arts.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "6fb81e0a-2bf0-4f30-a195-88ffdebfaa96",
+          "title": "Dating in Finland — sweet love or swipe left?",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.339801217703941
+        },
+        {
+          "rank": 2,
+          "id": "6c1ff533-807c-484d-9431-725f0bcf835b",
+          "title": "Suomen venäjänkielisistä yhä harvempi hyväksyy Venäjän sotatoimet Ukrainassa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.332301476458075
+        },
+        {
+          "rank": 3,
+          "id": "fce77e70-9442-4196-90ff-91e32e857344",
+          "title": "Kultakauden taiteilijoiden töitä palaa Suomeen – Niilo Helanderin säätiölle merkittävä lahjoitus",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.328825184467691
+        },
+        {
+          "rank": 4,
+          "id": "78d4211b-2504-4a36-a1d3-76ffc2bb250b",
+          "title": "Sari Saxholm on ainoa kolttasaamelainen pelimanni – haitari vie hänet aina takaisin Sevettijärvelle oman yhteisön luo",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.311658181416572
+        },
+        {
+          "rank": 5,
+          "id": "2aa2252b-830e-410b-9a26-c410a1656ebc",
+          "title": "Analyysi: Onko kotimainen elokuva taas kriisissä? Katsojaluvut laahaavat kaukana viime vuodesta",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.297401160950676
+        },
+        {
+          "rank": 6,
+          "id": "6cc3abc3-619a-4987-99da-cb993fb1fd5e",
+          "title": "Lyhytnäytelmä Hyvän tähen tiernapojat jalkautuu eri puolille Itä-Suomea kysymään kenelle joulu nykyisin kuuluu",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.286606680660061
+        },
+        {
+          "rank": 7,
+          "id": "7ca1877f-6b53-45a9-94b7-944c6dc15477",
+          "title": "Naisleijonat kaipaa röyhkeyttä Ruotsia vastaan – Yle seuraa hetki hetkeltä",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.265398605806869
+        },
+        {
+          "rank": 8,
+          "id": "ebfd6e9b-6f70-4fa1-b8a6-3975bd388fc4",
+          "title": "Myös kulttuuria karsastaneet poliitikot näkivät markkinaraon, kun kaustislainen viulunsoitto pääsi Unescon listalle",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.261197054854611
+        },
+        {
+          "rank": 9,
+          "id": "af05e986-d14d-4153-afd8-5491466723d3",
+          "title": "Lapin sota -elokuvan on nähnyt 200 000 katsojaa vain parissa viikossa",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.259846608414668
+        },
+        {
+          "rank": 10,
+          "id": "a73692a3-5fe1-486b-9561-9cfa87494669",
+          "title": "Hooked on Tuna",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.248103946043177
+        },
+        {
+          "rank": 11,
+          "id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+          "title": "”Ruotsissa ei ymmärretä, että täällä on köyhyyttä”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.246010583638678
+        },
+        {
+          "rank": 12,
+          "id": "3f1d1954-b5eb-42a2-bdc3-e034fd1d491d",
+          "title": "Finnish embassy's mundane post sparks viral phenomenon",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.241791392181325
+        },
+        {
+          "rank": 13,
+          "id": "9f969873-e890-4212-8632-511350860053",
+          "title": "Snow arriving across Finland this week",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.237881697304181
+        },
+        {
+          "rank": 14,
+          "id": "3343669b-83e4-4be0-bc94-761898fa3306",
+          "title": "Ergodic Literature",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.229594841736347
+        },
+        {
+          "rank": 15,
+          "id": "b20ebf04-ef52-48db-bfd1-bc0eacfed7fe",
+          "title": "Hej, testaa tietosi ruotsalaisuuden päivästä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.223269742501862
+        },
+        {
+          "rank": 16,
+          "id": "614988fa-932f-40a1-a8f0-b64d90dfd637",
+          "title": "Suomi ei tunnista Venäjän queer-ihmisten hätää: ”Meitä ei pahoinpidelty tarpeeksi”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.219719525044208
+        },
+        {
+          "rank": 17,
+          "id": "5e53182b-430e-4714-88da-477597c9acf4",
+          "title": "Show HN: A 15 MB self-hosted Netflix and Spotify for your media server",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.219074356374303
+        },
+        {
+          "rank": 18,
+          "id": "73db3412-f560-463c-8805-6fbeddd56e5d",
+          "title": "Analyysi: Äijäkulttuurin ikoni vuosiksi vankilaan – nyt pitäisi puhua myös median vastuusta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.217759243879979
+        },
+        {
+          "rank": 19,
+          "id": "11b6dff9-73cb-4740-a702-9e6ec6ce3c5d",
+          "title": "Porin teatterin toimitusjohtaja: Maakuntateatterien kohtalon hetket edessä jo lähivuosina – yleisökato uhkaa",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.213937529197628
+        },
+        {
+          "rank": 20,
+          "id": "16ffd385-2834-4a77-ab8d-17289fa97df7",
+          "title": "Children of Men: The Future Is a Mirror for the Present",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.204523609141284
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "6fb81e0a-2bf0-4f30-a195-88ffdebfaa96",
+          "title": "Dating in Finland — sweet love or swipe left?",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.38287987299462
+        },
+        {
+          "rank": 2,
+          "id": "6c1ff533-807c-484d-9431-725f0bcf835b",
+          "title": "Suomen venäjänkielisistä yhä harvempi hyväksyy Venäjän sotatoimet Ukrainassa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.332043496912495
+        },
+        {
+          "rank": 3,
+          "id": "fce77e70-9442-4196-90ff-91e32e857344",
+          "title": "Kultakauden taiteilijoiden töitä palaa Suomeen – Niilo Helanderin säätiölle merkittävä lahjoitus",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.328964633114954
+        },
+        {
+          "rank": 4,
+          "id": "78d4211b-2504-4a36-a1d3-76ffc2bb250b",
+          "title": "Sari Saxholm on ainoa kolttasaamelainen pelimanni – haitari vie hänet aina takaisin Sevettijärvelle oman yhteisön luo",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.31023371716672
+        },
+        {
+          "rank": 5,
+          "id": "2aa2252b-830e-410b-9a26-c410a1656ebc",
+          "title": "Analyysi: Onko kotimainen elokuva taas kriisissä? Katsojaluvut laahaavat kaukana viime vuodesta",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.303522276268301
+        },
+        {
+          "rank": 6,
+          "id": "6cc3abc3-619a-4987-99da-cb993fb1fd5e",
+          "title": "Lyhytnäytelmä Hyvän tähen tiernapojat jalkautuu eri puolille Itä-Suomea kysymään kenelle joulu nykyisin kuuluu",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.302716743186139
+        },
+        {
+          "rank": 7,
+          "id": "9f969873-e890-4212-8632-511350860053",
+          "title": "Snow arriving across Finland this week",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.295012895233393
+        },
+        {
+          "rank": 8,
+          "id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+          "title": "Orpo government policies took 80 euros per month from Finland's poorest, THL study finds",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.288397642611356
+        },
+        {
+          "rank": 9,
+          "id": "3f1d1954-b5eb-42a2-bdc3-e034fd1d491d",
+          "title": "Finnish embassy's mundane post sparks viral phenomenon",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.280258133725221
+        },
+        {
+          "rank": 10,
+          "id": "55625b8d-bce7-4ac7-8fea-5e83c20bdff1",
+          "title": "Inter Turku clinch Finnish league title on dramatic final day",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.279576318188233
+        },
+        {
+          "rank": 11,
+          "id": "ebfd6e9b-6f70-4fa1-b8a6-3975bd388fc4",
+          "title": "Myös kulttuuria karsastaneet poliitikot näkivät markkinaraon, kun kaustislainen viulunsoitto pääsi Unescon listalle",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.278853260745998
+        },
+        {
+          "rank": 12,
+          "id": "7ca1877f-6b53-45a9-94b7-944c6dc15477",
+          "title": "Naisleijonat kaipaa röyhkeyttä Ruotsia vastaan – Yle seuraa hetki hetkeltä",
+          "source_name": "Yle — Sports",
+          "language": "fi",
+          "type": "article",
+          "score": 0.272666225826697
+        },
+        {
+          "rank": 13,
+          "id": "af05e986-d14d-4153-afd8-5491466723d3",
+          "title": "Lapin sota -elokuvan on nähnyt 200 000 katsojaa vain parissa viikossa",
+          "source_name": "Yle — Culture",
+          "language": "fi",
+          "type": "article",
+          "score": 0.26897177458349
+        },
+        {
+          "rank": 14,
+          "id": "d371397d-1290-4b7a-9f31-8355bebaf0cc",
+          "title": "Samba dancers heat up Rovaniemi's Christmas procession",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.25973490498929
+        },
+        {
+          "rank": 15,
+          "id": "4ca34c14-7c18-4e31-a668-c5ea602f8206",
+          "title": "Finnish peacekeepers head home as UN mission in Lebanon winds down",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.253843027477386
+        },
+        {
+          "rank": 16,
+          "id": "a73692a3-5fe1-486b-9561-9cfa87494669",
+          "title": "Hooked on Tuna",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.251030498652972
+        },
+        {
+          "rank": 17,
+          "id": "5e53182b-430e-4714-88da-477597c9acf4",
+          "title": "Show HN: A 15 MB self-hosted Netflix and Spotify for your media server",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.245752223960036
+        },
+        {
+          "rank": 18,
+          "id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+          "title": "”Ruotsissa ei ymmärretä, että täällä on köyhyyttä”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.242315150730853
+        },
+        {
+          "rank": 19,
+          "id": "b20ebf04-ef52-48db-bfd1-bc0eacfed7fe",
+          "title": "Hej, testaa tietosi ruotsalaisuuden päivästä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.228479106518334
+        },
+        {
+          "rank": 20,
+          "id": "c7cacc2e-f003-4a2a-8e6c-006633127fa9",
+          "title": "\"A worrying phenomenon\" — Parents push back against normalisation of racism in Finland",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.227402469196681
+        }
+      ]
+    },
+    {
+      "id": "q06-fi-politics",
+      "language": "en",
+      "query": "Finnish politics and economy",
+      "crossLanguageDirection": "en->fi",
+      "rubric": "Finnish government, politics, parliament, public policy, or Finland's economy.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+          "title": "Orpo government policies took 80 euros per month from Finland's poorest, THL study finds",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.39285206835746
+        },
+        {
+          "rank": 2,
+          "id": "4ca34c14-7c18-4e31-a668-c5ea602f8206",
+          "title": "Finnish peacekeepers head home as UN mission in Lebanon winds down",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.341045855100728
+        },
+        {
+          "rank": 3,
+          "id": "daef785c-1511-4b1b-aa02-d1d46fd76155",
+          "title": "Fewer than 1 in 6 Finnish crypto traders declare dealings, tax office says",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.338670767790915
+        },
+        {
+          "rank": 4,
+          "id": "6fb81e0a-2bf0-4f30-a195-88ffdebfaa96",
+          "title": "Dating in Finland — sweet love or swipe left?",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.312281885777273
+        },
+        {
+          "rank": 5,
+          "id": "b2db30ad-0057-4700-8632-a202b9b05153",
+          "title": "One million Finns face passport renewal rush, police warn",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.310389522275698
+        },
+        {
+          "rank": 6,
+          "id": "3aab151e-7d67-44d7-bc80-8a468895f508",
+          "title": "Finns oppose pension cuts, poll finds",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.289442893384902
+        },
+        {
+          "rank": 7,
+          "id": "d58d414c-56d2-470a-9e26-b2ae599e734b",
+          "title": "Israel's president tasks opposition leader Eisenkot with forming government",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.285098983440819
+        },
+        {
+          "rank": 8,
+          "id": "9f969873-e890-4212-8632-511350860053",
+          "title": "Snow arriving across Finland this week",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.276859907428321
+        },
+        {
+          "rank": 9,
+          "id": "55625b8d-bce7-4ac7-8fea-5e83c20bdff1",
+          "title": "Inter Turku clinch Finnish league title on dramatic final day",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.264941727081127
+        },
+        {
+          "rank": 10,
+          "id": "b2eae215-cb09-4663-b9c1-750e38200c53",
+          "title": "Finland partially shuts airspace, maritime area amid drone activity",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.262586759734824
+        },
+        {
+          "rank": 11,
+          "id": "faa57f09-9bfc-4b3d-90a0-3dc68be329cb",
+          "title": "Video: This week in Finland, 6 November 2026",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.261801668038803
+        },
+        {
+          "rank": 12,
+          "id": "7682770c-8013-4400-8e6f-dfc30d3664db",
+          "title": "Video: Protesters rally against data centres in Finland",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.257658980831849
+        },
+        {
+          "rank": 13,
+          "id": "6c97d90d-1b86-4365-ac3f-31cfa02ba002",
+          "title": "Finland has world's highest rate of type 1 diabetes, but cause remains a mystery",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.254074590587735
+        },
+        {
+          "rank": 14,
+          "id": "3130b1cb-9b83-4cd0-bf63-8d6f3565bc31",
+          "title": "Presidentti Stubb puhuu tänään YK:n ilmastokokouksessa Turkissa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.254027809420927
+        },
+        {
+          "rank": 15,
+          "id": "3f1d1954-b5eb-42a2-bdc3-e034fd1d491d",
+          "title": "Finnish embassy's mundane post sparks viral phenomenon",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.252536717766989
+        },
+        {
+          "rank": 16,
+          "id": "2b4ba326-ce86-4ba6-bd52-cb90e4373590",
+          "title": "No clear winner after tight New Zealand general election",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.247627619005282
+        },
+        {
+          "rank": 17,
+          "id": "4b462386-9cae-4c5b-8a87-c8f4cc6d4c3b",
+          "title": "Ministeri Marttinen linjaa: Finavia ei päätä Porin lentokentän jatkosta – uuden hallituksen turvattava Helsinki-lennot",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.229625396740963
+        },
+        {
+          "rank": 18,
+          "id": "50003724-c524-4a21-81c1-aee7f9c436cc",
+          "title": "'Flat', 'tired', 'cynical': Unusually gloomy Kiwis deliver New Zealand's tightest election in years",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.229620115919629
+        },
+        {
+          "rank": 19,
+          "id": "490d405a-2746-4905-9c72-5f5e20193fc8",
+          "title": "Security police officials go on trial for using retired spies — including a Eurojackpot winner",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.213865842793509
+        },
+        {
+          "rank": 20,
+          "id": "eec58506-8c57-4585-b87b-f2cfe5740f07",
+          "title": "”Ruotsissa ei ymmärretä, että täällä on köyhyyttä”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.211309390968071
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "7edfddc5-3fbf-4f7e-aab4-a474e8cc87d5",
+          "title": "Orpo government policies took 80 euros per month from Finland's poorest, THL study finds",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.473628744284382
+        },
+        {
+          "rank": 2,
+          "id": "4ca34c14-7c18-4e31-a668-c5ea602f8206",
+          "title": "Finnish peacekeepers head home as UN mission in Lebanon winds down",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.389560063844344
+        },
+        {
+          "rank": 3,
+          "id": "daef785c-1511-4b1b-aa02-d1d46fd76155",
+          "title": "Fewer than 1 in 6 Finnish crypto traders declare dealings, tax office says",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.370251742454845
+        },
+        {
+          "rank": 4,
+          "id": "6fb81e0a-2bf0-4f30-a195-88ffdebfaa96",
+          "title": "Dating in Finland — sweet love or swipe left?",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.361928134001069
+        },
+        {
+          "rank": 5,
+          "id": "b2db30ad-0057-4700-8632-a202b9b05153",
+          "title": "One million Finns face passport renewal rush, police warn",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.353914075780915
+        },
+        {
+          "rank": 6,
+          "id": "3aab151e-7d67-44d7-bc80-8a468895f508",
+          "title": "Finns oppose pension cuts, poll finds",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.350651538983173
+        },
+        {
+          "rank": 7,
+          "id": "55625b8d-bce7-4ac7-8fea-5e83c20bdff1",
+          "title": "Inter Turku clinch Finnish league title on dramatic final day",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.350606281461096
+        },
+        {
+          "rank": 8,
+          "id": "9f969873-e890-4212-8632-511350860053",
+          "title": "Snow arriving across Finland this week",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.335508178328092
+        },
+        {
+          "rank": 9,
+          "id": "b2eae215-cb09-4663-b9c1-750e38200c53",
+          "title": "Finland partially shuts airspace, maritime area amid drone activity",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.313210338144241
+        },
+        {
+          "rank": 10,
+          "id": "7682770c-8013-4400-8e6f-dfc30d3664db",
+          "title": "Video: Protesters rally against data centres in Finland",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.311332357634896
+        },
+        {
+          "rank": 11,
+          "id": "6c97d90d-1b86-4365-ac3f-31cfa02ba002",
+          "title": "Finland has world's highest rate of type 1 diabetes, but cause remains a mystery",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.304270669657572
+        },
+        {
+          "rank": 12,
+          "id": "faa57f09-9bfc-4b3d-90a0-3dc68be329cb",
+          "title": "Video: This week in Finland, 6 November 2026",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.297633757355238
+        },
+        {
+          "rank": 13,
+          "id": "3f1d1954-b5eb-42a2-bdc3-e034fd1d491d",
+          "title": "Finnish embassy's mundane post sparks viral phenomenon",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.293781662172582
+        },
+        {
+          "rank": 14,
+          "id": "d58d414c-56d2-470a-9e26-b2ae599e734b",
+          "title": "Israel's president tasks opposition leader Eisenkot with forming government",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.290688885731893
+        },
+        {
+          "rank": 15,
+          "id": "490d405a-2746-4905-9c72-5f5e20193fc8",
+          "title": "Security police officials go on trial for using retired spies — including a Eurojackpot winner",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.2873854179889
+        },
+        {
+          "rank": 16,
+          "id": "2b4ba326-ce86-4ba6-bd52-cb90e4373590",
+          "title": "No clear winner after tight New Zealand general election",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.268190679965829
+        },
+        {
+          "rank": 17,
+          "id": "50003724-c524-4a21-81c1-aee7f9c436cc",
+          "title": "'Flat', 'tired', 'cynical': Unusually gloomy Kiwis deliver New Zealand's tightest election in years",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.256035451713686
+        },
+        {
+          "rank": 18,
+          "id": "3130b1cb-9b83-4cd0-bf63-8d6f3565bc31",
+          "title": "Presidentti Stubb puhuu tänään YK:n ilmastokokouksessa Turkissa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.25218651375309
+        },
+        {
+          "rank": 19,
+          "id": "c7cacc2e-f003-4a2a-8e6c-006633127fa9",
+          "title": "\"A worrying phenomenon\" — Parents push back against normalisation of racism in Finland",
+          "source_name": "Yle — News in English",
+          "language": "en",
+          "type": "article",
+          "score": 0.244799401828928
+        },
+        {
+          "rank": 20,
+          "id": "4b462386-9cae-4c5b-8a87-c8f4cc6d4c3b",
+          "title": "Ministeri Marttinen linjaa: Finavia ei päätä Porin lentokentän jatkosta – uuden hallituksen turvattava Helsinki-lennot",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.23832036427068
+        }
+      ]
+    },
+    {
+      "id": "q07-space",
+      "language": "en",
+      "query": "Mars missions and space exploration",
+      "crossLanguageDirection": null,
+      "rubric": "Spaceflight, NASA missions, Mars, rockets, or astronomy.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "f404b9a5-fecd-4060-9698-c5368f659273",
+          "title": "NASA’s ESCAPADE Completes Powered Earth Flybys, Now En Route to Mars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.428479976053461
+        },
+        {
+          "rank": 2,
+          "id": "8ce37d3c-1c48-49b8-a4ce-60d2ca130287",
+          "title": "CHAPEA Mission 2 Crew Reflects After 378 Days on Simulated Mars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.420080414845149
+        },
+        {
+          "rank": 3,
+          "id": "f7a84267-a7f5-45c3-bdda-5c249b928f7c",
+          "title": "Rubies on Mars?",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.404694588200743
+        },
+        {
+          "rank": 4,
+          "id": "ff13f940-c9b8-4597-9976-7a83af573aec",
+          "title": "Astronauts Across Generations Share the Stage",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.399743837488806
+        },
+        {
+          "rank": 5,
+          "id": "67a7f457-c54d-441d-9848-d08d939510a6",
+          "title": "NASA Awards Moon Base Transportation, Technology, Science Projects",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.393501531360309
+        },
+        {
+          "rank": 6,
+          "id": "0c2e7f9b-2e7b-4642-afcc-60bc5089d70a",
+          "title": "NASA Seeks Next Generation of Explorers to Join Astronaut Corps",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.379501888913174
+        },
+        {
+          "rank": 7,
+          "id": "6861eae2-de95-404e-b640-3fed6a5052b5",
+          "title": "NASA Announces $1 Million to Students for Moon Base Challenge",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.360395842833077
+        },
+        {
+          "rank": 8,
+          "id": "eee478b1-255d-486d-bd08-7bbb8cef1731",
+          "title": "Starship Flight 15 on 11/13 plans to catch both booster and ship",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.335196698326628
+        },
+        {
+          "rank": 9,
+          "id": "5c46efbe-674b-4b92-8b0a-6564d8848e0d",
+          "title": "La NASA destina un millón de dólares al reto estudiantil Base Lunar",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.328509047431357
+        },
+        {
+          "rank": 10,
+          "id": "d80d7232-680b-40d1-963d-74e6f2c10132",
+          "title": "CHAPEA Crew Leaves a Mark",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.323332153096638
+        },
+        {
+          "rank": 11,
+          "id": "cb29ab36-1690-4100-a970-39da55c3e2dc",
+          "title": "A robot called GIMLI will explore a lunar cave for a future moon base",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.31204390584757
+        },
+        {
+          "rank": 12,
+          "id": "0f70a8e5-985d-43b7-9d46-8535fa38aef1",
+          "title": "NASA Advanced Mid-Power Electric Rocket Challenge",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.309508237436147
+        },
+        {
+          "rank": 13,
+          "id": "45c56be1-a9a9-4f1b-96db-6c6a625d760c",
+          "title": "NASA to Welcome Expedition 74 Astronauts Home at Space Center Houston",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.301555206290366
+        },
+        {
+          "rank": 14,
+          "id": "9b59de61-b32b-40c8-9c88-1563eceb1159",
+          "title": "La NASA busca a la próxima generación de astronautas",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.2999319789569
+        },
+        {
+          "rank": 15,
+          "id": "f147674c-c399-4816-8712-3d5eb367374e",
+          "title": "NASA Invites Media, Public to Join Voyager 1 One-Light Day Activities",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.295852814526054
+        },
+        {
+          "rank": 16,
+          "id": "35f7bc6a-1c60-4653-90e4-958fb6be6273",
+          "title": "M30’s Sparkling Stars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.278708039090689
+        },
+        {
+          "rank": 17,
+          "id": "ea4397d1-722a-4baf-b63c-4df70f372bc9",
+          "title": "Starlink Mobile: All the news on SpaceX’s major mobile carrier ambitions",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.266477102341382
+        },
+        {
+          "rank": 18,
+          "id": "5d9edad1-7ac0-43ad-82d0-f89b9cc53341",
+          "title": "Voyager is one light day away from us. Here’s what it discovered on its epic journey",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.261229936840575
+        },
+        {
+          "rank": 19,
+          "id": "e3acaf2f-edbe-4e9b-ba0e-70230c9b5abb",
+          "title": "Meta introduces Spaces, a new way to collaborate with your Muse agent",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.252878744228656
+        },
+        {
+          "rank": 20,
+          "id": "9f8f1473-4a5f-4e23-89de-223e9efab4b4",
+          "title": "Hubble Space Telescope is falling to Earth – should NASA save it?",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.251177497497909
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "f404b9a5-fecd-4060-9698-c5368f659273",
+          "title": "NASA’s ESCAPADE Completes Powered Earth Flybys, Now En Route to Mars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.428355634490085
+        },
+        {
+          "rank": 2,
+          "id": "8ce37d3c-1c48-49b8-a4ce-60d2ca130287",
+          "title": "CHAPEA Mission 2 Crew Reflects After 378 Days on Simulated Mars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.412113013673738
+        },
+        {
+          "rank": 3,
+          "id": "f7a84267-a7f5-45c3-bdda-5c249b928f7c",
+          "title": "Rubies on Mars?",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.408294396715392
+        },
+        {
+          "rank": 4,
+          "id": "ff13f940-c9b8-4597-9976-7a83af573aec",
+          "title": "Astronauts Across Generations Share the Stage",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.402466580715791
+        },
+        {
+          "rank": 5,
+          "id": "67a7f457-c54d-441d-9848-d08d939510a6",
+          "title": "NASA Awards Moon Base Transportation, Technology, Science Projects",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.390314900316464
+        },
+        {
+          "rank": 6,
+          "id": "0c2e7f9b-2e7b-4642-afcc-60bc5089d70a",
+          "title": "NASA Seeks Next Generation of Explorers to Join Astronaut Corps",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.373808581757046
+        },
+        {
+          "rank": 7,
+          "id": "6861eae2-de95-404e-b640-3fed6a5052b5",
+          "title": "NASA Announces $1 Million to Students for Moon Base Challenge",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.352326086715827
+        },
+        {
+          "rank": 8,
+          "id": "5c46efbe-674b-4b92-8b0a-6564d8848e0d",
+          "title": "La NASA destina un millón de dólares al reto estudiantil Base Lunar",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.338084984323601
+        },
+        {
+          "rank": 9,
+          "id": "eee478b1-255d-486d-bd08-7bbb8cef1731",
+          "title": "Starship Flight 15 on 11/13 plans to catch both booster and ship",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.328416400287792
+        },
+        {
+          "rank": 10,
+          "id": "d80d7232-680b-40d1-963d-74e6f2c10132",
+          "title": "CHAPEA Crew Leaves a Mark",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.323691490407623
+        },
+        {
+          "rank": 11,
+          "id": "cb29ab36-1690-4100-a970-39da55c3e2dc",
+          "title": "A robot called GIMLI will explore a lunar cave for a future moon base",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.321120026028888
+        },
+        {
+          "rank": 12,
+          "id": "45c56be1-a9a9-4f1b-96db-6c6a625d760c",
+          "title": "NASA to Welcome Expedition 74 Astronauts Home at Space Center Houston",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.316088946890675
+        },
+        {
+          "rank": 13,
+          "id": "9b59de61-b32b-40c8-9c88-1563eceb1159",
+          "title": "La NASA busca a la próxima generación de astronautas",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.315065948619654
+        },
+        {
+          "rank": 14,
+          "id": "0f70a8e5-985d-43b7-9d46-8535fa38aef1",
+          "title": "NASA Advanced Mid-Power Electric Rocket Challenge",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.308174873146719
+        },
+        {
+          "rank": 15,
+          "id": "f147674c-c399-4816-8712-3d5eb367374e",
+          "title": "NASA Invites Media, Public to Join Voyager 1 One-Light Day Activities",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.293184044861954
+        },
+        {
+          "rank": 16,
+          "id": "ea4397d1-722a-4baf-b63c-4df70f372bc9",
+          "title": "Starlink Mobile: All the news on SpaceX’s major mobile carrier ambitions",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.280037194342106
+        },
+        {
+          "rank": 17,
+          "id": "35f7bc6a-1c60-4653-90e4-958fb6be6273",
+          "title": "M30’s Sparkling Stars",
+          "source_name": "NASA — News Releases",
+          "language": "en",
+          "type": "article",
+          "score": 0.273278753299941
+        },
+        {
+          "rank": 18,
+          "id": "e3acaf2f-edbe-4e9b-ba0e-70230c9b5abb",
+          "title": "Meta introduces Spaces, a new way to collaborate with your Muse agent",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.262063259963912
+        },
+        {
+          "rank": 19,
+          "id": "5d9edad1-7ac0-43ad-82d0-f89b9cc53341",
+          "title": "Voyager is one light day away from us. Here’s what it discovered on its epic journey",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.254934584842763
+        },
+        {
+          "rank": 20,
+          "id": "9f8f1473-4a5f-4e23-89de-223e9efab4b4",
+          "title": "Hubble Space Telescope is falling to Earth – should NASA save it?",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.251091037847963
+        }
+      ]
+    },
+    {
+      "id": "q08-climate",
+      "language": "en",
+      "query": "climate change and renewable energy",
+      "crossLanguageDirection": null,
+      "rubric": "Climate change, emissions, renewable energy, or environmental policy.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "197cf694-9012-4c2b-8b33-6af9516e8075",
+          "title": "What is the electrification target at COP31 and can countries meet it?",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.376175080025893
+        },
+        {
+          "rank": 2,
+          "id": "2c7a9c38-abd7-4c2d-99ee-f9be5262f599",
+          "title": "Fossil CO2 emissions decrease by 0.4% in 2026",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.345675397423578
+        },
+        {
+          "rank": 3,
+          "id": "2556ce92-4219-482e-b694-8eb35b0a2b12",
+          "title": "The superpower battle over energy – and what it means for your bills",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.340188009076061
+        },
+        {
+          "rank": 4,
+          "id": "71744c4f-4c99-4377-9107-1799a5c3df1c",
+          "title": "YK:n ilmastokokouksessa alkaa Turkissa – nyt väännetään sähköistymisestä, joka voisi vähentää maailman päästöjä isosti",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.338877097666217
+        },
+        {
+          "rank": 5,
+          "id": "5be4aadc-1ba1-4818-b07a-14072dd65d24",
+          "title": "Lame-duck Congress might actually do something: speed up energy projects",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.305667519132953
+        },
+        {
+          "rank": 6,
+          "id": "906641d1-4bf2-40d6-b693-078a330a8ae8",
+          "title": "Lappeenrantalaiset huolestuivat massiivisesta aurinkovoimalasta – palan painikkeeksi tulisi vielä valtava datakeskus",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.275422409250744
+        },
+        {
+          "rank": 7,
+          "id": "fd0c768b-b887-4d9f-8e55-f38f40b4f809",
+          "title": "Hirvittääko sähkön hirmuhintojen uhka tulevana talvena? Voit olla myöhässä, sillä mielenrauhalle on nyt kova hinta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.248640805061337
+        },
+        {
+          "rank": 8,
+          "id": "511049b5-8856-4e37-9bca-c60b089b7c3b",
+          "title": "All the latest updates on AI data centers",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.246623521307187
+        },
+        {
+          "rank": 9,
+          "id": "826a4ed6-08b4-4750-8cf2-7de72b411027",
+          "title": "An unexpected feedback loop may be driving mega heatwaves",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.242731762110419
+        },
+        {
+          "rank": 10,
+          "id": "91150f32-400f-4e63-a8e7-a8ef7deea88d",
+          "title": "Global carbon emissions set to fall in 2026 due to Iran energy shock",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.239778163040915
+        },
+        {
+          "rank": 11,
+          "id": "f08bb080-0155-438f-9aee-9eda935cf5fe",
+          "title": "High oil prices have led to a dip in global carbon emissions",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.23937978813773
+        },
+        {
+          "rank": 12,
+          "id": "3e5eb93a-c48f-40ae-92fe-b894c3217f61",
+          "title": "Pörssisähkön hinta alkaa nousta iltapäivällä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.231294626446681
+        },
+        {
+          "rank": 13,
+          "id": "d27f33b9-5d1e-4c59-a080-f1f7d84fa049",
+          "title": "Sähköauton matka katkeaa useammin rengasrikkoon kuin akkuongelmiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.226046771378933
+        },
+        {
+          "rank": 14,
+          "id": "1a8fd1c3-3bac-4802-8ceb-2c4b171e1f2b",
+          "title": "COP climate summits might yet have a useful future – here’s how",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.225166776731844
+        },
+        {
+          "rank": 15,
+          "id": "9d1ef21d-6f9d-4703-aab5-a9369bd337c0",
+          "title": "Vuosi 2026 tulee ylittämään 1,5 asteen kriittisen rajan, sanoo EU:n Copernicus-ohjelma",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.214318836184552
+        },
+        {
+          "rank": 16,
+          "id": "3130b1cb-9b83-4cd0-bf63-8d6f3565bc31",
+          "title": "Presidentti Stubb puhuu tänään YK:n ilmastokokouksessa Turkissa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.208405148730379
+        },
+        {
+          "rank": 17,
+          "id": "7556d22f-a4c2-4318-8044-f1cc3922f48c",
+          "title": "Lunta, räntää ja vettä luvassa keskiviikoksi",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.207903054084112
+        },
+        {
+          "rank": 18,
+          "id": "4c3e4436-945f-4747-a260-708ceced056a",
+          "title": "Fervo now has $12B in orders for its geothermal power tech",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.205907794636689
+        },
+        {
+          "rank": 19,
+          "id": "ff618681-d777-4770-bf75-822de2a4ec59",
+          "title": "Terrafamen akkukemikaalien markkinat löytyivätkin Euroopan sijasta Aasiasta, nyt syntyi sopimus Toyotan kanssa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.20568614779818
+        },
+        {
+          "rank": 20,
+          "id": "2cc66600-62ba-43c9-955b-30a5f95d052b",
+          "title": "Torniolaisten koteja halutaan lämmittää biokoksilla, mutta sen raaka-aine voi syttyä itsekseen tuleen",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.202887979215187
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "197cf694-9012-4c2b-8b33-6af9516e8075",
+          "title": "What is the electrification target at COP31 and can countries meet it?",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.404790556060375
+        },
+        {
+          "rank": 2,
+          "id": "2c7a9c38-abd7-4c2d-99ee-f9be5262f599",
+          "title": "Fossil CO2 emissions decrease by 0.4% in 2026",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.363818432381649
+        },
+        {
+          "rank": 3,
+          "id": "2556ce92-4219-482e-b694-8eb35b0a2b12",
+          "title": "The superpower battle over energy – and what it means for your bills",
+          "source_name": "BBC — World News",
+          "language": "en",
+          "type": "article",
+          "score": 0.363023720618881
+        },
+        {
+          "rank": 4,
+          "id": "71744c4f-4c99-4377-9107-1799a5c3df1c",
+          "title": "YK:n ilmastokokouksessa alkaa Turkissa – nyt väännetään sähköistymisestä, joka voisi vähentää maailman päästöjä isosti",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.351416254744139
+        },
+        {
+          "rank": 5,
+          "id": "5be4aadc-1ba1-4818-b07a-14072dd65d24",
+          "title": "Lame-duck Congress might actually do something: speed up energy projects",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.313052282320557
+        },
+        {
+          "rank": 6,
+          "id": "906641d1-4bf2-40d6-b693-078a330a8ae8",
+          "title": "Lappeenrantalaiset huolestuivat massiivisesta aurinkovoimalasta – palan painikkeeksi tulisi vielä valtava datakeskus",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.302923155194099
+        },
+        {
+          "rank": 7,
+          "id": "f08bb080-0155-438f-9aee-9eda935cf5fe",
+          "title": "High oil prices have led to a dip in global carbon emissions",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.282618389829427
+        },
+        {
+          "rank": 8,
+          "id": "fd0c768b-b887-4d9f-8e55-f38f40b4f809",
+          "title": "Hirvittääko sähkön hirmuhintojen uhka tulevana talvena? Voit olla myöhässä, sillä mielenrauhalle on nyt kova hinta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.268982415277098
+        },
+        {
+          "rank": 9,
+          "id": "91150f32-400f-4e63-a8e7-a8ef7deea88d",
+          "title": "Global carbon emissions set to fall in 2026 due to Iran energy shock",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.265693164826571
+        },
+        {
+          "rank": 10,
+          "id": "826a4ed6-08b4-4750-8cf2-7de72b411027",
+          "title": "An unexpected feedback loop may be driving mega heatwaves",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.257637094709663
+        },
+        {
+          "rank": 11,
+          "id": "1a8fd1c3-3bac-4802-8ceb-2c4b171e1f2b",
+          "title": "COP climate summits might yet have a useful future – here’s how",
+          "source_name": "New Scientist",
+          "language": "en",
+          "type": "article",
+          "score": 0.251173592131887
+        },
+        {
+          "rank": 12,
+          "id": "511049b5-8856-4e37-9bca-c60b089b7c3b",
+          "title": "All the latest updates on AI data centers",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.250323005559882
+        },
+        {
+          "rank": 13,
+          "id": "9d1ef21d-6f9d-4703-aab5-a9369bd337c0",
+          "title": "Vuosi 2026 tulee ylittämään 1,5 asteen kriittisen rajan, sanoo EU:n Copernicus-ohjelma",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.236248511164372
+        },
+        {
+          "rank": 14,
+          "id": "ff618681-d777-4770-bf75-822de2a4ec59",
+          "title": "Terrafamen akkukemikaalien markkinat löytyivätkin Euroopan sijasta Aasiasta, nyt syntyi sopimus Toyotan kanssa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.236026445181673
+        },
+        {
+          "rank": 15,
+          "id": "3e5eb93a-c48f-40ae-92fe-b894c3217f61",
+          "title": "Pörssisähkön hinta alkaa nousta iltapäivällä",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.235374038934089
+        },
+        {
+          "rank": 16,
+          "id": "3130b1cb-9b83-4cd0-bf63-8d6f3565bc31",
+          "title": "Presidentti Stubb puhuu tänään YK:n ilmastokokouksessa Turkissa",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.229552423393039
+        },
+        {
+          "rank": 17,
+          "id": "7556d22f-a4c2-4318-8044-f1cc3922f48c",
+          "title": "Lunta, räntää ja vettä luvassa keskiviikoksi",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.228727298469577
+        },
+        {
+          "rank": 18,
+          "id": "d55ed959-0161-4e4c-8105-8dbedb9f3893",
+          "title": "Liukas ajokeli jatkuu aamulla lännessä, sää muuttuu yhä viileämmäksi",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.228450746111918
+        },
+        {
+          "rank": 19,
+          "id": "4c3e4436-945f-4747-a260-708ceced056a",
+          "title": "Fervo now has $12B in orders for its geothermal power tech",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.228215789250502
+        },
+        {
+          "rank": 20,
+          "id": "d27f33b9-5d1e-4c59-a080-f1f7d84fa049",
+          "title": "Sähköauton matka katkeaa useammin rengasrikkoon kuin akkuongelmiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.219834383928593
+        }
+      ]
+    },
+    {
+      "id": "q09-oss",
+      "language": "en",
+      "query": "open source software and Linux",
+      "crossLanguageDirection": null,
+      "rubric": "Open-source software, Linux, programming tools, or developer ecosystems.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "53dc0dfa-82c0-43f2-8c9f-8d4f2f8ac240",
+          "title": "Running a law firm on Free software",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.400745301038364
+        },
+        {
+          "rank": 2,
+          "id": "2ab5767d-5a6f-4504-8909-6c067a322962",
+          "title": "GitHub Down Again?",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.353967556733217
+        },
+        {
+          "rank": 3,
+          "id": "e9ed8888-0bef-4ea0-b89a-1a7d4ee7a9a3",
+          "title": "Dux: Free, open-source Wayland desktop shell with file manager and theming",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.345722275709827
+        },
+        {
+          "rank": 4,
+          "id": "a94a7c9a-8225-4dc2-8bb9-cac11daaf987",
+          "title": "Asahi Linux Progress Linux 7.3",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.338931763088576
+        },
+        {
+          "rank": 5,
+          "id": "762e8884-138e-4ffc-a21a-28d92afc0bfa",
+          "title": "We've built an open-source feature flag server for 11 years",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.335827040558721
+        },
+        {
+          "rank": 6,
+          "id": "8e0e7bc9-10a6-4da2-b443-d58d9e1742e2",
+          "title": "The $8 Linux Computer (2022)",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.335116122136423
+        },
+        {
+          "rank": 7,
+          "id": "79468863-9149-4acb-9734-e23a46f8f493",
+          "title": "MeccanicOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.327791744772834
+        },
+        {
+          "rank": 8,
+          "id": "445ef2f3-af09-40ec-995f-0184495ef8c3",
+          "title": "What I run on my $10 USD OpenStick, Linux, Homelab",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.303840059758208
+        },
+        {
+          "rank": 9,
+          "id": "9368a5bb-ed43-4121-92e0-b6a85ff6c846",
+          "title": "KetchUp – Open-source SketchUp alternative built with Rust and WebGPU",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.2885279430352
+        },
+        {
+          "rank": 10,
+          "id": "2d022e23-c5c2-4df8-917a-b5fd8674877d",
+          "title": "Greg Kurtzer's Ginux is now a userspace kernel",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.274761259671673
+        },
+        {
+          "rank": 11,
+          "id": "a407bd04-cb84-410d-b762-df59a258f1ab",
+          "title": "Ginux: A New Kernel Runs Linux Userspace, Made via Human-Directed AI Engineering",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.270840950602669
+        },
+        {
+          "rank": 12,
+          "id": "7c0034bf-b653-4a9c-8427-3337795e3054",
+          "title": "Hackers exploit SSHole OpenSSH flaw to breach Linux systems",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.262106207929519
+        },
+        {
+          "rank": 13,
+          "id": "3372f41d-8cb6-404e-8289-25bbabf42228",
+          "title": "First steps in bare-metal programming using UEFI",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.25935546797872
+        },
+        {
+          "rank": 14,
+          "id": "c23aa071-b7be-478f-8ec9-32bf1603647d",
+          "title": "Borrowing a Microsoft-signed shim to abuse Secure Boot on corporate hardware",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.255911754762336
+        },
+        {
+          "rank": 15,
+          "id": "43b60f5a-906b-47a3-9b52-7798d498c53e",
+          "title": "PixelOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.249448867236482
+        },
+        {
+          "rank": 16,
+          "id": "7dda95ce-22d2-48ec-a846-abc65a3f6a1e",
+          "title": "Pigshell: Unix the Web",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.24793498686633
+        },
+        {
+          "rank": 17,
+          "id": "538cbf0e-2246-4418-beaa-7948ec0074e9",
+          "title": "Psalm 7 release: PHP security&static analysis software",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.236016561925795
+        },
+        {
+          "rank": 18,
+          "id": "29785bab-5c80-4d96-971a-fd04a0125ae9",
+          "title": "Cyberattacks threaten to make open-source AI a little less open, Hugging Face exec warns",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.231738172597518
+        },
+        {
+          "rank": 19,
+          "id": "78c29f38-8700-4408-ac69-74e3811b7257",
+          "title": "A Little Snitch for Windows",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.230077140235208
+        },
+        {
+          "rank": 20,
+          "id": "354a76d8-aeb4-4890-b963-9ee0f999845a",
+          "title": "OpenAI's new GPT-6 Cyber AI finds 81 Firefox flaws, 948 Linux bugs",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.22265366814489
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "53dc0dfa-82c0-43f2-8c9f-8d4f2f8ac240",
+          "title": "Running a law firm on Free software",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.397877634251836
+        },
+        {
+          "rank": 2,
+          "id": "2ab5767d-5a6f-4504-8909-6c067a322962",
+          "title": "GitHub Down Again?",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.371096566322466
+        },
+        {
+          "rank": 3,
+          "id": "e9ed8888-0bef-4ea0-b89a-1a7d4ee7a9a3",
+          "title": "Dux: Free, open-source Wayland desktop shell with file manager and theming",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.344906535403863
+        },
+        {
+          "rank": 4,
+          "id": "8e0e7bc9-10a6-4da2-b443-d58d9e1742e2",
+          "title": "The $8 Linux Computer (2022)",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.336355019070913
+        },
+        {
+          "rank": 5,
+          "id": "762e8884-138e-4ffc-a21a-28d92afc0bfa",
+          "title": "We've built an open-source feature flag server for 11 years",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.331706484718503
+        },
+        {
+          "rank": 6,
+          "id": "a94a7c9a-8225-4dc2-8bb9-cac11daaf987",
+          "title": "Asahi Linux Progress Linux 7.3",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.330920777462094
+        },
+        {
+          "rank": 7,
+          "id": "445ef2f3-af09-40ec-995f-0184495ef8c3",
+          "title": "What I run on my $10 USD OpenStick, Linux, Homelab",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.322114128661771
+        },
+        {
+          "rank": 8,
+          "id": "79468863-9149-4acb-9734-e23a46f8f493",
+          "title": "MeccanicOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.320461154783362
+        },
+        {
+          "rank": 9,
+          "id": "9368a5bb-ed43-4121-92e0-b6a85ff6c846",
+          "title": "KetchUp – Open-source SketchUp alternative built with Rust and WebGPU",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.298315260522152
+        },
+        {
+          "rank": 10,
+          "id": "a407bd04-cb84-410d-b762-df59a258f1ab",
+          "title": "Ginux: A New Kernel Runs Linux Userspace, Made via Human-Directed AI Engineering",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.276516148619284
+        },
+        {
+          "rank": 11,
+          "id": "2d022e23-c5c2-4df8-917a-b5fd8674877d",
+          "title": "Greg Kurtzer's Ginux is now a userspace kernel",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.27376758919261
+        },
+        {
+          "rank": 12,
+          "id": "7c0034bf-b653-4a9c-8427-3337795e3054",
+          "title": "Hackers exploit SSHole OpenSSH flaw to breach Linux systems",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.271027478218559
+        },
+        {
+          "rank": 13,
+          "id": "c23aa071-b7be-478f-8ec9-32bf1603647d",
+          "title": "Borrowing a Microsoft-signed shim to abuse Secure Boot on corporate hardware",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.266612662664305
+        },
+        {
+          "rank": 14,
+          "id": "3372f41d-8cb6-404e-8289-25bbabf42228",
+          "title": "First steps in bare-metal programming using UEFI",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.264338725660684
+        },
+        {
+          "rank": 15,
+          "id": "43b60f5a-906b-47a3-9b52-7798d498c53e",
+          "title": "PixelOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.251974309331769
+        },
+        {
+          "rank": 16,
+          "id": "7dda95ce-22d2-48ec-a846-abc65a3f6a1e",
+          "title": "Pigshell: Unix the Web",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.246695391149973
+        },
+        {
+          "rank": 17,
+          "id": "538cbf0e-2246-4418-beaa-7948ec0074e9",
+          "title": "Psalm 7 release: PHP security&static analysis software",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.240058823759274
+        },
+        {
+          "rank": 18,
+          "id": "354a76d8-aeb4-4890-b963-9ee0f999845a",
+          "title": "OpenAI's new GPT-6 Cyber AI finds 81 Firefox flaws, 948 Linux bugs",
+          "source_name": "BleepingComputer",
+          "language": "en",
+          "type": "article",
+          "score": 0.235267769396975
+        },
+        {
+          "rank": 19,
+          "id": "78c29f38-8700-4408-ac69-74e3811b7257",
+          "title": "A Little Snitch for Windows",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.232441307497378
+        },
+        {
+          "rank": 20,
+          "id": "29785bab-5c80-4d96-971a-fd04a0125ae9",
+          "title": "Cyberattacks threaten to make open-source AI a little less open, Hugging Face exec warns",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.231608916139715
+        }
+      ]
+    },
+    {
+      "id": "q10-gadgets",
+      "language": "en",
+      "query": "smartphones and consumer gadgets",
+      "crossLanguageDirection": null,
+      "rubric": "Smartphones, laptops, consumer hardware, or personal tech devices.",
+      "midpoint": [
+        {
+          "rank": 1,
+          "id": "6bfff53c-28e0-417b-b362-30ead4cdba31",
+          "title": "Parents want safer phones for kids. These companies are answering the call.",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.405047425446593
+        },
+        {
+          "rank": 2,
+          "id": "7540b6c6-0de9-4367-a1f4-b0721bf44af8",
+          "title": "The Verge’s guide to Black Friday 2026",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.333272022758093
+        },
+        {
+          "rank": 3,
+          "id": "b1746bc9-2c9f-49d6-b024-b25931c5c755",
+          "title": "The Enough Phone is made by and for people fed up with big screens",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.307981467421002
+        },
+        {
+          "rank": 4,
+          "id": "b429e6c6-868d-4edc-b536-5d7300814d23",
+          "title": "Puhelinmyyjillä on käytössä helppo myyntikikka, jota ei ole kielletty laissa – kuluttaja-asiamies ehdottaa lainmuutosta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.305111543667092
+        },
+        {
+          "rank": 5,
+          "id": "3189ed57-1642-452d-8ce5-eb2e3ac46a9a",
+          "title": "The iPhone Duo has more than 100,000 optimized apps, Apple says",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.293882092301928
+        },
+        {
+          "rank": 6,
+          "id": "cc38b21d-223b-4398-9f51-90430e13d3d0",
+          "title": "Smart home devices should work without the internet",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.277775715368178
+        },
+        {
+          "rank": 7,
+          "id": "634d0413-27b0-42fb-91c6-8eeb449c6bf7",
+          "title": "UK House of Lords to propose mandatory CSAM detection software on smartphones",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.276462162743172
+        },
+        {
+          "rank": 8,
+          "id": "a10ef9f2-5c13-4d12-9b2d-972848dfdda4",
+          "title": "If Snap’s Specs are still ridiculously expensive, they’re also a lot more comfortable than they used to be",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.258482254652618
+        },
+        {
+          "rank": 9,
+          "id": "e11d847d-59a0-4f0c-b0f5-4ebc262c0ff9",
+          "title": "Vedättikö puhelinliittymän myyjä sinua? Kerro kokemuksestasi",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.256297163993118
+        },
+        {
+          "rank": 10,
+          "id": "305fb091-f01e-470d-a6b3-caad0a15838c",
+          "title": "Saimme yli 200 kertomusta DNA:n, Elisan ja Telian myynnistä – ”Se on nyt tämä 5G tai ei mitään”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.248465906807093
+        },
+        {
+          "rank": 11,
+          "id": "640957c2-8b25-460f-995e-47f4ba7793db",
+          "title": "Pixel phones getting new icon styles, Create My Widget, and more in November Pixel Drop",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.240163759388222
+        },
+        {
+          "rank": 12,
+          "id": "e2fbaaff-cfe9-44af-b050-006896da4144",
+          "title": "Pomera’s sleek distraction-free writing machine is just too small",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.238981095823114
+        },
+        {
+          "rank": 13,
+          "id": "23094314-2e96-4be5-938e-054546ea2ad5",
+          "title": "Commodore PET – The Worlds First Personal Computer",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.233014674704543
+        },
+        {
+          "rank": 14,
+          "id": "8cbe142a-eb93-4a09-9eec-227b83f1eb12",
+          "title": "Starlink Mini 2",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.23043459516081
+        },
+        {
+          "rank": 15,
+          "id": "1504f711-86d7-4913-8e2c-dc3b8967777a",
+          "title": "Telian, Elisan ja DNA:n entiset myyjät paljastavat, miten asiakkaalle myydään tarpeettomia tuotteita",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.227797417519502
+        },
+        {
+          "rank": 16,
+          "id": "601769fa-b86b-49b2-b533-04daa436e545",
+          "title": "Don't buy AR glasses",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.219730916463165
+        },
+        {
+          "rank": 17,
+          "id": "db8ea1a7-3312-40dd-8e4a-6eea68d27581",
+          "title": "We’re giving away a bag filled with almost $900 worth of tech for Black Friday",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.219464143704174
+        },
+        {
+          "rank": 18,
+          "id": "322ae5a0-2416-4ed6-bcd0-c48fd5227261",
+          "title": "The Web Is More Than Enough, by Paul Ford",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.211014647100027
+        },
+        {
+          "rank": 19,
+          "id": "cf0d09b4-17d8-4614-b2d0-4268dfbbba5a",
+          "title": "Google’s Pixel Tag tracker is now available",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.210574630065086
+        },
+        {
+          "rank": 20,
+          "id": "43b60f5a-906b-47a3-9b52-7798d498c53e",
+          "title": "PixelOS",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.20805685141948
+        }
+      ],
+      "draft": [
+        {
+          "rank": 1,
+          "id": "6bfff53c-28e0-417b-b362-30ead4cdba31",
+          "title": "Parents want safer phones for kids. These companies are answering the call.",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.415225300892436
+        },
+        {
+          "rank": 2,
+          "id": "7540b6c6-0de9-4367-a1f4-b0721bf44af8",
+          "title": "The Verge’s guide to Black Friday 2026",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.333706851332423
+        },
+        {
+          "rank": 3,
+          "id": "b429e6c6-868d-4edc-b536-5d7300814d23",
+          "title": "Puhelinmyyjillä on käytössä helppo myyntikikka, jota ei ole kielletty laissa – kuluttaja-asiamies ehdottaa lainmuutosta",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.327082685421354
+        },
+        {
+          "rank": 4,
+          "id": "b1746bc9-2c9f-49d6-b024-b25931c5c755",
+          "title": "The Enough Phone is made by and for people fed up with big screens",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.308001226037776
+        },
+        {
+          "rank": 5,
+          "id": "3189ed57-1642-452d-8ce5-eb2e3ac46a9a",
+          "title": "The iPhone Duo has more than 100,000 optimized apps, Apple says",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.286877272077105
+        },
+        {
+          "rank": 6,
+          "id": "cc38b21d-223b-4398-9f51-90430e13d3d0",
+          "title": "Smart home devices should work without the internet",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.278729974064719
+        },
+        {
+          "rank": 7,
+          "id": "634d0413-27b0-42fb-91c6-8eeb449c6bf7",
+          "title": "UK House of Lords to propose mandatory CSAM detection software on smartphones",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.278287080222365
+        },
+        {
+          "rank": 8,
+          "id": "e11d847d-59a0-4f0c-b0f5-4ebc262c0ff9",
+          "title": "Vedättikö puhelinliittymän myyjä sinua? Kerro kokemuksestasi",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.270846387608423
+        },
+        {
+          "rank": 9,
+          "id": "a10ef9f2-5c13-4d12-9b2d-972848dfdda4",
+          "title": "If Snap’s Specs are still ridiculously expensive, they’re also a lot more comfortable than they used to be",
+          "source_name": "TechCrunch",
+          "language": "en",
+          "type": "article",
+          "score": 0.258436341548837
+        },
+        {
+          "rank": 10,
+          "id": "640957c2-8b25-460f-995e-47f4ba7793db",
+          "title": "Pixel phones getting new icon styles, Create My Widget, and more in November Pixel Drop",
+          "source_name": "Ars Technica",
+          "language": "en",
+          "type": "article",
+          "score": 0.249288487900141
+        },
+        {
+          "rank": 11,
+          "id": "e2fbaaff-cfe9-44af-b050-006896da4144",
+          "title": "Pomera’s sleek distraction-free writing machine is just too small",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.24572675428098
+        },
+        {
+          "rank": 12,
+          "id": "305fb091-f01e-470d-a6b3-caad0a15838c",
+          "title": "Saimme yli 200 kertomusta DNA:n, Elisan ja Telian myynnistä – ”Se on nyt tämä 5G tai ei mitään”",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.242551893108112
+        },
+        {
+          "rank": 13,
+          "id": "23094314-2e96-4be5-938e-054546ea2ad5",
+          "title": "Commodore PET – The Worlds First Personal Computer",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.231435547627702
+        },
+        {
+          "rank": 14,
+          "id": "601769fa-b86b-49b2-b533-04daa436e545",
+          "title": "Don't buy AR glasses",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.227573979029968
+        },
+        {
+          "rank": 15,
+          "id": "1504f711-86d7-4913-8e2c-dc3b8967777a",
+          "title": "Telian, Elisan ja DNA:n entiset myyjät paljastavat, miten asiakkaalle myydään tarpeettomia tuotteita",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.227256280765053
+        },
+        {
+          "rank": 16,
+          "id": "8cbe142a-eb93-4a09-9eec-227b83f1eb12",
+          "title": "Starlink Mini 2",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.226783166978584
+        },
+        {
+          "rank": 17,
+          "id": "322ae5a0-2416-4ed6-bcd0-c48fd5227261",
+          "title": "The Web Is More Than Enough, by Paul Ford",
+          "source_name": "Hacker News",
+          "language": "en",
+          "type": "article",
+          "score": 0.222862521450795
+        },
+        {
+          "rank": 18,
+          "id": "536994c9-3793-4a64-8b6c-d03ab39d3484",
+          "title": "Danske Bank: Sijoittaminen on suomalaisten suosiossa – jopa 48 prosenttia sijoittaa osakkeisiin",
+          "source_name": "Yle — Latest News",
+          "language": "fi",
+          "type": "article",
+          "score": 0.221852293088028
+        },
+        {
+          "rank": 19,
+          "id": "ab5a3a4c-8ab5-480b-9429-88e8fbcdf3fb",
+          "title": "Teknologiaosakkeet toipuvat rytinän jälkeen Wall Streetillä",
+          "source_name": "Yle — Technology and Economy",
+          "language": "fi",
+          "type": "article",
+          "score": 0.221292640168412
+        },
+        {
+          "rank": 20,
+          "id": "db8ea1a7-3312-40dd-8e4a-6eea68d27581",
+          "title": "We’re giving away a bag filled with almost $900 worth of tech for Black Friday",
+          "source_name": "The Verge",
+          "language": "en",
+          "type": "article",
+          "score": 0.219405037577619
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "chosen_floor": null,
+    "floors": [
+      {
+        "floor": 0.1,
+        "retained_rows": 200,
+        "relevant_rows": 129,
+        "precision": 0.645,
+        "queries_with_3_plus": 10,
+        "designated_cross_hits": [
+          {
+            "id": "q01-ev",
+            "direction": "fi->en",
+            "hitInTop5": true
+          },
+          {
+            "id": "q02-cyber",
+            "direction": "fi->en",
+            "hitInTop5": true
+          },
+          {
+            "id": "q06-fi-politics",
+            "direction": "en->fi",
+            "hitInTop5": false
+          }
+        ],
+        "passes_gate": false
+      },
+      {
+        "floor": 0.15,
+        "retained_rows": 200,
+        "relevant_rows": 129,
+        "precision": 0.645,
+        "queries_with_3_plus": 10,
+        "designated_cross_hits": [
+          {
+            "id": "q01-ev",
+            "direction": "fi->en",
+            "hitInTop5": true
+          },
+          {
+            "id": "q02-cyber",
+            "direction": "fi->en",
+            "hitInTop5": true
+          },
+          {
+            "id": "q06-fi-politics",
+            "direction": "en->fi",
+            "hitInTop5": false
+          }
+        ],
+        "passes_gate": false
+      },
+      {
+        "floor": 0.2,
+        "retained_rows": 176,
+        "relevant_rows": 124,
+        "precision": 0.7045454545454546,
+        "queries_with_3_plus": 10,
+        "designated_cross_hits": [
+          {
+            "id": "q01-ev",
+            "direction": "fi->en",
+            "hitInTop5": true
+          },
+          {
+            "id": "q02-cyber",
+            "direction": "fi->en",
+            "hitInTop5": true
+          },
+          {
+            "id": "q06-fi-politics",
+            "direction": "en->fi",
+            "hitInTop5": false
+          }
+        ],
+        "passes_gate": false
+      }
+    ],
+    "blind_comparison_top5": [
+      {
+        "method": "midpoint",
+        "top5_total": 50,
+        "top5_relevant": 38,
+        "top5_precision": 0.76,
+        "by_language_pair": {
+          "fi_to_fi": {
+            "total": 17,
+            "relevant": 10
+          },
+          "fi_to_en": {
+            "total": 8,
+            "relevant": 6
+          },
+          "en_to_fi": {
+            "total": 2,
+            "relevant": 1
+          },
+          "en_to_en": {
+            "total": 23,
+            "relevant": 21
+          }
+        }
+      },
+      {
+        "method": "draft",
+        "top5_total": 50,
+        "top5_relevant": 38,
+        "top5_precision": 0.76,
+        "by_language_pair": {
+          "fi_to_fi": {
+            "total": 17,
+            "relevant": 11
+          },
+          "fi_to_en": {
+            "total": 8,
+            "relevant": 5
+          },
+          "en_to_fi": {
+            "total": 2,
+            "relevant": 1
+          },
+          "en_to_en": {
+            "total": 23,
+            "relevant": 21
+          }
+        }
+      }
+    ]
+  }
+}

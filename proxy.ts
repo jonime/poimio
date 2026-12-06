@@ -13,6 +13,7 @@ export const sessionRoutes = new Set([
   "/auth/callback",
   "/liked",
   "/history",
+  "/search",
   "/preferences/tune",
   "/preferences/sources",
   "/preferences/account",

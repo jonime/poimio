@@ -70,20 +70,20 @@ describe("Sources page", () => {
     const rows = [...document.querySelectorAll('[data-slot="field"]')];
     expect(rows.map((row) => row.querySelector("label")?.textContent)).toEqual([
       "Alpha",
-      "alpha",
       "Zebra",
+      "alpha",
     ]);
     expect(
       rows.map((row) =>
         [...row.querySelectorAll('[data-slot="badge"]')].map((badge) => badge.textContent),
       ),
-    ).toEqual([["fi"], ["en", "Videos"], ["fi"]]);
+    ).toEqual([["fi"], ["fi"], ["en", "Videos"]]);
     expect(
       rows.map((row) => row.querySelector('[data-slot="field-description"]')?.textContent),
-    ).toEqual([undefined, "Video description.", undefined]);
+    ).toEqual([undefined, undefined, "Video description."]);
     expect(
       rows.map((row) => row.querySelector('[role="switch"]')?.getAttribute("aria-checked")),
-    ).toEqual(["true", "false", "true"]);
+    ).toEqual(["true", "true", "false"]);
     dom.window.close();
   });
 

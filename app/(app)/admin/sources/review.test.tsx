@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { act, createElement } from "react";
@@ -5,13 +7,14 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AdminSourcesReview, type CandidateRow } from "./review";
 
-const { decideCandidate, scanCatalog, refresh } = vi.hoisted(() => ({
+const { decideCandidate, scanCatalog, searchWebForSources, refresh } = vi.hoisted(() => ({
   decideCandidate: vi.fn(),
   scanCatalog: vi.fn(),
+  searchWebForSources: vi.fn(),
   refresh: vi.fn(),
 }));
 
-vi.mock("./actions", () => ({ decideCandidate, scanCatalog }));
+vi.mock("./actions", () => ({ decideCandidate, scanCatalog, searchWebForSources }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
 const candidate: CandidateRow = {
@@ -131,4 +134,128 @@ it("renders candidate details in wrapping cards without a horizontal table", () 
     "Items/day",
   ]);
   expect(container.textContent).toContain("Recent titlesRecent title");
+});
+
+it("validates topics and displays web-search results", async () => {
+  const textarea = container.querySelector("#web-topics") as HTMLTextAreaElement;
+  const button = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Search the web",
+  );
+  assert(textarea && button);
+  expect(button.disabled).toBe(true);
+  expect(container.textContent).toContain("5 searches remaining");
+  const setValue = Object.getOwnPropertyDescriptor(
+    (dom.window as unknown as Window & typeof globalThis).HTMLTextAreaElement.prototype,
+    "value",
+  )?.set;
+  assert(setValue);
+  await act(async () => {
+    setValue.call(textarea, "science, technology");
+    textarea.dispatchEvent(
+      new (dom.window as unknown as Window & typeof globalThis).Event("input", { bubbles: true }),
+    );
+  });
+  expect(button.disabled).toBe(false);
+  searchWebForSources.mockResolvedValue({
+    ok: true,
+    result: { proposed: 3, candidates: 1, alreadyKnown: 1, failed: 1 },
+  });
+  await act(async () => button.click());
+  expect(searchWebForSources).toHaveBeenCalledWith(["science", "technology"]);
+  expect(container.textContent).toContain(
+    "3 proposed, 1 candidates stored, 1 already known, 1 failed",
+  );
+});
+
+it("renders AI reasons as text with a safe origin and site link", async () => {
+  await act(async () =>
+    root?.render(
+      createElement(AdminSourcesReview, {
+        pending: [
+          {
+            ...candidate,
+            origin: "web_search",
+            llm_reason: "<script>alert(1)</script>",
+            site_url: "javascript:alert(1)",
+          },
+        ],
+        failed: [],
+        decided: [],
+        latestRun: null,
+        remainingSearches: 2,
+      }),
+    ),
+  );
+  expect(container.textContent).toContain("Web search");
+  expect(container.textContent).toContain("Suggested by AI: <script>alert(1)</script>");
+  expect(container.querySelector("script")).toBeNull();
+  expect(container.querySelector('a[href^="javascript:"]')).toBeNull();
+  expect(container.textContent).toContain("2 searches remaining");
+});
+
+it("shows a pending web search and reports a quota error", async () => {
+  const textarea = container.querySelector("#web-topics") as HTMLTextAreaElement;
+  const button = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Search the web",
+  );
+  assert(textarea && button);
+  const setValue = Object.getOwnPropertyDescriptor(
+    (dom.window as unknown as Window & typeof globalThis).HTMLTextAreaElement.prototype,
+    "value",
+  )?.set;
+  assert(setValue);
+  await act(async () => {
+    setValue.call(textarea, "news");
+    textarea.dispatchEvent(
+      new (dom.window as unknown as Window & typeof globalThis).Event("input", { bubbles: true }),
+    );
+  });
+  let finish: (value: unknown) => void = () => {};
+  const pending = new Promise((resolve) => {
+    finish = resolve;
+  });
+  searchWebForSources.mockReturnValue(pending);
+  await act(async () => button.click());
+  expect(button.disabled).toBe(true);
+  expect(button.textContent).toBe("Searching…");
+  await act(async () => {
+    finish({ ok: false, error: "limit_reached" });
+    await pending;
+  });
+  expect(container.textContent).toContain("No web searches remain");
+});
+
+it("rejects too many or overlong topics and disables an exhausted quota", async () => {
+  const textarea = container.querySelector("#web-topics") as HTMLTextAreaElement;
+  const button = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Search the web",
+  );
+  assert(textarea && button);
+  const view = dom.window as unknown as Window & typeof globalThis;
+  const setValue = Object.getOwnPropertyDescriptor(
+    view.HTMLTextAreaElement.prototype,
+    "value",
+  )?.set;
+  assert(setValue);
+  for (const text of ["a,b,c,d", "x".repeat(41)]) {
+    await act(async () => {
+      setValue.call(textarea, text);
+      textarea.dispatchEvent(new view.Event("input", { bubbles: true }));
+    });
+    expect(button.disabled).toBe(true);
+    expect(textarea.getAttribute("aria-invalid")).toBe("true");
+  }
+  await act(async () =>
+    root?.render(
+      createElement(AdminSourcesReview, {
+        pending: [],
+        failed: [],
+        decided: [],
+        latestRun: null,
+        remainingSearches: 0,
+      }),
+    ),
+  );
+  expect(container.textContent).toContain("0 searches remaining");
+  expect(button.disabled).toBe(true);
 });

@@ -29,11 +29,11 @@ async function AdminSourcesContent() {
   const client = await createClient();
   if (!(await getSourceDiscoveryAdminUserId(client))) notFound();
 
-  const [candidateResult, runResult] = await Promise.all([
+  const [candidateResult, runResult, usageResult] = await Promise.all([
     client
       .from("source_candidates")
       .select(
-        "id,origin,name,feed_url,site_url,kind,language,status,failure,item_count,items_per_day,relevance,relevance_basis,mean_match_share,duplicate_share,sample_titles,scanned_at,decided_at",
+        "id,origin,name,feed_url,site_url,kind,language,status,failure,item_count,items_per_day,relevance,relevance_basis,mean_match_share,duplicate_share,sample_titles,scanned_at,decided_at,llm_reason",
       )
       .order("scanned_at", { ascending: false }),
     client
@@ -42,9 +42,14 @@ async function AdminSourcesContent() {
       .order("started_at", { ascending: false })
       .limit(1)
       .maybeSingle(),
+    client
+      .from("llm_usage")
+      .select("id", { count: "exact", head: true })
+      .eq("kind", "source_discovery")
+      .gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),
   ]);
 
-  if (candidateResult.error || runResult.error) {
+  if (candidateResult.error || runResult.error || usageResult.error) {
     return (
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-semibold tracking-tight">Source discovery</h1>
@@ -71,6 +76,7 @@ async function AdminSourcesContent() {
 
   return (
     <AdminSourcesReview
+      remainingSearches={Math.max(0, 5 - (usageResult.count ?? 0))}
       pending={pending}
       failed={candidates.filter((candidate) => candidate.status === "failed")}
       decided={candidates.filter(

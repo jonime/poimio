@@ -1,6 +1,6 @@
 # 027 — Source discovery
 
-**Status:** Catalog release done; stage (b) deferred<br>
+**Status:** Catalog release done; stage (b) replaced by spec 038<br>
 **Milestone:** Final (weeks 6–7, stretch goal)  
 **Depends on:** gate 2 (passed); 019 (ingestion bounds); 024 (Sources page); 025 (story threshold); 021 (`llm_usage`, `reserve_llm_call`); for stage (b) only: [spec 001 task 15](001-ingestion.md) verified after deployment (the SSRF-safe transport is already in `lib/public-http.ts`)  
 **Estimate:** 22 h (release A, stage a with admin page: about 13 h; stage b: about 8 h; docs: 1 h)
@@ -154,7 +154,7 @@ Each criterion belongs to one task. Tasks 1–3 are release A and ship together;
 - [x] 1. `admins`, `is_admin()`, `source_candidates`, `source_discovery_runs`, `decide_source_candidate` (catalog), RLS and decision tests (criterion 1).
 - [x] 2. Shared ingestion filtering, validation and scoring, **Scan catalog** with lease, batches, and deadline; local and Vercel scan (criterion 2).
 - [x] 3. `/admin/sources` page, menu flag, proxy refresh, stage (a) privacy text (criterion 3). Release A ships here.
-- [ ] 4. **Deferred:** stage (b), including quota, typed topics, web search, parser, autodiscovery, web approval, and privacy text (criterion 4).
+- [x] 4. Stage (b) replaced by [spec 038](038-web-source-discovery.md).
 - [x] 5. Catalog release docs (criterion 5); stage (b) privacy text remains in deferred task 4.
 
 ## Decisions

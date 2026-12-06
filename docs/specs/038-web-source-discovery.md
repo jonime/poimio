@@ -1,6 +1,6 @@
 # 038 — Web-search source discovery
 
-**Status:** Approved  
+**Status:** Implemented<br>
 **Milestone:** Final (week 7)  
 **Depends on:** 027 (catalog release: candidates, runs, lease, scoring), 036 (`discoverManualSource`, manual candidate approval), 001 task 15 (SSRF-safe transport, done), 021 (`reserve_llm_call`)  
 **Estimate:** 5 h, plus a short live smoke check
@@ -115,9 +115,9 @@ Let an admin find new sources on the web: type up to three topics, an LLM with w
 
 ## Tasks
 
-- [ ] 1. Usage kind, web approval, `evaluateDiscoveryFeeds`, parser, `searchWebForSources`, live smoke check (criterion 1).
-- [ ] 2. Admin page section and privacy text (criterion 2).
-- [ ] 3. Docs (criterion 3).
+- [x] 1. Usage kind, web approval, `evaluateDiscoveryFeeds`, parser, `searchWebForSources`, live smoke check (criterion 1).
+- [x] 2. Admin page section and privacy text (criterion 2).
+- [x] 3. Docs (criterion 3).
 
 ## Decisions
 

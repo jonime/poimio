@@ -131,8 +131,13 @@ beforeEach(() => {
       error: null,
     }),
   };
+  const usageQuery = {
+    select: vi.fn().mockReturnThis(),
+    eq: vi.fn().mockReturnThis(),
+    gte: vi.fn().mockResolvedValue({ count: 2, error: null }),
+  };
   from.mockImplementation((table: string) =>
-    table === "source_candidates" ? candidateQuery : runQuery,
+    table === "source_candidates" ? candidateQuery : table === "llm_usage" ? usageQuery : runQuery,
   );
   createClient.mockResolvedValue({ auth, rpc, from });
 });

@@ -8,9 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Textarea } from "@/components/ui/textarea";
 import type { CatalogScanResult } from "@/lib/source-discovery-scan";
 import type { CandidateDecisionStatus } from "./actions";
-import { decideCandidate, scanCatalog } from "./actions";
+import { decideCandidate, scanCatalog, searchWebForSources } from "./actions";
 
 export interface CandidateRow {
   id: string;
@@ -31,6 +33,7 @@ export interface CandidateRow {
   sample_titles: string[];
   scanned_at: string | null;
   decided_at: string | null;
+  llm_reason?: string | null;
 }
 
 export interface DiscoveryRunRow {
@@ -47,6 +50,7 @@ interface AdminSourcesReviewProps {
   failed: CandidateRow[];
   decided: CandidateRow[];
   latestRun: DiscoveryRunRow | null;
+  remainingSearches?: number;
 }
 
 const decisionMessages: Record<CandidateDecisionStatus, string> = {
@@ -64,12 +68,51 @@ export function AdminSourcesReview({
   failed,
   decided,
   latestRun,
+  remainingSearches = 5,
 }: AdminSourcesReviewProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [busyAction, setBusyAction] = useState<"scan" | "decision" | null>(null);
+  const [busyAction, setBusyAction] = useState<"scan" | "decision" | "web" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const [topicsInput, setTopicsInput] = useState("");
+  const topics = topicsInput.split(/[,\n]/).map((topic) => topic.trim());
+  const topicsValid =
+    topics.length >= 1 &&
+    topics.length <= 3 &&
+    topics.every((topic) => topic.length >= 1 && topic.length <= 40);
+
+  function runWebSearch() {
+    if (!topicsValid) return;
+    setMessage(null);
+    setError(null);
+    setBusyAction("web");
+    startTransition(async () => {
+      try {
+        const result = await searchWebForSources(topics);
+        if (!result.ok) {
+          setError(
+            result.error === "scan_running"
+              ? "A source discovery scan is already running."
+              : result.error === "limit_reached"
+                ? "No web searches remain in the last 24 hours."
+                : "Web search is unavailable. Please try again.",
+          );
+        } else {
+          const counts = result.result;
+          setMessage(
+            `Web search: ${counts.proposed} proposed, ${counts.candidates} candidates stored, ${counts.alreadyKnown} already known, ${counts.failed} failed.`,
+          );
+        }
+      } catch {
+        setError("Web search is unavailable. Please try again.");
+      } finally {
+        setBusyAction(null);
+        router.refresh();
+      }
+    });
+  }
 
   function runCatalogScan() {
     setMessage(null);
@@ -119,7 +162,8 @@ export function AdminSourcesReview({
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight">Source discovery</h1>
           <p className="text-sm text-muted-foreground">
-            Review sources before they enter the shared feed.
+            Review sources before they enter the shared feed. Approve a few at a time and watch
+            scheduled ingestion.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -130,10 +174,62 @@ export function AdminSourcesReview({
         </div>
       </header>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Search the web</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field data-invalid={(topicsInput.length > 0 && !topicsValid) || undefined}>
+              <FieldLabel htmlFor="web-topics">Topics</FieldLabel>
+              <Textarea
+                id="web-topics"
+                value={topicsInput}
+                onChange={(event) => setTopicsInput(event.target.value)}
+                aria-invalid={(topicsInput.length > 0 && !topicsValid) || undefined}
+                disabled={isPending}
+              />
+              <FieldDescription>
+                Enter 1–3 topics, separated by commas or new lines. Each topic can have up to 40
+                characters.
+              </FieldDescription>
+            </Field>
+            <p className="text-sm text-muted-foreground">
+              {remainingSearches} searches remaining in the last 24 hours.
+            </p>
+            <Button
+              onClick={runWebSearch}
+              disabled={isPending || !topicsValid || remainingSearches === 0}
+            >
+              {busyAction === "web" ? "Searching…" : "Search the web"}
+            </Button>
+          </FieldGroup>
+        </CardContent>
+      </Card>
       {latestRun && (
         <p className="text-sm text-muted-foreground" aria-live="polite">
           Last run: {formatDate(latestRun.started_at)} · {latestRun.status}
         </p>
+      )}
+      {latestRun && Array.isArray(latestRun.failures) && latestRun.failures.length > 0 && (
+        <ul aria-label="Run failures">
+          {latestRun.failures.map((failure: unknown, index: number) => {
+            if (
+              !failure ||
+              typeof failure !== "object" ||
+              !("host" in failure) ||
+              !("code" in failure) ||
+              typeof failure.host !== "string" ||
+              typeof failure.code !== "string"
+            )
+              return null;
+            return (
+              <li key={`${failure.host}:${index}`}>
+                {failure.host}: {failure.code}
+              </li>
+            );
+          })}
+        </ul>
       )}
       {message && <p role="status">{message}</p>}
       {error && (
@@ -251,7 +347,9 @@ function CandidateTable({
                   </CardTitle>
                   <SafeSiteLink siteUrl={candidate.site_url} />
                   <div className="flex flex-wrap gap-1">
-                    <Badge variant="outline">{candidate.origin}</Badge>
+                    <Badge variant="outline">
+                      {candidate.origin === "web_search" ? "Web search" : candidate.origin}
+                    </Badge>
                     <Badge variant="secondary">{candidate.language}</Badge>
                     {candidate.status !== "pending" && (
                       <Badge variant="outline">{candidate.status}</Badge>
@@ -279,6 +377,9 @@ function CandidateTable({
                 )}
               </CardHeader>
               <CardContent className="flex min-w-0 flex-col gap-4">
+                {candidate.origin === "web_search" && candidate.llm_reason && (
+                  <p>Suggested by AI: {candidate.llm_reason}</p>
+                )}
                 <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
                   {metrics.map((metric) => (
                     <div key={metric.label} className="min-w-0">

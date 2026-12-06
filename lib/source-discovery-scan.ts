@@ -370,10 +370,12 @@ async function saveCandidate(
   client: SupabaseClient,
   existing: ExistingCandidate | undefined,
   evaluation: CandidateEvaluation,
+  feed: DiscoveryFeed,
 ): Promise<void> {
   const values = {
-    origin: "catalog",
-    source_id: evaluation.source.id,
+    origin: feed.origin,
+    source_id: feed.sourceId ?? null,
+    llm_reason: feed.llmReason ?? null,
     name: evaluation.source.name,
     feed_url: evaluation.feedUrl,
     site_url: evaluation.source.siteUrl,
@@ -438,6 +440,246 @@ async function finishRun(
   if (error) throw new Error(`finishing source discovery run failed: ${error.message}`);
 }
 
+export interface DiscoveryFeed {
+  feedUrl: string;
+  name: string;
+  siteUrl: string | null;
+  language: string;
+  kind: "rss" | "youtube";
+  origin: "catalog" | "web_search";
+  sourceId?: string;
+  llmReason?: string;
+}
+
+export async function evaluateDiscoveryFeeds(
+  client: SupabaseClient,
+  feeds: DiscoveryFeed[],
+  apiKey: string,
+  adminUserId: string,
+  options: CatalogScanOptions = {},
+): Promise<Omit<CatalogScanResult, "status"> & { status: "completed" | "partial" }> {
+  const startedAt = performance.now();
+  const deadlineMs = options.deadlineMs ?? MAX_SCAN_DURATION_MS;
+  const now = options.now?.() ?? new Date();
+  const fetchBatch = options.fetchBatch ?? fetchFeeds;
+  const embeddingRequest = options.embeddingRequest ?? embedItemsInMemory;
+  let processed = 0;
+  let failed = 0;
+  let status: "completed" | "partial" = "completed";
+  let embeddingRequests = 0;
+  const feedById = new Map(feeds.map((feed, index) => [feed.sourceId ?? `web:${index}`, feed]));
+  const sources: DiscoverySource[] = [...feedById].map(([id, feed]) => ({
+    id,
+    name: feed.name,
+    feedUrl: feed.feedUrl,
+    siteUrl: feed.siteUrl,
+    language: feed.language,
+    kind: feed.kind,
+  }));
+  const existing = await loadCandidates(
+    client,
+    sources.filter((source) => !source.id.startsWith("web:")).map((source) => source.id),
+  );
+  const webSources = sources.filter((source) => source.id.startsWith("web:"));
+  if (webSources.length) {
+    const { data, error } = await client
+      .from("source_candidates")
+      .select("id,source_id,status,feed_url,origin")
+      .in(
+        "feed_url",
+        webSources.map((source) => source.feedUrl),
+      );
+    if (error) throw new Error("loading web candidates failed");
+    for (const source of webSources) {
+      const row = (data ?? []).find((candidate) => candidate.feed_url === source.feedUrl);
+      if (row)
+        existing.set(source.id, row.origin === "web_search" ? row : { ...row, status: "rejected" });
+    }
+  }
+  const pendingSources = sources.filter((source) => {
+    const current = existing.get(source.id);
+    return current === undefined || current.status === "pending" || current.status === "failed";
+  });
+  const scoring = await loadScoringContext(client, now);
+
+  for (let offset = 0; offset < pendingSources.length; offset += SOURCE_BATCH_SIZE) {
+    if (performance.now() - startedAt >= deadlineMs) {
+      status = "partial";
+      break;
+    }
+
+    const sourcesInBatch = pendingSources.slice(offset, offset + SOURCE_BATCH_SIZE);
+    const normalizedUrls = sourcesInBatch.map((source) => {
+      try {
+        return normalizeSourceFeedUrl(source.feedUrl);
+      } catch {
+        return null;
+      }
+    });
+    const fetched = await fetchBatch(
+      sourcesInBatch.map((source) => ({
+        feedUrl: source.feedUrl,
+        etag: null,
+        lastModified: null,
+      })),
+    );
+    const candidates: CandidateState[] = [];
+    for (const [index, source] of sourcesInBatch.entries()) {
+      const feedUrl = normalizedUrls[index] ?? source.feedUrl.trim();
+      const result = fetched[index];
+      if (normalizedUrls[index] === null) {
+        candidates.push(failedEvaluation(source, feedUrl, "invalid_feed_url", now.toISOString()));
+        continue;
+      }
+      if (result?.status !== "ok") {
+        candidates.push(failedEvaluation(source, feedUrl, "fetch_failed", now.toISOString()));
+        continue;
+      }
+
+      let parsed: Awaited<ReturnType<typeof parseFeed>>;
+      try {
+        parsed = await parseFeed(result.body, { fetchTime: now });
+      } catch {
+        candidates.push(failedEvaluation(source, feedUrl, "parse_failed", now.toISOString()));
+        continue;
+      }
+      const assessment = assessDiscoveryFeed(parsed.items, source.language, now);
+      if (assessment.failure) {
+        candidates.push(failedEvaluation(source, feedUrl, assessment.failure, now.toISOString()));
+        continue;
+      }
+      if (source.language !== "fi" && source.language !== "en") {
+        throw new Error("Validated source language was not supported");
+      }
+      const counted = countRecentEligibleItems(assessment.items, now);
+      candidates.push({
+        source,
+        language: source.language,
+        feedUrl,
+        status: "pending",
+        failure: null,
+        itemCount: counted,
+        itemsPerDay: Number((counted / 30).toFixed(2)),
+        score: {
+          relevance: "not_scored",
+          relevanceBasis: null,
+          meanMatchShare: null,
+          duplicateShare: null,
+        },
+        sampleTitles: sampleDiscoveryTitles(assessment.items, now),
+        scannedAt: now.toISOString(),
+        scoringItems: candidateItemsForScoring(assessment.items, now),
+        vectors: new Map<number, number[]>(),
+        embeddingFailed: false,
+      });
+    }
+
+    const jobs: CandidateItemJob[] = [];
+    for (const [candidateIndex, candidate] of candidates.entries()) {
+      if (!isReadyCandidate(candidate)) continue;
+      for (const [itemIndex, item] of candidate.scoringItems.entries()) {
+        jobs.push({
+          candidateIndex,
+          itemIndex,
+          item: { title: item.title, summary: item.summary },
+        });
+      }
+    }
+
+    for (let jobOffset = 0; jobOffset < jobs.length; jobOffset += EMBEDDING_BATCH_SIZE) {
+      if (embeddingRequests >= MAX_EMBEDDING_REQUESTS) break;
+      const batch = jobs.slice(jobOffset, jobOffset + EMBEDDING_BATCH_SIZE);
+      embeddingRequests += 1;
+      try {
+        const vectors = await embeddingRequest(
+          batch.map(({ item }) => item),
+          apiKey,
+        );
+        for (const [index, job] of batch.entries()) {
+          const candidate = candidates[job.candidateIndex];
+          const vector = vectors[index];
+          if (!candidate || !isReadyCandidate(candidate) || vector === undefined) {
+            throw new Error("Embedding response did not include a candidate vector");
+          }
+          candidate.vectors.set(job.itemIndex, vector);
+        }
+      } catch {
+        for (const job of batch) {
+          const candidate = candidates[job.candidateIndex];
+          if (candidate && isReadyCandidate(candidate)) {
+            candidate.embeddingFailed = true;
+          }
+        }
+      }
+    }
+
+    const scoredCandidates = candidates.filter(isReadyCandidate);
+    const knownUrls = await loadKnownUrls(
+      client,
+      scoredCandidates.flatMap((candidate) =>
+        candidate.scoringItems
+          .map((item, index) => (candidate.vectors.has(index) ? item.url : null))
+          .filter((url): url is string => url !== null),
+      ),
+    );
+
+    for (const candidate of candidates) {
+      if (!candidate) continue;
+      let evaluation: CandidateEvaluation;
+      if (!isReadyCandidate(candidate)) {
+        evaluation = candidate;
+      } else if (candidate.embeddingFailed) {
+        evaluation = failedEvaluation(
+          candidate.source,
+          candidate.feedUrl,
+          "embedding_failed",
+          candidate.scannedAt,
+        );
+      } else {
+        const candidateItems = candidate.scoringItems.flatMap((item, index) => {
+          const embedding = candidate.vectors.get(index);
+          return embedding === undefined
+            ? []
+            : [
+                {
+                  id: `${candidate.source.id}:${index}`,
+                  url: item.url,
+                  type: item.type,
+                  language: candidate.language,
+                  publishedAt: item.publishedAt,
+                  embedding,
+                } satisfies DiscoveryVectorItem,
+              ];
+        });
+        evaluation = {
+          ...candidate,
+          score: scoreDiscoveryCandidate({
+            candidateItems,
+            likeItems: scoring.likeItems,
+            referenceItems: scoring.referenceItems,
+            allKnownUrls: knownUrls,
+            feedback: scoring.feedback,
+            clicks: scoring.clicks,
+            means: scoring.means,
+            adminUserId,
+            now,
+          }),
+        };
+      }
+      await saveCandidate(
+        client,
+        existing.get(evaluation.source.id),
+        evaluation,
+        feedById.get(evaluation.source.id) as DiscoveryFeed,
+      );
+      processed += 1;
+      if (evaluation.status === "failed") failed += 1;
+    }
+  }
+
+  return { status, processed, failed };
+}
+
 export async function scanInactiveCatalog(
   client: SupabaseClient,
   apiKey: string,
@@ -450,202 +692,28 @@ export async function scanInactiveCatalog(
   if (leaseError) throw new Error(`starting source discovery run failed: ${leaseError.message}`);
   if (!runId) return { status: "scan_running", processed: 0, failed: 0 };
 
-  const startedAt = performance.now();
-  const deadlineMs = options.deadlineMs ?? MAX_SCAN_DURATION_MS;
-  const now = options.now?.() ?? new Date();
-  const fetchBatch = options.fetchBatch ?? fetchFeeds;
-  const embeddingRequest = options.embeddingRequest ?? embedItemsInMemory;
-  let processed = 0;
-  let failed = 0;
-  let status: "completed" | "partial" = "completed";
-  let embeddingRequests = 0;
-
   try {
     const inactiveSources = await loadInactiveSources(client);
     const sources =
       options.sourceIds === undefined
         ? inactiveSources
         : inactiveSources.filter((source) => options.sourceIds?.includes(source.id));
-    const existing = await loadCandidates(
+    const result = await evaluateDiscoveryFeeds(
       client,
-      sources.map((source) => source.id),
+      sources.map((source) => ({
+        feedUrl: source.feedUrl,
+        name: source.name,
+        siteUrl: source.siteUrl,
+        language: source.language,
+        kind: source.kind,
+        origin: "catalog",
+        sourceId: source.id,
+      })),
+      apiKey,
+      adminUserId,
+      options,
     );
-    const pendingSources = sources.filter((source) => {
-      const current = existing.get(source.id);
-      return current === undefined || current.status === "pending" || current.status === "failed";
-    });
-    const scoring = await loadScoringContext(client, now);
-
-    for (let offset = 0; offset < pendingSources.length; offset += SOURCE_BATCH_SIZE) {
-      if (performance.now() - startedAt >= deadlineMs) {
-        status = "partial";
-        break;
-      }
-
-      const sourcesInBatch = pendingSources.slice(offset, offset + SOURCE_BATCH_SIZE);
-      const normalizedUrls = sourcesInBatch.map((source) => {
-        try {
-          return normalizeSourceFeedUrl(source.feedUrl);
-        } catch {
-          return null;
-        }
-      });
-      const fetched = await fetchBatch(
-        sourcesInBatch.map((source) => ({
-          feedUrl: source.feedUrl,
-          etag: null,
-          lastModified: null,
-        })),
-      );
-      const candidates: CandidateState[] = [];
-      for (const [index, source] of sourcesInBatch.entries()) {
-        const feedUrl = normalizedUrls[index] ?? source.feedUrl.trim();
-        const result = fetched[index];
-        if (normalizedUrls[index] === null) {
-          candidates.push(failedEvaluation(source, feedUrl, "invalid_feed_url", now.toISOString()));
-          continue;
-        }
-        if (result?.status !== "ok") {
-          candidates.push(failedEvaluation(source, feedUrl, "fetch_failed", now.toISOString()));
-          continue;
-        }
-
-        let parsed: Awaited<ReturnType<typeof parseFeed>>;
-        try {
-          parsed = await parseFeed(result.body, { fetchTime: now });
-        } catch {
-          candidates.push(failedEvaluation(source, feedUrl, "parse_failed", now.toISOString()));
-          continue;
-        }
-        const assessment = assessDiscoveryFeed(parsed.items, source.language, now);
-        if (assessment.failure) {
-          candidates.push(failedEvaluation(source, feedUrl, assessment.failure, now.toISOString()));
-          continue;
-        }
-        if (source.language !== "fi" && source.language !== "en") {
-          throw new Error("Validated source language was not supported");
-        }
-        const counted = countRecentEligibleItems(assessment.items, now);
-        candidates.push({
-          source,
-          language: source.language,
-          feedUrl,
-          status: "pending",
-          failure: null,
-          itemCount: counted,
-          itemsPerDay: Number((counted / 30).toFixed(2)),
-          score: {
-            relevance: "not_scored",
-            relevanceBasis: null,
-            meanMatchShare: null,
-            duplicateShare: null,
-          },
-          sampleTitles: sampleDiscoveryTitles(assessment.items, now),
-          scannedAt: now.toISOString(),
-          scoringItems: candidateItemsForScoring(assessment.items, now),
-          vectors: new Map<number, number[]>(),
-          embeddingFailed: false,
-        });
-      }
-
-      const jobs: CandidateItemJob[] = [];
-      for (const [candidateIndex, candidate] of candidates.entries()) {
-        if (!isReadyCandidate(candidate)) continue;
-        for (const [itemIndex, item] of candidate.scoringItems.entries()) {
-          jobs.push({
-            candidateIndex,
-            itemIndex,
-            item: { title: item.title, summary: item.summary },
-          });
-        }
-      }
-
-      for (let jobOffset = 0; jobOffset < jobs.length; jobOffset += EMBEDDING_BATCH_SIZE) {
-        if (embeddingRequests >= MAX_EMBEDDING_REQUESTS) break;
-        const batch = jobs.slice(jobOffset, jobOffset + EMBEDDING_BATCH_SIZE);
-        embeddingRequests += 1;
-        try {
-          const vectors = await embeddingRequest(
-            batch.map(({ item }) => item),
-            apiKey,
-          );
-          for (const [index, job] of batch.entries()) {
-            const candidate = candidates[job.candidateIndex];
-            const vector = vectors[index];
-            if (!candidate || !isReadyCandidate(candidate) || vector === undefined) {
-              throw new Error("Embedding response did not include a candidate vector");
-            }
-            candidate.vectors.set(job.itemIndex, vector);
-          }
-        } catch {
-          for (const job of batch) {
-            const candidate = candidates[job.candidateIndex];
-            if (candidate && isReadyCandidate(candidate)) {
-              candidate.embeddingFailed = true;
-            }
-          }
-        }
-      }
-
-      const scoredCandidates = candidates.filter(isReadyCandidate);
-      const knownUrls = await loadKnownUrls(
-        client,
-        scoredCandidates.flatMap((candidate) =>
-          candidate.scoringItems
-            .map((item, index) => (candidate.vectors.has(index) ? item.url : null))
-            .filter((url): url is string => url !== null),
-        ),
-      );
-
-      for (const candidate of candidates) {
-        if (!candidate) continue;
-        let evaluation: CandidateEvaluation;
-        if (!isReadyCandidate(candidate)) {
-          evaluation = candidate;
-        } else if (candidate.embeddingFailed) {
-          evaluation = failedEvaluation(
-            candidate.source,
-            candidate.feedUrl,
-            "embedding_failed",
-            candidate.scannedAt,
-          );
-        } else {
-          const candidateItems = candidate.scoringItems.flatMap((item, index) => {
-            const embedding = candidate.vectors.get(index);
-            return embedding === undefined
-              ? []
-              : [
-                  {
-                    id: `${candidate.source.id}:${index}`,
-                    url: item.url,
-                    type: item.type,
-                    language: candidate.language,
-                    publishedAt: item.publishedAt,
-                    embedding,
-                  } satisfies DiscoveryVectorItem,
-                ];
-          });
-          evaluation = {
-            ...candidate,
-            score: scoreDiscoveryCandidate({
-              candidateItems,
-              likeItems: scoring.likeItems,
-              referenceItems: scoring.referenceItems,
-              allKnownUrls: knownUrls,
-              feedback: scoring.feedback,
-              clicks: scoring.clicks,
-              means: scoring.means,
-              adminUserId,
-              now,
-            }),
-          };
-        }
-        await saveCandidate(client, existing.get(evaluation.source.id), evaluation);
-        processed += 1;
-        if (evaluation.status === "failed") failed += 1;
-      }
-    }
-
+    const { status, processed, failed } = result;
     await finishRun(client, runId, status);
     return { status, processed, failed };
   } catch (error) {

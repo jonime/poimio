@@ -11,8 +11,8 @@ export async function getSourceDiscoveryAdminUserId(
     if (!(await isSourceDiscoveryAdmin(client))) return null;
 
     return userId;
-  } catch (error) {
-    console.error("source_discovery_admin_check_failed", error);
+  } catch {
+    console.error("source_discovery_admin_check_failed");
     return null;
   }
 }
@@ -21,8 +21,8 @@ export async function isSourceDiscoveryAdmin(client: SupabaseClient): Promise<bo
   try {
     const { data, error } = await client.rpc("is_admin");
     return !error && data === true;
-  } catch (error) {
-    console.error("source_discovery_admin_check_failed", error);
+  } catch {
+    console.error("source_discovery_admin_check_failed");
     return false;
   }
 }

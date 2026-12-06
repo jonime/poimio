@@ -130,6 +130,10 @@ export default function PrivacyPage() {
       <section aria-labelledby="source-discovery">
         <h2 id="source-discovery">Source discovery</h2>
         <p>
+          Administrators can search the web for new sources. Only the topics an administrator types
+          are sent to OpenAI for this; no user data is included.
+        </p>
+        <p>
           Your likes may be used, together with other users&apos; likes, to score candidate sources
           for the shared pool. Other users&apos; likes are used only when at least three users can
           be scored; before that, only the scanning administrator&apos;s own likes are used. Only

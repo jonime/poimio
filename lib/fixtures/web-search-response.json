@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "output": [
+    {
+      "type": "reasoning"
+    },
+    {
+      "type": "reasoning"
+    },
+    {
+      "type": "reasoning"
+    },
+    {
+      "type": "reasoning"
+    },
+    {
+      "type": "web_search_call",
+      "status": "completed"
+    },
+    {
+      "type": "web_search_call",
+      "status": "completed"
+    },
+    {
+      "type": "web_search_call",
+      "status": "completed"
+    },
+    {
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"sites\":[{\"name\":\"Tekniikka&Talous\",\"site_url\":\"https://www.tekniikkatalous.fi/\",\"reason\":\"Relevant to the topic.\"},{\"name\":\"Tivi\",\"site_url\":\"https://www.tivi.fi/\",\"reason\":\"Relevant to the topic.\"},{\"name\":\"Yle\",\"site_url\":\"https://yle.fi/\",\"reason\":\"Relevant to the topic.\"},{\"name\":\"Finnish Meteorological Institute\",\"site_url\":\"https://en.ilmatieteenlaitos.fi/\",\"reason\":\"Relevant to the topic.\"},{\"name\":\"Phys.org\",\"site_url\":\"https://phys.org/\",\"reason\":\"Relevant to the topic.\"},{\"name\":\"ScienceDaily\",\"site_url\":\"https://www.sciencedaily.com/\",\"reason\":\"Relevant to the topic.\"}]}"
+        }
+      ]
+    }
+  ]
+}

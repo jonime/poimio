@@ -177,7 +177,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [024](specs/024-sources-page.md)                    | Sources page with on/off switches and one-time AI source descriptions (English)                 | 6    | Done                             |
 | [025](specs/025-same-story.md)                      | Same-story handling: covered-story filter and per-page grouping (embeddings only)               | 6    | Done                             |
 | [026](specs/026-interest-summary-clicks.md)         | Clicks as a weak signal (0.3, untuned) and History; interest summary cut after failed quality gate | 6    | Click release done                |
-| [027](specs/027-source-discovery.md)                | Source discovery: catalog scan and LLM web search; admin page approval                          | 6–7  | Catalog release done; web search deferred |
+| [027](specs/027-source-discovery.md)                | Source discovery: catalog scan and LLM web search; admin page approval                          | 6–7  | Catalog release done; web search replaced by spec 038 |
 | [028](specs/028-trending-stories.md)                | Trending stories from 3+ publishers (embeddings only)                                           | 6    | Cut: too few qualifying stories in data check |
 | [029](specs/029-usage-metrics.md)                   | Usage metrics: feedback and served logs, admin aggregates, JSON export                          | 6    | Done |
 | [030](specs/030-account-deletion-export.md)         | Account page: JSON data export and immediate account deletion                                   | 6–7  | Done                             |
@@ -188,7 +188,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Done                             |
 | [036](specs/036-source-management.md) | Group sources and submit feeds for admin review | 7 | Implemented |
 | [037](specs/037-interest-map.md)                    | Interest map: UMAP of likes and preferences, groups named by topic                              | 7    | Draft                            |
-| [038](specs/038-web-source-discovery.md)            | Web-search source discovery (replaces 027 stage b), reusing 036 feed lookup                     | 7    | Draft                            |
+| [038](specs/038-web-source-discovery.md)            | Web-search source discovery (replaces 027 stage b), reusing 036 feed lookup                     | 7    | Implemented                      |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 

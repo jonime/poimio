@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseSupabaseQueryResult } from "../test/supabase-query-result.ts";
 import { createIngestDb } from "./db.ts";
-import { readPages, scanInactiveCatalog } from "./source-discovery-scan.ts";
+import { evaluateDiscoveryFeeds, readPages, scanInactiveCatalog } from "./source-discovery-scan.ts";
 import { isLocalSupabaseProjectUrl } from "./supabase/local-project.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
@@ -107,6 +107,158 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       sourceIds.push(source.id);
       return { id: source.id, feedUrl };
     }
+
+    it("limits web discovery separately and approves web candidates transactionally", async () => {
+      const { service: db, userA: admin } = ready();
+      const old = await db.from("llm_usage").insert({
+        user_id: userAId,
+        kind: "source_discovery",
+        created_at: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString(),
+      });
+      expect(old.error).toBeNull();
+      const reservations = await Promise.all(
+        Array.from({ length: 6 }, () =>
+          admin.rpc("reserve_llm_call", { p_kind: "source_discovery" }),
+        ),
+      );
+      expect(reservations.every((result) => !result.error)).toBe(true);
+      expect(reservations.filter((result) => result.data === true)).toHaveLength(5);
+      expect(reservations.filter((result) => result.data === false)).toHaveLength(1);
+      expect((await admin.rpc("reserve_llm_call", { p_kind: "search" })).data).toBe(true);
+      const feedUrl = `https://web-${testId}.example/feed`;
+      const created = await db
+        .from("source_candidates")
+        .insert({
+          origin: "web_search",
+          name: "Web fixture",
+          feed_url: feedUrl,
+          site_url: `https://web-${testId}.example/`,
+          kind: "rss",
+          language: "en",
+        })
+        .select("id")
+        .single();
+      if (created.error || !created.data) throw new Error("creating web candidate failed");
+      candidateIds.push(created.data.id);
+      expect(
+        (
+          await admin.rpc("decide_source_candidate", {
+            p_candidate_id: created.data.id,
+            p_decision: "approve",
+          })
+        ).error,
+      ).not.toBeNull();
+      const decisions = await Promise.all(
+        Array.from({ length: 2 }, () =>
+          db.rpc("decide_source_candidate", {
+            p_candidate_id: created.data.id,
+            p_decision: "approve",
+          }),
+        ),
+      );
+      expect(decisions.map((result) => result.data).sort()).toEqual(["approved", "unchanged"]);
+      const source = await db
+        .from("sources")
+        .select("id,is_active,kind")
+        .eq("feed_url", feedUrl)
+        .single();
+      if (source.error || !source.data) throw new Error("approved source missing");
+      sourceIds.push(source.data.id);
+      expect(source.data).toMatchObject({ is_active: true, kind: "rss" });
+      const conflict = await db
+        .from("source_candidates")
+        .insert({
+          origin: "web_search",
+          name: "Conflict",
+          feed_url: `https://conflict-${testId}.example/feed`,
+          kind: "rss",
+          language: "en",
+        })
+        .select("id")
+        .single();
+      if (conflict.error || !conflict.data) throw new Error("creating conflict candidate failed");
+      candidateIds.push(conflict.data.id);
+      const conflictingSource = await db
+        .from("sources")
+        .insert({
+          name: "Conflict",
+          feed_url: `https://conflict-${testId}.example/feed`,
+          kind: "rss",
+          language: "en",
+        })
+        .select("id")
+        .single();
+      if (conflictingSource.error || !conflictingSource.data)
+        throw new Error("creating conflicting source failed");
+      sourceIds.push(conflictingSource.data.id);
+      expect(
+        (
+          await db.rpc("decide_source_candidate", {
+            p_candidate_id: conflict.data.id,
+            p_decision: "approve",
+          })
+        ).data,
+      ).toBe("already_known");
+    });
+
+    it("evaluates and stores a web feed and its AI reason", async () => {
+      const { service: db } = ready();
+      const feedUrl = `https://evaluate-${testId}.example/feed`;
+      const result = await evaluateDiscoveryFeeds(
+        db,
+        [
+          {
+            feedUrl,
+            name: "Web feed",
+            siteUrl: "https://example.com",
+            language: "en",
+            kind: "rss",
+            origin: "web_search",
+            llmReason: "Relevant",
+          },
+        ],
+        "test-key",
+        userAId,
+        { fetchBatch: async () => [{ status: "error", error: "test" }] },
+      );
+      expect(result).toMatchObject({ processed: 1, failed: 1 });
+      const row = await db
+        .from("source_candidates")
+        .select("id,origin,llm_reason,status")
+        .eq("feed_url", feedUrl)
+        .single();
+      if (row.error || !row.data) throw new Error("candidate missing");
+      candidateIds.push(row.data.id);
+      expect(row.data).toMatchObject({
+        origin: "web_search",
+        llm_reason: "Relevant",
+        status: "failed",
+      });
+      const refreshed = await evaluateDiscoveryFeeds(
+        db,
+        [
+          {
+            feedUrl,
+            name: "Web feed",
+            siteUrl: "https://example.com",
+            language: "en",
+            kind: "rss",
+            origin: "web_search",
+            llmReason: "Updated",
+          },
+        ],
+        "test-key",
+        userAId,
+        { fetchBatch: async () => [{ status: "error", error: "test" }] },
+      );
+      expect(refreshed.processed).toBe(1);
+      const updated = await db
+        .from("source_candidates")
+        .select("id,llm_reason")
+        .eq("feed_url", feedUrl)
+        .single();
+      expect(updated.data).toEqual({ id: row.data.id, llm_reason: "Updated" });
+    });
 
     it("permits only the service role to create a manual candidate, with admin-only reads", async () => {
       const { service: db, userA: admin, userB: user, anonymous: anon } = ready();

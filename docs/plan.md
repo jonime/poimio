@@ -187,6 +187,8 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [034](specs/034-dark-mode.md)                       | Dark mode: system setting plus a Light/Dark/System choice                                       | 6    | Done                             |
 | [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Done                             |
 
+| [036](specs/036-source-management.md) | Group sources and submit feeds for admin review | 7 | Implemented |
+
 **Planned, not yet drafted** (in order; later items are cut first)
 
 | Spec      | Content                                                                                      | Week |

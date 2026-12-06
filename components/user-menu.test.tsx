@@ -124,6 +124,8 @@ it("links the user menu to tune feed and hidden sources", () => {
     "Account",
   );
   expect(container.querySelector('a[href="/admin/sources"]')).toBeNull();
+  expect(container.querySelector('a[href="/admin/metrics"]')).toBeNull();
+  expect(container.querySelectorAll('[data-slot="separator"]')).toHaveLength(0);
 });
 
 it("shows source discovery only when the server-derived admin flag is true", async () => {
@@ -133,6 +135,10 @@ it("shows source discovery only when the server-derived admin flag is true", asy
   expect(container.querySelector('a[href="/admin/sources"]')?.textContent).toContain(
     "Source discovery",
   );
+  expect(container.querySelector('a[href="/admin/metrics"]')?.textContent).toContain(
+    "Usage metrics",
+  );
+  expect(container.querySelectorAll('[data-slot="separator"]')).toHaveLength(2);
 });
 
 it("submits the hidden sign-out form from the Log out item", async () => {

@@ -91,3 +91,85 @@ export async function decideCandidate(
   }
   return { ok: true, status: data };
 }
+
+export type ManualPreviewResult =
+  | { ok: true; source: import("@/lib/manual-source-discovery").ManualSource }
+  | { ok: false; error: "not_found" | "invalid_url" | "discovery_failed" | "already_known" };
+
+export async function previewManualSource(input: unknown): Promise<ManualPreviewResult> {
+  const userClient = await createClient();
+  if (!(await getSourceDiscoveryAdminUserId(userClient))) return { ok: false, error: "not_found" };
+  if (typeof input !== "string" || input.length > 2048) return { ok: false, error: "invalid_url" };
+  try {
+    const { discoverManualSource } = await import("@/lib/manual-source-discovery");
+    const source = await discoverManualSource(input);
+    const service = createServiceRoleClient();
+    const [existing, candidate] = await Promise.all([
+      service.from("sources").select("id").eq("feed_url", source.feedUrl).limit(1),
+      service.from("source_candidates").select("id").eq("feed_url", source.feedUrl).limit(1),
+    ]);
+    if (existing.error || candidate.error) return { ok: false, error: "discovery_failed" };
+    if (existing.data.length || candidate.data.length) return { ok: false, error: "already_known" };
+    return { ok: true, source };
+  } catch {
+    return { ok: false, error: "discovery_failed" };
+  }
+}
+
+export async function submitManualSource(
+  input: unknown,
+  name: unknown,
+  language: unknown,
+  expectedFeedUrl: unknown,
+) {
+  const userClient = await createClient();
+  if (!(await getSourceDiscoveryAdminUserId(userClient)))
+    return { ok: false as const, error: "not_found" };
+  if (
+    typeof input !== "string" ||
+    input.length > 2048 ||
+    typeof name !== "string" ||
+    !name.trim() ||
+    name.trim().length > 80 ||
+    (language !== "fi" && language !== "en")
+  ) {
+    return { ok: false as const, error: "invalid_request" };
+  }
+  try {
+    const { discoverManualSource } = await import("@/lib/manual-source-discovery");
+    const source = await discoverManualSource(input);
+    if (source.feedUrl !== expectedFeedUrl)
+      return { ok: false as const, error: "discovery_failed" };
+    const service = createServiceRoleClient();
+    const existing = await service
+      .from("sources")
+      .select("id")
+      .eq("feed_url", source.feedUrl)
+      .limit(1);
+    if (existing.error) return { ok: false as const, error: "save_failed" };
+    if (existing.data.length) return { ok: false as const, error: "already_known" };
+    const { data: candidate, error } = await service
+      .from("source_candidates")
+      .insert({
+        origin: "manual",
+        name: name.trim(),
+        feed_url: source.feedUrl,
+        site_url: source.siteUrl,
+        kind: source.kind,
+        language,
+        sample_titles: source.sampleTitles,
+        scanned_at: new Date().toISOString(),
+      })
+      .select("id")
+      .single();
+    if (error)
+      return {
+        ok: false as const,
+        error: error.code === "23505" ? "already_known" : "save_failed",
+      };
+    revalidatePath("/admin/sources");
+    return { ok: true as const, candidateId: candidate.id };
+  } catch {
+    return { ok: false as const, error: "discovery_failed" };
+  }
+}

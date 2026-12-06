@@ -14,7 +14,7 @@ import { decideCandidate, scanCatalog } from "./actions";
 
 export interface CandidateRow {
   id: string;
-  origin: "catalog" | "web_search";
+  origin: "catalog" | "web_search" | "manual";
   name: string;
   feed_url: string;
   site_url: string | null;
@@ -119,13 +119,10 @@ export function AdminSourcesReview({
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight">Source discovery</h1>
           <p className="text-sm text-muted-foreground">
-            Review inactive catalog sources before they enter the shared feed.
+            Review sources before they enter the shared feed.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button render={<a href="/admin/metrics" />} nativeButton={false} variant="outline">
-            Usage metrics
-          </Button>
           <Button onClick={runCatalogScan} disabled={isPending}>
             <ScanSearchIcon data-icon="inline-start" aria-hidden="true" />
             {busyAction === "scan" ? "Scanning…" : "Scan catalog"}

@@ -87,7 +87,7 @@ All metrics use the last 30 days.
 
 ### Admin page and export
 
-- `/admin/metrics` and `/admin/metrics/export` are both added to the session-refresh paths in `proxy.ts`, and both verify the admin themselves, as in spec 027: `getClaims()`, then `is_admin()` exactly `true`, otherwise `notFound()` or 404. Nothing privileged runs before that check. `/admin/sources` links to the page.
+- `/admin/metrics` and `/admin/metrics/export` are both added to the session-refresh paths in `proxy.ts`, and both verify the admin themselves, as in spec 027: `getClaims()`, then `is_admin()` exactly `true`, otherwise `notFound()` or 404. Nothing privileged runs before that check. The admin user menu links to the page.
 - The server calls `usage_metrics()` with the service role. If the result is suppressed, it calls `usage_metrics()` with the admin's own client and labels the page "Your own usage (fewer than 3 users)". The same sanitized object feeds the page and the export.
 - Tables per section, with the window dates, the basis, rates with denominators, `low_n` markers ("few observations"), and suppressed cells shown as "—".
 - **Export:** a route handler returns that object, plus `generated_at`, `window_days`, `attribution_hours`, and `basis`, as `application/json` with `Content-Disposition: attachment` and `Cache-Control: private, no-store`. It has no user IDs, item IDs, or exact cross-user counts.
@@ -147,3 +147,5 @@ Each criterion belongs to one task. Release 1 is tasks 1–2; release 2 is tasks
 ## Open questions
 
 - None.
+
+- [x] Follow-up: move the Usage metrics link from Source discovery to the admin-only user menu and separate admin items visually; verify admin and non-admin menu visibility, lint, typecheck, and tests.

@@ -108,6 +108,120 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       return { id: source.id, feedUrl };
     }
 
+    it("permits only the service role to create a manual candidate, with admin-only reads", async () => {
+      const { service: db, userA: admin, userB: user, anonymous: anon } = ready();
+      const row = {
+        origin: "manual",
+        name: "Manual fixture",
+        feed_url: `https://manual-${testId}.example/feed`,
+        kind: "rss",
+        language: "en",
+      };
+      expect((await user.from("source_candidates").insert(row)).error).not.toBeNull();
+      expect((await admin.from("source_candidates").insert(row)).error).not.toBeNull();
+      expect((await anon.from("source_candidates").insert(row)).error).not.toBeNull();
+      const created = await db.from("source_candidates").insert(row).select("id").single();
+      if (created.error || !created.data) throw new Error("creating manual candidate failed");
+      candidateIds.push(created.data.id);
+      expect(
+        (await admin.from("source_candidates").select("id").eq("id", created.data.id)).data,
+      ).toHaveLength(1);
+      expect(
+        (await user.from("source_candidates").select("id").eq("id", created.data.id)).data,
+      ).toHaveLength(0);
+      expect(
+        (await anon.from("source_candidates").select("id").eq("id", created.data.id)).error,
+      ).not.toBeNull();
+    });
+
+    it("approves a manual candidate transactionally and rejects repeated or unauthorized decisions", async () => {
+      const { service: db, userA: admin, userB: user } = ready();
+      const feedUrl = `https://manual-approve-${testId}.example/feed`;
+      const created = await db
+        .from("source_candidates")
+        .insert({
+          origin: "manual",
+          name: "Manual video",
+          feed_url: feedUrl,
+          kind: "youtube",
+          language: "en",
+        })
+        .select("id")
+        .single();
+      if (created.error || !created.data) throw new Error("creating candidate failed");
+      const id = created.data.id;
+      candidateIds.push(id);
+      expect(
+        (await admin.rpc("decide_source_candidate", { p_candidate_id: id, p_decision: "approve" }))
+          .error,
+      ).not.toBeNull();
+      expect(
+        (await user.rpc("decide_source_candidate", { p_candidate_id: id, p_decision: "approve" }))
+          .error,
+      ).not.toBeNull();
+      const decisions = await Promise.all([
+        db.rpc("decide_source_candidate", { p_candidate_id: id, p_decision: "approve" }),
+        db.rpc("decide_source_candidate", { p_candidate_id: id, p_decision: "approve" }),
+      ]);
+      expect(decisions.every((result) => !result.error)).toBe(true);
+      expect(decisions.map((result) => result.data).sort()).toEqual(["approved", "unchanged"]);
+      const source = await db
+        .from("sources")
+        .select("id,is_active,kind")
+        .eq("feed_url", feedUrl)
+        .single();
+      if (source.error || !source.data) throw new Error("approved source missing");
+      sourceIds.push(source.data.id);
+      expect(source.data).toMatchObject({ is_active: true, kind: "youtube" });
+      if (!serviceKey) throw new Error("service role key is required for ingestion query test");
+      const ingestSources = await createIngestDb({
+        NEXT_PUBLIC_SUPABASE_URL: url,
+        SUPABASE_SERVICE_ROLE_KEY: serviceKey,
+      }).listActiveSources();
+      expect(ingestSources.some((item) => item.id === source.data.id)).toBe(true);
+      expect(
+        (await db.rpc("decide_source_candidate", { p_candidate_id: id, p_decision: "approve" }))
+          .data,
+      ).toBe("unchanged");
+    });
+
+    it("rejects manual candidates and leaves duplicates pending", async () => {
+      const { service: db } = ready();
+      const original = await addInactiveSource("manual-duplicate");
+      for (const [suffix, feedUrl, decision, result] of [
+        ["reject", `https://manual-reject-${testId}.example/feed`, "reject", "rejected"],
+        ["duplicate", original.feedUrl, "approve", "already_known"],
+      ] as const) {
+        const created = await db
+          .from("source_candidates")
+          .insert({
+            origin: "manual",
+            name: suffix,
+            feed_url: feedUrl,
+            kind: "rss",
+            language: "fi",
+          })
+          .select("id")
+          .single();
+        if (created.error || !created.data) throw new Error("creating candidate failed");
+        candidateIds.push(created.data.id);
+        expect(
+          (
+            await db.rpc("decide_source_candidate", {
+              p_candidate_id: created.data.id,
+              p_decision: decision,
+            })
+          ).data,
+        ).toBe(result);
+        const state = await db
+          .from("source_candidates")
+          .select("status")
+          .eq("id", created.data.id)
+          .single();
+        expect(state.data?.status).toBe(decision === "reject" ? "rejected" : "pending");
+      }
+    });
+
     beforeAll(async () => {
       const { service: db, userA: clientA, userB: clientB, adminB: clientAdminB } = ready();
       const created = await Promise.all(

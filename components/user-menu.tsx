@@ -21,6 +21,7 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Separator } from "@/components/ui/separator";
 
 export function UserMenu({
   displayName,
@@ -57,9 +58,16 @@ export function UserMenu({
               Account
             </DropdownMenuLinkItem>
             {isAdmin && (
-              <DropdownMenuLinkItem render={<Link href="/admin/sources" />} closeOnClick>
-                Source discovery
-              </DropdownMenuLinkItem>
+              <>
+                <Separator />
+                <DropdownMenuLinkItem render={<Link href="/admin/sources" />} closeOnClick>
+                  Source discovery
+                </DropdownMenuLinkItem>
+                <DropdownMenuLinkItem render={<Link href="/admin/metrics" />} closeOnClick>
+                  Usage metrics
+                </DropdownMenuLinkItem>
+                <Separator />
+              </>
             )}
             <DropdownMenuItem onClick={() => signOutFormRef.current?.requestSubmit()}>
               <LogOutIcon data-icon="inline-start" aria-hidden="true" />

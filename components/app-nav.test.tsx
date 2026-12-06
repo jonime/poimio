@@ -26,13 +26,12 @@ afterEach(async () => {
 it("shows History and Search only for signed-in navigation", async () => {
   await act(async () => root.render(<AppNav />));
   expect(container.querySelector('a[href="/history"]')?.textContent).toBe("History");
-  const searchLink = container.querySelector('a[href="/search"]');
-  expect(searchLink?.getAttribute("aria-label")).toBe("Search");
-  expect(searchLink?.textContent).toContain("Search");
-  expect(searchLink?.querySelector("svg")).not.toBeNull();
+  expect(container.querySelector('a[href="/search"]')?.textContent).toBe("Search");
+  expect(container.querySelector('button[aria-label="Menu"]')?.textContent).toContain("Menu");
 
   await act(async () => root.render(<AppNav guest />));
   expect(container.querySelector('a[href="/history"]')).toBeNull();
   expect(container.querySelector('a[href="/search"]')).toBeNull();
+  expect(container.querySelector('button[aria-label="Menu"]')).toBeNull();
   expect(container.textContent).toContain("Home");
 });

@@ -3,4 +3,4 @@ version = 1
 name = "poimio"
 
 [setup]
-script = "pn i"
+script = "sh scripts/setup-worktree.sh"

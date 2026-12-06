@@ -67,14 +67,36 @@ async function SourcesContent() {
   );
 
   return (
-    <Card>
-      <CardContent>
-        <FieldGroup>
-          {sortedSources.map((source) => (
-            <SourceRow key={source.id} source={source} visible={!hiddenIds.has(source.id)} />
-          ))}
-        </FieldGroup>
-      </CardContent>
-    </Card>
+    <div className="flex flex-col gap-6">
+      {(
+        [
+          ["rss", "Feeds"],
+          ["youtube", "Videos"],
+        ] as const
+      ).map(([kind, title]) => {
+        const group = sortedSources.filter((source) => source.kind === kind);
+        if (group.length === 0) return null;
+        return (
+          <section key={kind} aria-labelledby={`sources-${kind}`} className="flex flex-col gap-3">
+            <h2 id={`sources-${kind}`} className="text-lg font-semibold">
+              {title}
+            </h2>
+            <Card>
+              <CardContent>
+                <FieldGroup>
+                  {group.map((source) => (
+                    <SourceRow
+                      key={source.id}
+                      source={source}
+                      visible={!hiddenIds.has(source.id)}
+                    />
+                  ))}
+                </FieldGroup>
+              </CardContent>
+            </Card>
+          </section>
+        );
+      })}
+    </div>
   );
 }

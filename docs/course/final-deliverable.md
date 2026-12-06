@@ -12,9 +12,9 @@ One member (solo project): project lead, developer, evaluator, and documenter. E
 
 ## What did you learn from the project?
 
-Multilingual embeddings can encode language bias as well as topic similarity; language-centering improved cross-language recommendations. Early experiments do not guarantee the same ranking works for users with multiple interests, so time-based splits, frozen parameters, baselines, and held-out testing matter. AI-generated labels are useful for scale but need manual checks, especially across languages. Small quality gates also helped identify features to simplify or cut.
+I improved my spec-driven development skills, especially defining features and guiding AI-assisted implementation. I also explored creating a product video entirely with scripts, with the goal of automating narration, graphics, and screen recordings.
 
 ## What would you do differently?
 
-I would recruit test users and collect real feedback earlier, reserve more time for evaluation and Finnish-language label review, and track working hours from the start. I would also validate feature value with small experiments before investing in implementation; the interest-summary experiment, for example, did not meet its quality target and was removed.
+I would spend more time choosing and validating the idea. I picked an example that sounded interesting without starting from a strong personal need. Although I would like a feed of interesting things to read, Poimio does not yet work well enough for me to use regularly, and I have had limited time to consume the content it collects.
 

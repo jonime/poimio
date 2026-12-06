@@ -1,0 +1,1523 @@
+{
+  "snapshotManifestHash": "6a8057e2a2278c945d167a21e3cff344a45bfecc5a5d259cb944ab400bd4b314",
+  "labelSetHash": "bad99fa3aa1383492643dfd25d118239e6d0fbbb46770b9f51ea49d8f58db641",
+  "results": [
+    {
+      "threshold": 0.2,
+      "singles": 3,
+      "composites": true,
+      "qualifies": true,
+      "cases": [
+        {
+          "id": "ai-software",
+          "members": [
+            "ai-software"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 50,
+              "label": "Cybersecurity · AI and software",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.27091611696075873
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.06397581107098667
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.04588803787585526
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.006204202443794464
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.2795972022953531
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05669313959628691
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.0350740621518699
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.03500686383843923
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars-engineering",
+          "members": [
+            "cars-engineering"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 50,
+              "label": "Cars and machines",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.07010213124479604
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.38773790434210614
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.01069258961902436
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.04289019851882785
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.01784464483716073
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.10371291250814552
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.11930454026653085
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.12915419876202547
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "science-space",
+          "members": [
+            "science-space"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 24,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.016496268053860185
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.025473027131166844
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.34952069251791534
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.03410509242878864
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.11715827373828216
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.042367478924454895
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.06404035619134936
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.016674583111740634
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 26,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.0503702164452193
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.012221914075279849
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.19773558633050223
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.019405859177120142
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.006749100917899015
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.031241670732153122
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.011148776100618613
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.025553203544852687
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "finnish-sports",
+          "members": [
+            "finnish-sports"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 31,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.004857783670749132
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.031125677249562025
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.020749714431753923
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.30565471322968973
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.1202040256749956
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.0008469263868078778
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.06680505242984552
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.005178180147552903
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 19,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.06043454914836093
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.13516916570854187
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.017525112006089895
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.4345854820405819
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.04392458955284773
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": 0.21101208227727647
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.10302425915379682
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.05363792596378725
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-software+finnish-sports",
+          "members": [
+            "ai-software",
+            "finnish-sports"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 26,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.01463546976551941
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.032377039943982756
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.0416464625991078
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.3705461729050138
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.0890297523949775
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": 0.05117636320036603
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.02352002556550407
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.007825602624414766
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 24,
+              "label": "Cybersecurity · AI and software",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.2028574338529584
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.05613467335197477
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.07075106982845328
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.0029929148795901353
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.28992721837162333
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05604081448552286
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.017878973161259755
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.06865093862499667
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars-engineering+science-space",
+          "members": [
+            "cars-engineering",
+            "science-space"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 20,
+              "label": "Cars and machines",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.12594564455920113
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.23550877459904856
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.011352993175893467
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.009405012838287962
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.019436099363442958
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.016649506137731612
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.06299473719721717
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.08286472455375934
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 15,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.005727733897443578
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.012100645668901028
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.3266276758725943
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.005904005792706201
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.13026029540716313
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.0350978178367001
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.06169116892964448
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.018900108631169157
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "size": 15,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.13303395131419093
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.11473105646759162
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.2251324325764067
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.019970698766269206
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.010066779165857754
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05030223054294528
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.023252994341234682
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.05188205776587529
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.25,
+      "singles": 3,
+      "composites": false,
+      "qualifies": false,
+      "cases": [
+        {
+          "id": "ai-software",
+          "members": [
+            "ai-software"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 50,
+              "label": "Cybersecurity · AI and software",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.27091611696075873
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.06397581107098667
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.04588803787585526
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.006204202443794464
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.2795972022953531
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05669313959628691
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.0350740621518699
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.03500686383843923
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars-engineering",
+          "members": [
+            "cars-engineering"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 50,
+              "label": "Cars and machines",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.07010213124479604
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.38773790434210614
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.01069258961902436
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.04289019851882785
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.01784464483716073
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.10371291250814552
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.11930454026653085
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.12915419876202547
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "science-space",
+          "members": [
+            "science-space"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 24,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.016496268053860185
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.025473027131166844
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.34952069251791534
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.03410509242878864
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.11715827373828216
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.042367478924454895
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.06404035619134936
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.016674583111740634
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 26,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.0503702164452193
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.012221914075279849
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.19773558633050223
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.019405859177120142
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.006749100917899015
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.031241670732153122
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.011148776100618613
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.025553203544852687
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "finnish-sports",
+          "members": [
+            "finnish-sports"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 31,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.004857783670749132
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.031125677249562025
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.020749714431753923
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.30565471322968973
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.1202040256749956
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.0008469263868078778
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.06680505242984552
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.005178180147552903
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 19,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.06043454914836093
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.13516916570854187
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.017525112006089895
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.4345854820405819
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.04392458955284773
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": 0.21101208227727647
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.10302425915379682
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.05363792596378725
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-software+finnish-sports",
+          "members": [
+            "ai-software",
+            "finnish-sports"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 26,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.01463546976551941
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.032377039943982756
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.0416464625991078
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.3705461729050138
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.0890297523949775
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": 0.05117636320036603
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.02352002556550407
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.007825602624414766
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 24,
+              "label": "Cybersecurity",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.2028574338529584
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.05613467335197477
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.07075106982845328
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.0029929148795901353
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.28992721837162333
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05604081448552286
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.017878973161259755
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.06865093862499667
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars-engineering+science-space",
+          "members": [
+            "cars-engineering",
+            "science-space"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 20,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.12594564455920113
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.23550877459904856
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.011352993175893467
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.009405012838287962
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.019436099363442958
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.016649506137731612
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.06299473719721717
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.08286472455375934
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 15,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.005727733897443578
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.012100645668901028
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.3266276758725943
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.005904005792706201
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.13026029540716313
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.0350978178367001
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.06169116892964448
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.018900108631169157
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "size": 15,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.13303395131419093
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.11473105646759162
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.2251324325764067
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.019970698766269206
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.010066779165857754
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05030223054294528
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.023252994341234682
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.05188205776587529
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.3,
+      "singles": 2,
+      "composites": false,
+      "qualifies": false,
+      "cases": [
+        {
+          "id": "ai-software",
+          "members": [
+            "ai-software"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 50,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.27091611696075873
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.06397581107098667
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.04588803787585526
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.006204202443794464
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.2795972022953531
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05669313959628691
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.0350740621518699
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.03500686383843923
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars-engineering",
+          "members": [
+            "cars-engineering"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 50,
+              "label": "Cars and machines",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.07010213124479604
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.38773790434210614
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.01069258961902436
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.04289019851882785
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.01784464483716073
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.10371291250814552
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.11930454026653085
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.12915419876202547
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "science-space",
+          "members": [
+            "science-space"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 24,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.016496268053860185
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.025473027131166844
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.34952069251791534
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.03410509242878864
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.11715827373828216
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.042367478924454895
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.06404035619134936
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.016674583111740634
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 26,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.0503702164452193
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.012221914075279849
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.19773558633050223
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.019405859177120142
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.006749100917899015
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.031241670732153122
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.011148776100618613
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.025553203544852687
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "finnish-sports",
+          "members": [
+            "finnish-sports"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 31,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.004857783670749132
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.031125677249562025
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.020749714431753923
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.30565471322968973
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.1202040256749956
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.0008469263868078778
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.06680505242984552
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.005178180147552903
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 19,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.06043454914836093
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.13516916570854187
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.017525112006089895
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.4345854820405819
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.04392458955284773
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": 0.21101208227727647
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.10302425915379682
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.05363792596378725
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-software+finnish-sports",
+          "members": [
+            "ai-software",
+            "finnish-sports"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 26,
+              "label": "Finnish sports",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.01463546976551941
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.032377039943982756
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.0416464625991078
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.3705461729050138
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.0890297523949775
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": 0.05117636320036603
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.02352002556550407
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.007825602624414766
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 24,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.2028574338529584
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.05613467335197477
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.07075106982845328
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.0029929148795901353
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.28992721837162333
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05604081448552286
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.017878973161259755
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.06865093862499667
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars-engineering+science-space",
+          "members": [
+            "cars-engineering",
+            "science-space"
+          ],
+          "groups": [
+            {
+              "index": 0,
+              "size": 20,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": -0.12594564455920113
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.23550877459904856
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": -0.011352993175893467
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.009405012838287962
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.019436099363442958
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.016649506137731612
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.06299473719721717
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": -0.08286472455375934
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "size": 15,
+              "label": "Science and space",
+              "label_source": "topic",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.005727733897443578
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": -0.012100645668901028
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.3266276758725943
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": -0.005904005792706201
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": -0.13026029540716313
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.0350978178367001
+                },
+                {
+                  "topic": "World news",
+                  "cosine": 0.06169116892964448
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.018900108631169157
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "size": 15,
+              "label": null,
+              "label_source": "title",
+              "topic_cosines": [
+                {
+                  "topic": "AI and software",
+                  "cosine": 0.13303395131419093
+                },
+                {
+                  "topic": "Cars and machines",
+                  "cosine": 0.11473105646759162
+                },
+                {
+                  "topic": "Science and space",
+                  "cosine": 0.2251324325764067
+                },
+                {
+                  "topic": "Finnish sports",
+                  "cosine": 0.019970698766269206
+                },
+                {
+                  "topic": "Cybersecurity",
+                  "cosine": 0.010066779165857754
+                },
+                {
+                  "topic": "Finnish news and society",
+                  "cosine": -0.05030223054294528
+                },
+                {
+                  "topic": "World news",
+                  "cosine": -0.023252994341234682
+                },
+                {
+                  "topic": "Culture and arts",
+                  "cosine": 0.05188205776587529
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "chosenThreshold": 0.2,
+  "visualVerdicts": {
+    "reviewer": "user",
+    "threshold": 0.2,
+    "cases": {
+      "ai-software": "pass",
+      "cars-engineering": "pass",
+      "science-space": "pass",
+      "finnish-sports": "pass",
+      "ai-software+finnish-sports": "pass",
+      "cars-engineering+science-space": "pass"
+    }
+  },
+  "timing": {
+    "milliseconds": [
+      549.556713,
+      560.1500810000002,
+      613.5695610000002,
+      757.1659529999997,
+      920.4587269999993
+    ],
+    "medianMs": 613.5695610000002
+  }
+}

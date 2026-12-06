@@ -50,3 +50,5 @@ evaluation/search/review.csv
 
 # Source descriptions pending human review
 /source-descriptions*.json
+
+evaluation/interest-map/previews/

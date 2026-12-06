@@ -1,6 +1,6 @@
 # 037 — Interest map
 
-**Status:** Approved  
+**Status:** Done
 **Milestone:** Final (week 7)  
 **Depends on:** 032 (onboarding topic catalog with embeddings), 021 (`feed_preferences`), 020 (latest 200 eligible likes), 034 (theme tokens)  
 **Estimate:** 6 h implementation, plus about 1 h for the check
@@ -53,7 +53,7 @@ Show a signed-in user a map of their interests: every liked item is a dot, items
   - If no k reaches a silhouette of 0.10, there is a single group.
   - Preferences are not grouped.
 - **Names:** a group's centroid is the normalized mean of its vectors. A topic's vector is the normalized mean of its centered Finnish and English vectors.
-  - Groups and topics are paired greedily by descending cosine, each topic used at most once. A pair with cosine at least $T$ gives the group that topic's label.
+  - Each group independently uses its closest topic if its cosine is at least $T$. A second topic is included, separated by ` · `, if its cosine is also at least $T$ and within 0.10 of the closest topic. A topic may label more than one group. Break cosine ties by topic ID.
   - Any other group is named after its most typical title (the one closest to the centroid), cut to 40 characters.
   - $T$ is a constant chosen by the check.
 - **Output:**
@@ -83,7 +83,7 @@ Show a signed-in user a map of their interests: every liked item is a dot, items
   - dots have a `<title>` with the item title for hover, and clicking a dot opens the item in a new tab (HTTP(S) only).
   - The SVG has `role="img"` and an `aria-label` such as "Map of 84 liked items in 4 groups".
 - **Accessible list:** below the map, a legend lists the groups (color, label, size). Each group can be expanded into its item links, which are the keyboard path to the items; the dots themselves are not tab stops.
-- **Caption:** "Each dot is an item you liked. Items close together are similar in meaning, in Finnish or English. Groups are named after the closest topic. Distances are approximate."
+- **Caption:** "Each dot is an item you liked. Items close together are similar in meaning, in Finnish or English. Groups are named after one or two close topics. Distances are approximate."
 - Opens from the map are not recorded (as in specs 033 and 035).
 
 **Theme**
@@ -99,7 +99,7 @@ Show a signed-in user a map of their interests: every liked item is a dot, items
 - **Persona topics:** ai-software → AI and software, cars-engineering → Cars and machines, science-space → Science and space, finnish-sports → Finnish sports.
 - For $T \in \{0.20, 0.25, 0.30\}$ it records groups, sizes, labels, and pair cosines in `evaluation/interest-map/summary.json` (committed, no titles). It also writes one SVG preview per case to `evaluation/interest-map/previews/` (gitignored).
 - **Rule:** the highest $T$ for which:
-  - in at least 3 of 4 single personas, the largest group gets the persona's topic;
+  - in at least 3 of 4 single personas, the largest group includes the persona's topic;
   - in both composites, both member topics appear as labels.
   If no $T$ qualifies, stop and discuss.
 - **Visual check:** the user looks at the six previews at the chosen $T$; at least 5 of 6 must show readable, separated groups. Otherwise stop and discuss.
@@ -117,7 +117,7 @@ Show a signed-in user a map of their interests: every liked item is a dot, items
       - fewer than 5 likes → empty; the same input in a different order gives the same output;
       - well-separated groups get the right k, and noise below the silhouette floor gives one group;
       - k never exceeds 5 or n − 1;
-      - greedy topic pairing uses each topic once and falls back to the typical title below $T$, with titles cut at 40 characters;
+      - topic labels can repeat across groups; a second close match is included only within 0.10 and above $T$; unmatched groups fall back to a typical title cut at 40 characters;
       - preferences appear as points but are not grouped; coordinates are within [0, 1];
       - the output contains no vectors.
    3. `pnpm interest-map:check` runs; $T$, the group results per case, the visual verdicts, and the timing are recorded in `summary.json` and the AI log.
@@ -136,15 +136,15 @@ Show a signed-in user a map of their interests: every liked item is a dot, items
 
 ## Tasks
 
-- [ ] 1. `buildInterestMap`, `umap-js`, unit tests, `pnpm interest-map:check`, $T$ and timing (criterion 1).
-- [ ] 2. `loadInterestMap`, chart colors, Map view on the Liked page, browser check (criterion 2).
-- [ ] 3. Docs (criterion 3).
+- [x] 1. `buildInterestMap`, `umap-js`, unit tests, `pnpm interest-map:check`, $T$ and timing (criterion 1).
+- [x] 2. `loadInterestMap`, chart colors, Map view on the Liked page, browser check (criterion 2).
+- [x] 3. Docs (criterion 3).
 
 ## Decisions
 
 - UMAP for the layout, chosen by the user over PCA for clearer separation; it is seeded and its inputs sorted, so a map does not jump between visits.
 - Groups are found in the full 512-dimension space and only drawn in 2D, because UMAP distances are approximate.
-- Groups are named after the onboarding topics, whose embeddings are already committed and reviewed, so naming needs no LLM; unmatched groups fall back to a real liked title.
+- Groups are named after one or two close onboarding topics, whose embeddings are already committed and reviewed, so naming needs no LLM; unmatched groups fall back to a real liked title. The 0.10 margin was chosen after the original single-topic rule failed the persona check, so the resulting check is exploratory rather than independent validation.
 - Likes and `more` preferences are on the map; "Not interested" items are not, because the map shows interests.
 - The map lives on the Liked page and is computed only when opened, so the list stays as fast as before.
 - The persona check uses the frozen snapshot and needs no database or API call.

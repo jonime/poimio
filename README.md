@@ -76,6 +76,17 @@ and resumes blank cells. Only the `relevant` field changes: quoting, line ending
 and all other CSV content are preserved. The CSV must contain `persona_id`,
 `persona_description`, `title`, `summary`, and `relevant` columns.
 
+## Codex worktree setup
+
+For remote worktrees, set the Codex local environment setup command to
+`sh scripts/setup-worktree.sh` in the desktop app. It installs the locked
+dependencies and copies `.env` and `.env.local` from the main checkout when
+they exist and are missing in the worktree. Existing files are never replaced;
+production credentials are not copied. The tracked `.worktreeinclude` covers
+Codex-managed local worktrees, but does not apply to remote worktrees. After
+changing the setup command, verify it in a new worktree. The current generated
+environment configuration can also be updated through the desktop app.
+
 ## Database integration tests
 
 Local Supabase requires a Docker-compatible container runtime. Docker works as

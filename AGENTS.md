@@ -31,7 +31,7 @@ Poimio is a personal content discovery app: it ingests Finnish and English RSS/A
 
 ## UI (shadcn/ui)
 
-- Before UI work, follow the project skill [.agents/skills/shadcn/SKILL.md](.agents/skills/shadcn/SKILL.md) and its `rules/` files. The shadcn MCP server is configured in `.vscode/mcp.json`.
+- Before UI work, follow the project skill [.agents/skills/shadcn/SKILL.md](.agents/skills/shadcn/SKILL.md) and its `rules/` files. The shadcn MCP server is configured for Codex in `.codex/config.toml`.
 - Run the CLI with `pnpm dlx shadcn@latest` (`info`, `docs <component>`, `search`, `add <component>`). Check `components/ui/` before adding; fetch the `docs` URLs before using a component you have not used here.
 - Components live in `components/ui/` as owned source; theme tokens live only in `app/globals.css`. Use semantic tokens (`bg-primary`, `text-muted-foreground`), never raw palette colors or manual `dark:` overrides.
 - Compose existing components (`Card`, `Badge`, `Alert`, `Empty`, `Field`, `ToggleGroup`, `Skeleton`, `Separator`) before writing custom markup. Use `flex`/`gap-*`, not `space-*`.

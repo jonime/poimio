@@ -131,7 +131,7 @@ Show a signed-in user a map of their interests: every liked item is a dot, items
       - no click recording.
    3. Browser check in light and dark mode at desktop and 320 px width, with screenshots in the AI log; the chart colors meet the contrast target.
 3. **Task 3 — docs**
-   1. design.md §2 (interest map: UMAP, k-means, topic labels, $T$) and §7 (Liked page Map view) are updated; plan.md §7.1 marks the spec; the AI log entry follows AGENTS.md (the agent asks the user to confirm the model first).
+   1. design.md gets a new §2.8 (interest map: UMAP, k-means, topic labels, $T$) after §2.7, and §7 (Liked page Map view) are updated; plan.md §7.1 marks the spec; the AI log entry follows AGENTS.md (the agent asks the user to confirm the model first).
 4. **Every task:** `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass; tasks touching the database also pass `pnpm test:integration` with 0 skipped.
 
 ## Tasks

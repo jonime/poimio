@@ -1,4 +1,5 @@
 allowBuilds:
+  ffmpeg-static: false
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:

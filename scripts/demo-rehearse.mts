@@ -211,13 +211,6 @@ await scene("restored web-search candidate", async () => {
   await see(page.getByText(/65%/).first());
 });
 
-await scene("interest map", async () => {
-  await page.goto(`${base}/liked`);
-  await page.getByRole("button", { name: "Map" }).click();
-  await see(page.getByRole("img", { name: /Map of 9 liked items in 3 groups/ }));
-  await see(page.getByText("Electric cars", { exact: true }).locator("visible=true").first());
-});
-
 await browser.close();
 console.log(failures === 0 ? "All scenes passed" : `${failures} scene(s) failed`);
 process.exit(failures === 0 ? 0 : 1);

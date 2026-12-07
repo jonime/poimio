@@ -14,7 +14,7 @@ import {
 import { parseJsonLines, type SnapshotRow } from "../lib/evaluation-snapshot.ts";
 
 // Restores the demo database in the isolated demo Supabase stack. Refuses any other URL.
-// --with-likes also seeds the demo user's likes for the discovery and interest map scenes.
+// --with-likes also seeds the demo user's likes for the discovery scene.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const batchSize = 100;
 const dayMs = 86_400_000;

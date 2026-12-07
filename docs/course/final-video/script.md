@@ -50,9 +50,9 @@ On screen: the add-source dialog on Sources with a real feed URL, the prefilled 
 
 ## 5:20–6:10 — How AI helps
 
-On screen: the interest map on the Liked page, then a simple feeds → meaning → personalized feed graphic.
+On screen: the liked items on the Liked page, then a simple feeds → meaning → personalized feed graphic.
 
-> This map shows what Poimio has learned. Each dot is a story I liked; stories with similar meaning sit close together, whether they're in Finnish or English, and groups are named after topics. Behind this, Poimio uses AI embeddings—representations of meaning—to compare new stories with what a user likes. This helps it find related content even when the words or languages differ. A language model also helps with written preferences, missing descriptions, and finding new sources.
+> Poimio uses AI embeddings—representations of meaning—to compare new stories with what a user likes. This helps it find related content even when the words or languages differ. A language model also helps with written preferences, missing descriptions, and finding new sources.
 
 ## 6:10–7:00 — Evaluation
 

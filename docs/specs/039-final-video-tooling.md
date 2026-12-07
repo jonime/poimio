@@ -2,7 +2,9 @@
 
 **Status:** Draft  
 **Milestone:** Final  
-**Depends on:** 006 (snapshot workflow, reused as a pattern), 032, 033, 021, 025, 035 (search), 036 (source management), 037 (interest map), 038 (web source discovery)  
+**Update (7 Dec 2026):** The interest map was removed; its earlier rehearsal notes below are historical. The AI segment now shows liked items.
+
+**Depends on:** 006 (snapshot workflow, reused as a pattern), 032, 033, 021, 025, 035 (search), 036 (source management), 038 (web source discovery)
 **Estimate:** 16 h
 
 ## Goal
@@ -37,7 +39,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 - **Importer (`pnpm demo:reset`).** In the demo stack only: deletes all users, items, sources, and language means, then inserts the exported sources, items with embeddings, and means, and creates the demo user. It does not use the evaluation snapshot directory.
 - **Dates.** Articles are eligible for 7 days and videos for 30. The importer shifts `published_at` by one constant offset, preserving order and relative ages, so the newest selected item is recent when the reset runs. The video states that the items are real and their dates were adjusted for the demo; the offset is written to the ignored `demo/state.json` on each reset. The newest item is always made one hour old, so relative ages are identical across runs.
 - **Determinism.** Ingestion and scheduled jobs are not run during capture. Each scene starts from a reset; checks assert the exact outcome the narration describes.
-- **Scenes added on 6 Dec 2026.** Search uses one rehearsed cross-language query on the demo content (one embedding call per run; reset clears usage). The add-source dialog fetches one real feed that is not a demo source. Search the web is run once during preparation with fixed topics; its reviewed candidates are restored by reset, and capture never runs a web search. The interest map scene uses its own fixture likes from the selected items (at least 5, in a few clear topics and both languages).
+- **Scenes added on 6 Dec 2026.** Search uses one rehearsed cross-language query on the demo content (one embedding call per run; reset clears usage). The add-source dialog fetches one real feed that is not a demo source. Search the web is run once during preparation with fixed topics; its reviewed candidates are restored by reset, and capture never runs a web search. Prepared fixture likes support source-discovery scoring and the liked-items scene.
 - **Demo account.** A dedicated local user without personal data, created with the Supabase admin API and made an admin in the demo stack only; capture signs in as described under Decisions. Feedback and preferences come from scripted app actions or fixture rows, never from production.
 - **Theme.** The video uses the light theme. Capture sets Playwright `colorScheme: "light"` and `localStorage["poimio-theme"] = "light"` through an init script, so no app change is needed, and the browser graphics use the same light palette.
 - **Narration.** English only; one clip per scene; `gpt-4o-mini-tts` unless unavailable; clip durations drive scene timing.
@@ -48,7 +50,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 1. `pnpm demo:candidates` reads production only and writes `demo/candidates.md` (done).
 2. The manifest lists every selected item with full ID, URL, source, and role; a test checks its shape and that roles required by the script are all present.
 3. The reset command run twice yields identical content, account, feedback, and preferences, and exits with an error if the Supabase URL is not local.
-4. Each scripted scene in the script (onboarding, like and recommendation, Not interested/Seen, tuning, search, More like this, same-story group, add source, web-search candidates, interest map) produces the outcome its narration states, verified by an assertion.
+4. Each scripted scene in the script (onboarding, like and recommendation, Not interested/Seen, tuning, search, More like this, same-story group, add source, web-search candidates, liked items) produces the outcome its narration states, verified by an assertion.
 5. Capture produces the same scene clips from a clean reset at a fixed viewport; cursor paths are deterministic.
 6. Narration clips regenerate only when their text changes; durations are recorded.
 7. One command assembles the final video from clips and narration; the output is under 10 minutes and was inspected for legibility and timing. It also writes an SRT caption file and a plain-text transcript, generated from the narration script (not speech recognition), in the ignored `demo/out/`.

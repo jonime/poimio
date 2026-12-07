@@ -34,7 +34,7 @@ const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 type StorageState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type Scene = {
   slug: string;
-  likes?: boolean; // reset --with-likes (discovery and interest map scenes)
+  likes?: boolean; // reset --with-likes (discovery scene)
   onboarded?: boolean; // finish topic onboarding before recording
   google?: boolean; // start signed out and fake the Google sign-in
   run: (scene: { page: Page; human: Human }) => Promise<void>;
@@ -217,11 +217,8 @@ const scenes: Scene[] = [
     likes: true,
     run: async ({ page, human }) => {
       await human.goto(`${base}/liked`);
-      await tap(human, page.getByRole("button", { name: "Map" }));
-      await see(page.locator('[aria-label^="Map of"]'));
-      await pause(5000);
-      await human.move(page.locator('[aria-label^="Map of"]'));
-      await pause(4000);
+      await see(page.getByRole("heading", { name: "Liked items" }));
+      await pause(9000);
     },
   },
 ];

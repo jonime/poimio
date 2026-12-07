@@ -26,33 +26,41 @@ On screen: show a prepared request and its editable more/less preferences. Retur
 
 > I can also describe what I want in everyday language. This prepared request asks for more electric cars and less motorsport. A language model helps turn it into preferences I can review and edit. Those preferences then help shape the feed.
 
-## 2:45–3:25 — Discover more
+## 2:45–3:55 — Discover more
 
-On screen: open a verified More like this result, ideally across languages. Show a same-story group if the prepared content supports it.
+On screen: type the rehearsed query on Search and point out English results. Then open a verified More like this result, ideally across languages. Show a same-story group if the prepared content supports it.
 
-> If a story catches my eye, More like this finds related articles and videos, including in the other language. When multiple publishers cover the same story, Poimio can also group their coverage together.
+> I can also search in my own words. Here I search for "sähköautot", Finnish for electric cars, and the results include English articles too, because Poimio compares meaning, not just words. If a story catches my eye, More like this finds related articles and videos, including in the other language. When multiple publishers cover the same story, Poimio can also group their coverage together.
 
-## 3:25–3:45 — Other features
+Adjust the query to the one verified in the rehearsal.
 
-On screen: briefly show source controls and one or two of History, guest preview, or dark mode.
+## 3:55–4:20 — Other features
 
-> I can choose which sources appear, and find items I've opened or marked Seen in History. There is also a preview for visitors who haven't signed in.
+On screen: the Sources page grouped into Feeds and Videos with on/off switches; one or two of History, guest preview, or dark mode.
+
+> On the Sources page, feeds and video channels are grouped separately, and I can choose which ones appear. I can find items I've opened or marked Seen in History. There is also a preview for visitors who haven't signed in.
 
 Adjust the last sentence to match the shots actually included.
 
-## 3:45–4:20 — How AI helps
+## 4:20–5:20 — Adding sources (admin)
 
-On screen: a simple feeds → meaning → personalized feed graphic.
+On screen: the add-source dialog on Sources with a real feed URL, the prefilled name and language, and approval. Then Source discovery with prepared topics under Search the web, the web-search candidates with their scores and recent titles, and one approval.
 
-> Poimio collects content from feeds and uses AI embeddings—representations of meaning—to compare stories with the topics and content a user likes. This helps it find related content even when the words or languages differ. A language model also helps with written preferences and missing descriptions.
+> The demo account is also an admin, which lets me add shared sources. I can paste a website or a YouTube channel, and Poimio finds its feed, checks that it works, and suggests a name and language before I approve it. To discover new sources, I can give a few topics to a language model that searches the web. I ran this search beforehand. Poimio then finds each suggested site's feed and scores how well it fits the existing content. I still decide what gets added.
 
-## 4:20–5:10 — Evaluation
+## 5:20–6:10 — How AI helps
+
+On screen: the interest map on the Liked page, then a simple feeds → meaning → personalized feed graphic.
+
+> This map shows what Poimio has learned. Each dot is a story I liked; stories with similar meaning sit close together, whether they're in Finnish or English, and groups are named after topics. Behind this, Poimio uses AI embeddings—representations of meaning—to compare new stories with what a user likes. This helps it find related content even when the words or languages differ. A language model also helps with written preferences, missing descriptions, and finding new sources.
+
+## 6:10–7:00 — Evaluation
 
 On screen: a simple chart showing the production approach and one comparison, with the relevance and interest-coverage trade-off labeled. Use the held-out results in design §4.5.
 
 > I compared several recommendation approaches on a separate held-out dataset. The approach used in Poimio balanced relevance with coverage of different interests. Another approach scored a little higher for relevance, but covered fewer interests. An AI model provided the relevance labels, so these results help compare approaches; they don't tell us how satisfied real users would be.
 
-## 5:10–5:40 — Lesson and close
+## 7:00–7:30 — Lesson and close
 
 On screen: a simple Finnish/English topic visual, then the app URL.
 

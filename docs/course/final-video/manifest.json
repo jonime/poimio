@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "selectedAt": "2026-12-06T10:26:20.167Z",
+  "heroes": [
+    {
+      "role": "extra",
+      "id": "58ec908a-ab63-4b45-ad47-aca112c68a68",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "source": "BBC — World News",
+      "title": "Jensen Huang tells lawmakers he doesn't believe he gave sensitive information to alleged China spy",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "cross-language-match",
+      "id": "b8f68623-3279-4435-8502-16a6bfc0897d",
+      "url": "https://www.is.fi/taloussanomat/art-2000012456694.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Nvidian pomolle tylyä kyytiä senaatissa – ”Mistä oikein päättelitte sen, Sherlock?”",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "liked-story",
+      "id": "204a1295-2b93-4a53-b938-8966b0ee5372",
+      "url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo",
+      "source": "BBC — World News",
+      "title": "Suspected China spy Alice Huang asked Jensen Huang for Nvidia job, says lawmaker",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "cross-language-match",
+      "id": "283457fe-18d3-48b0-ad74-660350e9d75e",
+      "url": "https://www.is.fi/ulkomaat/art-2000012453634.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Nvidia-pomoja hiillostetaan kongressissa – Jensen Huangin ja toisen johtajan lausunnot ristiriidassa",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "extra",
+      "id": "9bbb6795-c2b8-46eb-8838-91002e8cfd40",
+      "url": "https://www.is.fi/ulkomaat/art-2000012458761.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Bloomberg: Stubbin, Støren ja Putinin puhelua välittänyt oligarkki on Roman Abramovitsh",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "extra",
+      "id": "410c8a59-547b-4cfd-ae7f-31c4c0afe6cb",
+      "url": "https://yle.fi/a/74-20260710",
+      "source": "Yle — Latest News",
+      "title": "Bloomberg: Roman Abramovitš järjesti Stubbin ja Støren lokakuisen puhelun Putinin kanssa",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "ai-description",
+      "id": "0900fb0d-18ae-4def-93c7-ed8cfa50b1ba",
+      "url": "https://blog.ovalerio.net/archives/3359",
+      "source": "Hacker News",
+      "title": "The need for at least a third mobile OS option",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "ai-description",
+      "id": "9eac7f66-0926-4a4f-84fd-06d36a0309b7",
+      "url": "https://yle.fi/a/74-20260805",
+      "source": "Yle — Latest News",
+      "title": "Kryptovaluutta Bitcoinin arvo romahti",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "not-interested",
+      "id": "2948cd23-4eec-482c-8336-307f829ef70f",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo",
+      "source": "BBC — World News",
+      "title": "Brazil legend Neymar passes 500 career goals",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "not-interested",
+      "id": "45dddb7b-152e-48a3-ab22-dcdcdb413406",
+      "url": "https://www.is.fi/jalkapallo/art-2000012446318.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Neymar rikkoi kovan rajapyykin",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "seen-video",
+      "id": "756e05c2-d437-44f4-b554-0e5de8b92840",
+      "url": "https://www.youtube.com/watch?v=FhSdU1MFUps",
+      "source": "carwow",
+      "title": "I drove the LONGEST range EVs until they DIED!",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "tuning-more",
+      "id": "31776669-a28e-4043-8dee-e27f3d30b3f1",
+      "url": "https://www.is.fi/autot/art-2000012446124.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Sähköauton takuuehdoista paljastui ikävä yllätys – hajonneen näytön korjaushinta pöyristytti",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "tuning-more",
+      "id": "9ad2a9ee-4fa9-4162-af28-2302bb202186",
+      "url": "https://www.engadget.com/2328378/foreign-made-ev-ban-in-united-states-connect-car-rule/",
+      "source": "Engadget",
+      "title": "This government rule is the reason several foreign-made EVs are banned in the US",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "tuning-more",
+      "id": "d9b2d1d0-f56d-4b9c-8065-f46dbd2e6b55",
+      "url": "https://www.is.fi/autot/art-2000012451907.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Jesse Haapalan pajalle saapui yli 800 000 kilometrin Tesla – onko tämä auto ”loppuun ajettu”?",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "tuning-more",
+      "id": "1e5035ce-dc2e-44f1-a3cd-9a2217206cbb",
+      "url": "https://www.youtube.com/watch?v=yKgox6ZKRJk",
+      "source": "Engineering Explained",
+      "title": "No, The Tesla Roadster Won’t Refill Its Air Tanks (Bet)",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "tuning-less",
+      "id": "36f4f19c-9b8f-414d-9db9-836ea89adf8b",
+      "url": "https://yle.fi/a/74-20260799",
+      "source": "Yle — Sports",
+      "title": "Isack Hadjar ajoi ensi kertaa urallaan F1-paalupaikalle: ”Hienoa, että kauden viimeisellä yrityksellä onnistuin”",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "tuning-less",
+      "id": "c94a555f-7677-4760-a148-e4140f6afcaf",
+      "url": "https://www.is.fi/ralli/art-2000012455820.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Maailmanmestari menossa rallin MM-sarjan uuteen talliin",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "tuning-less",
+      "id": "431852ca-efa5-41fd-900c-fa4873318c24",
+      "url": "https://www.is.fi/ralli/art-2000012452324.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "Rallin MM-sarjan uudesta tallista paljastus",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "tuning-less",
+      "id": "e1615b1f-25da-424f-b659-e6334ecd7e27",
+      "url": "https://www.is.fi/formula1/art-2000012447642.html",
+      "source": "Ilta-Sanomat — Latest",
+      "title": "F1-tähden vitsi Lewis Hamiltonista villitsee",
+      "language": "fi",
+      "type": "article"
+    },
+    {
+      "role": "tuning-less",
+      "id": "17f159fe-48bc-490d-a7e1-284b804b0ead",
+      "url": "https://www.youtube.com/watch?v=gcninPQ50-w",
+      "source": "carwow",
+      "title": "Hellcat Redeye v Tuned Corvette & Camaro DRAG RACE",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "tuning-less",
+      "id": "774a6953-2d8f-4eef-826e-79d98e0555f8",
+      "url": "https://www.youtube.com/watch?v=xW-_pCE73Po",
+      "source": "carwow",
+      "title": "Lamborghini Huracán Perf v Porsche 911 Turbo S DRAG RACE",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "video",
+      "id": "7544bda4-61e7-4e10-8215-8471570df75d",
+      "url": "https://www.youtube.com/watch?v=guLLOHkn4lo",
+      "source": "Engineering Explained",
+      "title": "SuperTurbo – The Ultimate Evolution of the Turbocharger?",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "video",
+      "id": "e2069b51-0a30-4d14-9776-c983e43880cb",
+      "url": "https://www.youtube.com/watch?v=0r6DrlY6Yqw",
+      "source": "Technology connections",
+      "title": "Dot matrix printers could print in full color. Sort of.",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "video",
+      "id": "fd0d493b-d7bd-4d49-a9a1-b9f241d1ecf0",
+      "url": "https://www.youtube.com/watch?v=j7mu0fFI488",
+      "source": "carwow",
+      "title": "New Dacia Bigster; they don’t make cars like THIS anymore!",
+      "language": "en",
+      "type": "video"
+    },
+    {
+      "role": "extra",
+      "id": "042f52c1-2db0-43c0-a53a-bc4a0f449526",
+      "url": "https://www.engadget.com/2332041/nvidia-jensen-huang-tells-us-lawmakers-he-didnt-share-sensitive-information-with-alice-huang/",
+      "source": "Engadget",
+      "title": "Jensen Huang tells US lawmakers he didn't share sensitive information with Alice Huang",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "same-story-en",
+      "id": "3f7ba463-ffee-4cb0-a3ae-a024814ec1ac",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "source": "BleepingComputer",
+      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "same-story-en",
+      "id": "3931af34-86dd-449b-b6b7-fc9db0e3e30a",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "source": "The Verge",
+      "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+      "language": "en",
+      "type": "article"
+    },
+    {
+      "role": "same-story-en",
+      "id": "fa260cb6-cda2-48a6-83b1-a45ab63fb65c",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "source": "TechCrunch",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "language": "en",
+      "type": "article"
+    }
+  ],
+  "filler": {
+    "count": 68,
+    "ids": [
+      "367d1d8e-20ec-4164-a724-0eff1c57c1b0",
+      "ecd69538-863f-4e96-98bb-26b30c9c4dfa",
+      "1a0c74ac-1b5a-4e60-83f1-1944b854e8ee",
+      "d8ea9b6b-0721-4fb5-9d4d-a224a3cba147",
+      "af22644d-4d44-4696-a04b-89676a175521",
+      "6b114f98-9cc4-4258-bfef-420c38c28c0e",
+      "ab23a53b-d200-4c38-86f7-ea321b7224e3",
+      "ffb70b3d-3838-48eb-bdfe-ec2b2dff618c",
+      "37f18001-1145-4843-8795-c2ec3510e112",
+      "c0fb9131-000f-47c7-bf4b-566a146fae7d",
+      "23723ca8-497d-48fe-9cd2-d0d16bfacf00",
+      "e8ad12aa-1ab9-408d-a774-6ee16476cb31",
+      "c4f16949-95f0-425b-af6d-806267b040fc",
+      "7df92bba-224e-4bae-9f72-499268485c5d",
+      "172b8473-cf33-4f6c-a816-643809bf77b2",
+      "be15a33d-2542-4e03-9148-d8df752fd7b9",
+      "33c3bb53-e919-4a79-9ac3-83791f245fa9",
+      "bb10e72b-373c-4cdc-bcd6-dfa8ed38fe8a",
+      "170e3996-99a6-4678-b075-c135f9f75250",
+      "eccb450a-0416-4b94-b20e-35fe01a0798f",
+      "01a90b17-7f25-4445-81f5-35f2694c091c",
+      "8193ac39-81ad-40ed-b022-0d5be4712f99",
+      "953afd20-26ad-48d5-99ff-f1860c627911",
+      "0c7ae7b2-29c1-45bc-a7ac-ebd8ac2b08de",
+      "338b69b6-e759-4f87-947b-358e97ff589f",
+      "1cad756b-b4f1-4e85-86a0-272b1dbfadef",
+      "729de42b-59c0-4b35-a873-db96d8016315",
+      "701be87a-7cc5-40d6-9c1f-7f48f51cb25f",
+      "9a8bcff8-b997-4d9c-9584-37028ce79f2e",
+      "9c400f6b-fc5a-4783-80d5-d4608d1d5b9e",
+      "3f6d6007-e4b3-45a0-97ed-ad0dcdade562",
+      "bb808cdb-b26b-440f-b20a-94db22756089",
+      "59003d6a-2fb1-4189-acc3-6f9284776f6f",
+      "c4701dfc-fca9-4dbd-9fac-d42d000fbd1d",
+      "297964ef-cd36-4a2f-9b43-6b935e6112c6",
+      "e116c519-15e9-43be-9dee-b379fdfcdd0d",
+      "74a1aed9-0708-4858-8f74-6c44f18f57c3",
+      "b2e9b1e4-4ae2-46dd-a47d-143c8d6bfa5d",
+      "1cf53d89-25d5-4359-b57e-3f3f33c4caf6",
+      "2a13fa62-7132-4977-ad9a-3765f7958fc9",
+      "e05e9dcf-05ed-4aed-817d-c98144f2a61f",
+      "f52d8144-b0c5-4368-8057-e93af177577d",
+      "e2d67f76-94a6-4059-88e2-5c6f3d3b17f7",
+      "db7ec9da-4f74-4ffc-9d03-629a852d4bc7",
+      "20b830b0-77d0-4dce-be02-1249fae2dfdc",
+      "9ae96ccf-2b98-4b58-9e00-f2900233c78e",
+      "df84ecb9-1857-4759-9a56-372438642018",
+      "bb7e8b33-9ba9-40d0-924f-a0daacd3ea74",
+      "ba3ce821-e26b-4213-a127-07e463923fef",
+      "ad5917c0-875b-4947-95c7-dbeabeeb37ed",
+      "46ed8ba2-f86a-43ef-b334-611e1c53fbc7",
+      "952786d9-4370-4438-9231-1eb98db0731a",
+      "db8bf01f-bfdb-47ae-931b-62f2a6dcbec6",
+      "469b7bc5-5c44-42c9-a815-55a9ca9f1410",
+      "eefe6867-00c6-4438-bb3c-fa9bce5f9bfc",
+      "9fdbb7ce-c280-4f9b-8576-8eba60872998",
+      "bf2941a1-d449-416a-bd04-b8a901cac904",
+      "04f01de0-e19d-44e1-95a6-73f0ba500e5b",
+      "62451530-be36-4b2e-b34d-de2d0b9c89dc",
+      "4ea332d1-4367-433e-82e3-c15bf56df027",
+      "d549d820-b9ef-46fa-9797-c851a0539236",
+      "248513f0-3acd-45e1-a4cf-51e4ac7dc5bf",
+      "11235e5e-1820-40f6-86e6-9c6aaab63697",
+      "2d9b3922-27bc-4398-a8c6-b21099186959",
+      "761fffa9-c2e6-4728-9566-8e6ce670b11b",
+      "05a504e1-1913-4666-9810-bb1deeb8568b",
+      "95cd8453-0726-4576-b116-d35001ff9862",
+      "833dbffa-5c1c-4b6e-a2fd-99d7f7f59a80"
+    ]
+  },
+  "mapLikes": [
+    "31776669-a28e-4043-8dee-e27f3d30b3f1",
+    "9ad2a9ee-4fa9-4162-af28-2302bb202186",
+    "d9b2d1d0-f56d-4b9c-8065-f46dbd2e6b55",
+    "1e5035ce-dc2e-44f1-a3cd-9a2217206cbb",
+    "58ec908a-ab63-4b45-ad47-aca112c68a68",
+    "b8f68623-3279-4435-8502-16a6bfc0897d",
+    "042f52c1-2db0-43c0-a53a-bc4a0f449526",
+    "283457fe-18d3-48b0-ad74-660350e9d75e",
+    "0900fb0d-18ae-4def-93c7-ed8cfa50b1ba"
+  ]
+}

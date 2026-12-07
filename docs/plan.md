@@ -189,12 +189,11 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [036](specs/036-source-management.md) | Group sources and submit feeds for admin review | 7 | Implemented |
 | [037](specs/037-interest-map.md)                    | Interest map: UMAP of likes and preferences, groups named by topic                              | 7    | Done                             |
 | [038](specs/038-web-source-discovery.md)            | Web-search source discovery (replaces 027 stage b), reusing 036 feed lookup                     | 7    | Implemented                      |
+| [039](specs/039-final-video-tooling.md) | Final video tooling: fixed real demo content, local reset, Playwright capture, TTS narration, ffmpeg assembly | 7 | Draft |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 
-| Spec      | Content                                                                                      | Week |
-| --------- | -------------------------------------------------------------------------------------------- | ---- |
-| next free | Demo recording: prepared demo account on the deployed app, scripted Playwright capture with a deterministic cursor; see [final-video/plan.md](course/final-video/plan.md) | 7    |
+None.
 
 Keyboard shortcuts were considered and dropped; the guest preview cache (spec 008 task 6) awaits a production timing check.
 

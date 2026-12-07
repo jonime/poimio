@@ -20,6 +20,7 @@ coverage/
 next-env.d.ts
 
 # Local files
+demo/
 .DS_Store
 evaluation/early-ranking/.answer-key.json
 evaluation/early-ranking/.centered-answer-key.json

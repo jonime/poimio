@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       subtitle={
         <p className="text-sm text-muted-foreground">
-          Last updated: <time dateTime="2026-12-06">6 December 2026</time>
+          Last updated: <time dateTime="2026-12-07">7 December 2026</time>
         </p>
       }
     >
@@ -34,6 +34,12 @@ export default function PrivacyPage() {
       <section aria-labelledby="information">
         <h2 id="information">Information we process</h2>
         <ul>
+          <li>
+            Trial accounts use an anonymous Supabase Auth account and a browser session instead of
+            Google sign-in. Your feedback and other account data remain private to that account.
+            Signing out or clearing the session can make the trial inaccessible unless you connect
+            Google first.
+          </li>
           <li>
             Account information supplied through Google sign-in, including your email address, name,
             profile image URL where supplied, and account identifiers. Supabase Auth stores
@@ -162,6 +168,11 @@ export default function PrivacyPage() {
 
       <section aria-labelledby="retention">
         <h2 id="retention">Retention and deletion</h2>
+        <p>
+          Trial accounts and their personal data are scheduled for deletion after 30 days from
+          account creation. Connect Google before then to keep the account and its data; a connected
+          account is no longer a trial. Trial data is not merged into an existing Google account.
+        </p>
         <p>
           You can delete your account at any time on the{" "}
           <a href="/preferences/account">Account page</a>. This immediately removes your account and

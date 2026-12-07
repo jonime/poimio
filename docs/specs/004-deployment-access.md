@@ -322,3 +322,12 @@ the hosted Supabase origin. Google sign-in completed through the callback and
 returned to the signed-in feed. The configured Speed Insights script returned
 HTTP 200, and Vercel recorded four browser vitals POSTs with HTTP 200 on the
 production deployment. GitHub alert #4 was dismissed as **Mitigated**.
+
+## Amendment: anonymous trials (7 Dec 2026)
+
+[Spec 040](040-anonymous-trial.md) supersedes the earlier Google-only access
+wording: enable anonymous sign-ins and **Allow manual linking** in hosted
+Supabase Auth. Google remains the only permanent sign-in provider; hosted email
+sign-in stays disabled. Apply the spec 040 migration and enable both hosted
+settings before deploying the trial feature. No hosted settings are changed by
+local verification.

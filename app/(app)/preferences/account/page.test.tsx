@@ -38,8 +38,10 @@ beforeEach(() => {
   rpc.mockResolvedValue({ data: false, error: null });
 });
 
-async function html() {
-  const stream = await renderToReadableStream(AccountPage());
+async function html(error?: string) {
+  const stream = await renderToReadableStream(
+    AccountPage({ searchParams: Promise.resolve(error ? { error } : {}) }),
+  );
   await stream.allReady;
   return new Response(stream).text();
 }
@@ -56,6 +58,28 @@ describe("account page", () => {
     expect(body).toContain("Delete my account");
     expect(body).toContain("https://myaccount.google.com/connections");
     expect(body).not.toContain("You will lose admin access");
+    expect(body).not.toContain("Trial account");
+    expect(body).not.toContain("Connect Google to keep your data");
+  });
+
+  it("shows verified trial status and the fixed deletion date without Google connections", async () => {
+    auth.getClaims.mockResolvedValue({
+      data: { claims: { sub: "user-a", is_anonymous: true } },
+      error: null,
+    });
+    const body = await html();
+    expect(body).toContain("Trial account");
+    expect(body).toContain("2 February 2026");
+    expect(body).toContain("Connect Google to keep your data");
+    expect(body).not.toContain("person@example.test");
+    expect(body).not.toContain("https://myaccount.google.com/connections");
+    expect(body).not.toContain("Deleting Poimio does not revoke");
+  });
+
+  it("shows connection errors on the account page", async () => {
+    expect(await html("link-exists")).toContain("trial data will not be merged");
+    expect(await html("link-failed")).toContain("Google connection could not be completed.");
+    expect(await html("provider-details")).not.toContain("provider-details");
   });
 
   it("shows the admin warning only when is_admin is true", async () => {
@@ -69,11 +93,14 @@ describe("account page", () => {
   it("redirects home when claims are missing or do not match getUser", async () => {
     auth.getClaims.mockResolvedValue({ data: { claims: {} }, error: null });
     const missingErrors: unknown[] = [];
-    const missingStream = await renderToReadableStream(AccountPage(), {
-      onError: (error) => {
-        missingErrors.push(error);
+    const missingStream = await renderToReadableStream(
+      AccountPage({ searchParams: Promise.resolve({}) }),
+      {
+        onError: (error) => {
+          missingErrors.push(error);
+        },
       },
-    });
+    );
     await missingStream.allReady;
     await new Response(missingStream).text();
     expect(missingErrors).toEqual([expect.objectContaining({ message: "REDIRECT" })]);
@@ -91,11 +118,14 @@ describe("account page", () => {
       error: null,
     });
     const mismatchErrors: unknown[] = [];
-    const mismatchStream = await renderToReadableStream(AccountPage(), {
-      onError: (error) => {
-        mismatchErrors.push(error);
+    const mismatchStream = await renderToReadableStream(
+      AccountPage({ searchParams: Promise.resolve({}) }),
+      {
+        onError: (error) => {
+          mismatchErrors.push(error);
+        },
       },
-    });
+    );
     await mismatchStream.allReady;
     await new Response(mismatchStream).text();
     expect(mismatchErrors).toEqual([expect.objectContaining({ message: "REDIRECT" })]);

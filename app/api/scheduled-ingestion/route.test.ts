@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
-const { createIngestDb, claim, release, prune, runIngestion } = vi.hoisted(() => ({
+const { createIngestDb, claim, release, prune, cleanup, runIngestion } = vi.hoisted(() => ({
   createIngestDb: vi.fn(),
   claim: vi.fn(),
   release: vi.fn(),
   prune: vi.fn(),
+  cleanup: vi.fn(),
   runIngestion: vi.fn(),
 }));
 
@@ -43,6 +44,7 @@ describe("scheduled ingestion handler", () => {
       claimScheduledIngestion: claim,
       releaseScheduledIngestion: release,
       pruneUsageLogs: prune,
+      cleanupExpiredTrials: cleanup,
     });
     claim.mockResolvedValue(true);
     runIngestion.mockResolvedValue({ embeddings: { failedBatches: [] } });
@@ -57,6 +59,7 @@ describe("scheduled ingestion handler", () => {
     expect((await POST(scheduledRequest())).status).toBe(200);
     expect(runIngestion).toHaveBeenCalledOnce();
     expect(prune).toHaveBeenCalledOnce();
+    expect(cleanup).toHaveBeenCalledOnce();
     expect(release).toHaveBeenCalledWith(claim.mock.calls[0]?.[0]);
   });
 
@@ -65,6 +68,7 @@ describe("scheduled ingestion handler", () => {
     expect((await POST(scheduledRequest())).status).toBe(200);
     expect(runIngestion).not.toHaveBeenCalled();
     expect(prune).toHaveBeenCalledOnce();
+    expect(cleanup).not.toHaveBeenCalled();
     expect(release).not.toHaveBeenCalled();
   });
 
@@ -87,6 +91,15 @@ describe("scheduled ingestion handler", () => {
     expect((await POST(scheduledRequest())).status).toBe(200);
     expect(log).toHaveBeenCalled();
     expect(runIngestion).toHaveBeenCalledOnce();
+  });
+
+  it("continues ingestion when trial cleanup fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    cleanup.mockRejectedValue(new Error("Cleanup failed"));
+    expect((await POST(scheduledRequest())).status).toBe(200);
+    expect(log).toHaveBeenCalled();
+    expect(runIngestion).toHaveBeenCalledOnce();
+    expect(release).toHaveBeenCalledOnce();
   });
 
   it("rejects requests without schedule metadata and blocks Preview runs", async () => {

@@ -20,6 +20,7 @@ import { GuestPreview } from "../feed/guest-preview";
 import { RefreshFeedButton } from "../feed/refresh-feed-button";
 import { LocalSignInDialog } from "../login/local-sign-in-dialog";
 import { SignInButton } from "../login/sign-in-button";
+import { TrialSignInForm } from "../login/trial-sign-in-form";
 import { AccountDeletedNotice } from "./account-deleted-notice";
 import HomeLoading from "./home-loading";
 import { OnboardingCard } from "./onboarding-card";
@@ -131,8 +132,9 @@ async function HomeContent({
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Poimio, your {productTerm}
           </h1>
-          <div className="w-full max-w-72">
+          <div className="flex w-full max-w-72 flex-col gap-3">
             <SignInButton />
+            <TrialSignInForm />
           </div>
         </div>
         {params.error === "callback" && <CallbackError />}

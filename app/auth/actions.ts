@@ -4,6 +4,28 @@ import { redirect } from "next/navigation";
 import { isLocalPasswordLoginEnabled } from "../../lib/supabase/local-password-login";
 import { createClient } from "../../lib/supabase/server";
 
+export async function signInAnonymously(_previousError: string | null): Promise<string | null> {
+  const failureMessage = "Trial sign-in is unavailable. Please try again.";
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) return failureMessage;
+
+    let verified = false;
+    try {
+      const { data, error: claimsError } = await supabase.auth.getClaims();
+      verified = !claimsError && !!data?.claims?.sub;
+    } finally {
+      if (!verified) await supabase.auth.signOut({ scope: "local" });
+    }
+    if (!verified) return failureMessage;
+  } catch {
+    return failureMessage;
+  }
+
+  redirect("/");
+}
+
 export async function signInWithPassword(
   _previousError: string | null,
   formData: FormData,

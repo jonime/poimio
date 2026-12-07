@@ -17,7 +17,7 @@ Poimio is an AI-powered personal content discovery app. It collects news, articl
 
 ## Tech stack
 
-Next.js (App Router, TypeScript) on Vercel · Tailwind CSS v4 + shadcn/ui · Supabase Postgres + pgvector · Supabase Auth (Google) with Row Level Security · OpenAI `text-embedding-3-small` and `gpt-6-luna` · GitHub Actions for CI and hourly ingestion · Vitest
+Next.js (App Router, TypeScript) on Vercel · Tailwind CSS v4 + shadcn/ui · Supabase Postgres + pgvector · Supabase Auth (Google and anonymous trials) with Row Level Security · OpenAI `text-embedding-3-small` and `gpt-6-luna` · GitHub Actions for CI and hourly ingestion · Vitest
 
 ## Documentation
 
@@ -179,13 +179,13 @@ For integrated browsers that cannot complete Google OAuth, use a local Supabase 
 2. Open local Supabase Studio at `http://localhost:55323`. Under **Authentication > Users**, choose **Add user > Create new user**, enter a development-only email and password, and enable **Auto Confirm User**. Do not reuse a real account's password.
 3. Run `pnpm dev` and open `http://localhost:3001/login`. Enter those credentials under **Local sign-in**. No email delivery or Google OAuth is required; the normal Supabase cookie session and RLS still apply.
 
-The form and its server action are enabled only when `NODE_ENV=development` and the configured Supabase URL uses HTTP/HTTPS with an exact loopback hostname (`localhost`, `127.0.0.1`, or `[::1]`). Production builds and development against hosted Supabase keep Google-only sign-in. There is no signup UI or auth bypass, and no new environment variables are required. Resetting the local database removes this account, so recreate it in Studio after a reset.
+The form and its server action are enabled only when `NODE_ENV=development` and the configured Supabase URL uses HTTP/HTTPS with an exact loopback hostname (`localhost`, `127.0.0.1`, or `[::1]`). Production builds and development against hosted Supabase do not offer password sign-in. There is no password signup UI or auth bypass, and no new environment variables are required. Resetting the local database removes this account, so recreate it in Studio after a reset.
 
 ## Deployment
 
 ### Application access
 
-Any user who signs in with Google can use the feed; no invitation or email provisioning is required. Signed-out visitors see only a cached guest preview of recent public item metadata ([spec 008](docs/specs/008-guest-feed-preview.md)); everything else requires authentication. Shared content is read-only for authenticated users, and feedback remains private to its owner through database RLS. Browsing and feedback do not trigger OpenAI calls; ingestion AI work is shared across users. Per-user usage limits must ship with the first user-triggered AI feature.
+Visitors can sign in with Google or start an anonymous trial; no invitation or email provisioning is required. Trials are tied to the browser session and scheduled for deletion 30 days after creation unless Google is connected first. Signed-out visitors see only a cached guest preview of recent public item metadata ([spec 008](docs/specs/008-guest-feed-preview.md)); everything else requires authentication. Shared content is read-only for authenticated users, and feedback remains private to its owner through database RLS. Browsing and feedback do not trigger OpenAI calls; ingestion AI work is shared across users. Per-user usage limits must ship with the first user-triggered AI feature.
 
 The removal migration drops `allowed_users` and removes its policy and RPC checks. It temporarily retains `is_allowed()` as an authenticated identity check so the previously deployed app continues working when migrations arrive before the new app. The new app does not call it. Remove this compatibility function only in a later migration after the new app is deployed.
 
@@ -193,7 +193,8 @@ The removal migration drops `allowed_users` and removes its policy and RPC check
 
 In the hosted Supabase Dashboard, verify the project before changing settings:
 
-- Enable Google as the only sign-in provider; disable Email, including public email/password sign-up.
+- Enable Google as the only permanent sign-in provider; disable Email, including public email/password sign-up.
+- Enable anonymous sign-ins and **Allow manual linking** so visitors can start a trial and connect Google. The local equivalents are enabled in `supabase/config.toml`.
 - Set the Site URL to the production Vercel URL.
 - Allow the production app callback and `http://localhost:3001/auth/callback` as redirect URLs.
 - For open Google sign-in, publish the Google OAuth app with an External audience to Production in Google Auth Platform. Testing mode still limits sign-in to Google's configured test users, even though the application no longer has an allowlist. Complete any Google verification requirements shown for the configured scopes.

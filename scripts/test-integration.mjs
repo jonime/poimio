@@ -61,6 +61,8 @@ try {
       "run",
       "lib/db.integration.test.ts",
       "lib/rls.integration.test.ts",
+      "lib/anonymous-trial.integration.test.ts",
+      "lib/anonymous-trial-cleanup.integration.test.ts",
       "lib/feedback.integration.test.ts",
       "lib/usage-logs.integration.test.ts",
       "lib/usage-metrics.integration.test.ts",

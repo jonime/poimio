@@ -23,6 +23,7 @@
  */
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { cleanupExpiredTrials } from "./anonymous-trial-cleanup.ts";
 import { SITE_WIDE_DESCRIPTIONS } from "./enrich/page.ts";
 import type { ParsedItem } from "./normalize/parse.ts";
 import { NASA_RELEASES_FEED_URL } from "./thumbnails/publisher.ts";
@@ -368,6 +369,7 @@ interface ScheduledIngestionLease {
   claimScheduledIngestion(leaseId: string): Promise<boolean>;
   releaseScheduledIngestion(leaseId: string): Promise<void>;
   pruneUsageLogs(): Promise<void>;
+  cleanupExpiredTrials(): Promise<void>;
 }
 
 /**
@@ -398,6 +400,10 @@ export function createIngestDb(
     async pruneUsageLogs() {
       const { error } = await client.rpc("prune_usage_logs");
       if (error) throw new Error(`Pruning usage logs failed: ${error.message}`);
+    },
+
+    async cleanupExpiredTrials() {
+      await cleanupExpiredTrials(client);
     },
 
     async claimScheduledIngestion(leaseId) {

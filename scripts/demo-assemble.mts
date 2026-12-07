@@ -31,9 +31,16 @@ const duration = (file: string) =>
   Number.parseFloat(
     run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]),
   );
-const encode = ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30"].concat(
-  ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"],
-);
+const encode = ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30"].concat([
+  "-c:a",
+  "aac",
+  "-b:a",
+  "192k",
+  "-ar",
+  "48000",
+  "-ac",
+  "2",
+]);
 
 await mkdir(partsDir, { recursive: true });
 
@@ -58,7 +65,18 @@ offset += duration(introPart);
 
 for (const scene of narration) {
   const slug = scene.id.replace(/^\d+-/, "");
-  const clipName = ["intro", "getting-started", "learning-interests", "tune-feed", "discover-more", "other-features", "adding-sources", "how-ai-helps", "evaluation", "lesson-and-close"].find((name) => slug.startsWith(name));
+  const clipName = [
+    "intro",
+    "getting-started",
+    "learning-interests",
+    "tune-feed",
+    "discover-more",
+    "other-features",
+    "adding-sources",
+    "how-ai-helps",
+    "evaluation",
+    "lesson-and-close",
+  ].find((name) => slug.startsWith(name));
   if (!clipName) throw new Error(`No clip for narration scene ${scene.id}`);
   const clip = resolve(captureDir, `${clipName}.mp4`);
   const cueTimes: { name: string; at: number }[] = JSON.parse(
@@ -76,8 +94,7 @@ for (const scene of narration) {
   );
 
   const filters = segments.map(
-    (s, i) =>
-      `[0:v]trim=start=${s.start}:end=${s.end},setpts=(PTS-STARTPTS)/${s.speed}[v${i}]`,
+    (s, i) => `[0:v]trim=start=${s.start}:end=${s.end},setpts=(PTS-STARTPTS)/${s.speed}[v${i}]`,
   );
   const videoSeconds = remapTime(segments, clipSeconds);
   const inputs = ["-i", clip];
@@ -107,7 +124,17 @@ for (const scene of narration) {
     `${audioLabels.join("")}amix=inputs=${audioLabels.length}:normalize=0,apad,atrim=duration=${total.toFixed(3)}[a]`,
   );
   const part = resolve(partsDir, `${scene.id}.mp4`);
-  ffmpeg([...inputs, "-filter_complex", filters.join(";"), "-map", "[v]", "-map", "[a]", ...encode, part]);
+  ffmpeg([
+    ...inputs,
+    "-filter_complex",
+    filters.join(";"),
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    ...encode,
+    part,
+  ]);
 
   captions.push(...sceneCaptions);
   chapters.push({ start: offset, title: scene.title });
@@ -120,7 +147,22 @@ for (const scene of narration) {
 const list = resolve(partsDir, "parts.txt");
 await writeFile(list, parts.map((part) => `file '${part}'`).join("\n"));
 const finalVideo = resolve(outDir, "poimio-demo.mp4");
-ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-c", "copy", finalVideo]);
+const joined = resolve(partsDir, "joined.mp4");
+ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-c", "copy", joined]);
+// Loudness target for online video (YouTube plays quieter audio unchanged).
+ffmpeg([
+  "-i",
+  joined,
+  "-c:v",
+  "copy",
+  "-af",
+  "loudnorm=I=-16:TP=-1.5:LRA=11",
+  "-c:a",
+  "aac",
+  "-b:a",
+  "192k",
+  finalVideo,
+]);
 
 await writeFile(
   resolve(outDir, "poimio-demo.srt"),

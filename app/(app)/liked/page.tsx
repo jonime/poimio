@@ -5,7 +5,7 @@ import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { LikedFeedItem } from "@/lib/feed-ui";
 import { createClient } from "@/lib/supabase/server";
-import LikedView from "./liked-view";
+import LikedList from "./liked-list";
 
 export const instant = true;
 
@@ -97,6 +97,6 @@ async function LikedContent() {
       <AlertTitle>Liked items could not be loaded. Please try again.</AlertTitle>
     </Alert>
   ) : (
-    <LikedView items={likedItems} renderedAt={renderedAt} />
+    <LikedList items={likedItems} renderedAt={renderedAt} />
   );
 }

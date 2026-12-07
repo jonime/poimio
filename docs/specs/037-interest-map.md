@@ -1,5 +1,9 @@
 # 037 — Interest map
 
+**Status: Removed on 7 Dec 2026 at the user’s request.** The original implementation and decisions below are retained as history.
+
+- [x] 4. Remove the map UI, calculation, action, tests, evaluation script and unused dependency; keep the liked list and shared demo fixtures, and update the current design and demo materials.
+
 **Status:** Done
 **Milestone:** Final (week 7)  
 **Depends on:** 032 (onboarding topic catalog with embeddings), 021 (`feed_preferences`), 020 (latest 200 eligible likes), 034 (theme tokens)  

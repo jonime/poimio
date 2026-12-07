@@ -27,7 +27,7 @@ export interface DemoManifest {
   selectedAt: string;
   heroes: DemoHero[];
   filler: { count: number; ids: string[] };
-  /** Items the demo user has liked in the discovery and interest map scenes (reset --with-likes). */
+  /** Items the demo user has liked in the discovery scene (reset --with-likes). */
   mapLikes: string[];
 }
 

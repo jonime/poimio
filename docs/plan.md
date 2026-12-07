@@ -187,7 +187,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [034](specs/034-dark-mode.md)                       | Dark mode: system setting plus a Light/Dark/System choice                                       | 6    | Done                             |
 | [035](specs/035-search.md)                          | Search in your own words across languages (embedding only, daily limit)                         | 6–7  | Done                             |
 | [036](specs/036-source-management.md) | Group sources and submit feeds for admin review | 7 | Implemented |
-| [037](specs/037-interest-map.md)                    | Interest map: UMAP of likes and preferences, groups named by topic                              | 7    | Done                             |
+| [037](specs/037-interest-map.md)                    | Interest map (removed 7 Dec 2026)                                                              | 7    | Removed                             |
 | [038](specs/038-web-source-discovery.md)            | Web-search source discovery (replaces 027 stage b), reusing 036 feed lookup                     | 7    | Implemented                      |
 | [039](specs/039-final-video-tooling.md) | Final video tooling: fixed real demo content, local reset, Playwright capture, TTS narration, ffmpeg assembly | 7 | Draft |
 

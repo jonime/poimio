@@ -27,3 +27,15 @@ it("explains where the theme choice is stored", async () => {
   );
   dom.window.close();
 });
+
+it("explains trial privacy, expiration, and connecting Google", async () => {
+  const stream = await renderToReadableStream(PrivacyPage());
+  await stream.allReady;
+  const dom = new JSDOM(await new Response(stream).text());
+  const text = dom.window.document.body.textContent ?? "";
+  expect(text).toContain("Trial accounts use an anonymous Supabase Auth account");
+  expect(text).toContain("scheduled for deletion after 30 days from account creation");
+  expect(text).toContain("Connect Google before then to keep the account and its data");
+  expect(text).toContain("Trial data is not merged into an existing Google account");
+  dom.window.close();
+});

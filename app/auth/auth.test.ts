@@ -8,12 +8,13 @@ import PrivacyPage, { metadata as privacyMetadata } from "../(app)/privacy/page"
 import { GuestPreview } from "../feed/guest-preview";
 import Login from "../login/page";
 import { PasswordSignInForm } from "../login/password-sign-in-form";
-import { signInWithPassword, signOut } from "./actions";
+import { signInAnonymously, signInWithPassword, signOut } from "./actions";
 import { GET } from "./callback/route";
 
 const { auth, createClient, rpc, usePathname, logFeedServed, cookies } = vi.hoisted(() => ({
   auth: {
     getClaims: vi.fn(),
+    signInAnonymously: vi.fn(),
     signInWithPassword: vi.fn(),
     signOut: vi.fn(),
     exchangeCodeForSession: vi.fn(),
@@ -53,6 +54,7 @@ beforeEach(() => {
   auth.getClaims.mockResolvedValue(verifiedClaims);
   auth.signOut.mockResolvedValue({ error: null });
   auth.signInWithPassword.mockResolvedValue({ error: null });
+  auth.signInAnonymously.mockResolvedValue({ error: null });
   rpc.mockImplementation((name: string) =>
     Promise.resolve(name === "is_admin" ? { data: true, error: null } : { data: [], error: null }),
   );
@@ -110,6 +112,7 @@ describe("signed-in page", () => {
     expect(signedIn).toContain("Your feed");
     expect(signedIn).toContain('aria-label="User menu"');
     expect(signedIn).not.toContain("Public preview cards");
+    expect(signedIn).not.toContain("Try it");
     expect(rpc.mock.calls.filter(([name]) => name === "is_admin")).toHaveLength(1);
     expect(GuestPreview).toHaveBeenCalledTimes(2);
   });
@@ -453,10 +456,15 @@ describe("guest home", () => {
     expect(html).toContain('href="/contact"');
   });
 
-  it("offers Google as the only sign-in method outside local development", async () => {
+  it("offers Google sign-in and a private trial outside local development", async () => {
     const html = await renderHome();
     expect(html).toContain("Sign in with Google");
     expect(html.match(/Sign in with Google/g)).toHaveLength(2);
+    expect(html).toContain("Try it");
+    expect(html).toContain(
+      "No account needed. Your trial is private to this browser and deleted after 30 days.",
+    );
+    expect(html.indexOf("Sign in with Google")).toBeLessThan(html.indexOf("Try it"));
     expect(html).not.toContain("Local sign-in");
     expect(html).toContain('aria-label="Theme"');
     expect(html).not.toContain('type="password"');
@@ -643,6 +651,37 @@ describe("local password sign-in action", () => {
   });
 });
 
+describe("anonymous sign-in action", () => {
+  it("verifies claims before redirecting", async () => {
+    await expect(signInAnonymously(null)).rejects.toThrow("REDIRECT:/");
+    expect(auth.signInAnonymously).toHaveBeenCalledExactlyOnceWith();
+    expect(auth.getClaims).toHaveBeenCalledExactlyOnceWith();
+    expect(auth.signInAnonymously).toHaveBeenCalledBefore(auth.getClaims);
+  });
+
+  it("returns a generic error when sign-in fails", async () => {
+    auth.signInAnonymously.mockResolvedValueOnce({ error: new Error("Private details") });
+    expect(await signInAnonymously(null)).toBe("Trial sign-in is unavailable. Please try again.");
+    expect(auth.getClaims).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { data: null, error: null },
+    { data: { claims: {} }, error: null },
+    { ...verifiedClaims, error: new Error("Invalid signature") },
+  ])("clears an unverified session", async (result) => {
+    auth.getClaims.mockResolvedValueOnce(result);
+    expect(await signInAnonymously(null)).toBe("Trial sign-in is unavailable. Please try again.");
+    expect(auth.signOut).toHaveBeenCalledExactlyOnceWith({ scope: "local" });
+  });
+
+  it("clears the session if claims verification throws", async () => {
+    auth.getClaims.mockRejectedValueOnce(new Error("Private details"));
+    expect(await signInAnonymously(null)).toBe("Trial sign-in is unavailable. Please try again.");
+    expect(auth.signOut).toHaveBeenCalledExactlyOnceWith({ scope: "local" });
+  });
+});
+
 describe("sign-out action", () => {
   it("verifies identity, signs out the current session, then redirects home", async () => {
     await expect(signOut()).rejects.toThrow("REDIRECT:/");
@@ -668,6 +707,40 @@ describe("sign-out action", () => {
 });
 
 describe("OAuth callback", () => {
+  it("maps an existing identity from the OAuth redirect to link-exists", async () => {
+    const response = await GET(
+      new Request(
+        "http://localhost:3001/auth/callback?error=server_error&error_code=identity_already_exists&error_description=private",
+      ),
+    );
+    expect(response.headers.get("location")).toBe(
+      "http://localhost:3001/preferences/account?error=link-exists",
+    );
+    expect(createClient).not.toHaveBeenCalled();
+  });
+
+  it("maps an existing identity during code exchange to link-exists", async () => {
+    auth.exchangeCodeForSession.mockResolvedValueOnce({
+      error: { code: "identity_already_exists" },
+    });
+    const response = await GET(new Request("http://localhost:3001/auth/callback?code=code"));
+    expect(response.headers.get("location")).toBe(
+      "http://localhost:3001/preferences/account?error=link-exists",
+    );
+  });
+
+  it("returns other connection failures to the account page for a verified trial", async () => {
+    auth.getClaims.mockResolvedValue({
+      data: { claims: { sub: "user-a", is_anonymous: true } },
+      error: null,
+    });
+    const response = await GET(
+      new Request("http://localhost:3001/auth/callback?error=access_denied"),
+    );
+    expect(response.headers.get("location")).toBe(
+      "http://localhost:3001/preferences/account?error=link-failed",
+    );
+  });
   it("exchanges the code and independently verifies claims before returning home", async () => {
     const response = await GET(new Request("http://localhost:3001/auth/callback?code=valid-code"));
     expect(auth.exchangeCodeForSession).toHaveBeenCalledExactlyOnceWith("valid-code");
@@ -682,7 +755,7 @@ describe("OAuth callback", () => {
     async (query) => {
       const response = await GET(new Request(`http://localhost:3001/auth/callback${query}`));
       expect(response.headers.get("location")).toBe("http://localhost:3001/?error=callback");
-      expect(createClient).not.toHaveBeenCalled();
+      expect(auth.getClaims).toHaveBeenCalledExactlyOnceWith();
     },
   );
 
@@ -692,7 +765,7 @@ describe("OAuth callback", () => {
     });
     const response = await GET(new Request("http://localhost:3001/auth/callback?code=expired"));
     expect(response.headers.get("location")).toBe("http://localhost:3001/?error=callback");
-    expect(auth.getClaims).not.toHaveBeenCalled();
+    expect(auth.getClaims).toHaveBeenCalledExactlyOnceWith();
   });
 
   it.each([

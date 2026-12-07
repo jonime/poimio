@@ -1,6 +1,6 @@
 # 040 — Anonymous trial
 
-**Status:** Approved  
+**Status:** Done<br>
 **Milestone:** Final  
 **Depends on:** 002, 004, 030  
 **Estimate:** 6 h
@@ -26,7 +26,7 @@ Google, or the account is deleted automatically.
   explanation underneath.
 - Anonymous users use the app like any signed-in user, including search and feed
   tuning with the existing per-user limits.
-- Account page and user menu: show that the account is a trial and offer
+- Account page: show that the account is a trial and offer
   **Connect Google to keep your data**.
 - Scheduled deletion of anonymous users 30 days after creation.
 - Privacy policy, README, and hosted Auth setup updated.
@@ -52,14 +52,17 @@ Google, or the account is deleted automatically.
   Requires manual identity linking (`enable_manual_linking = true` locally, and
   **Allow manual linking** on the hosted project). If the Google account already
   belongs to another Poimio user, linking fails; the callback redirects to
-  `/?error=link-exists` and the page explains that the user should sign out and
+  `/preferences/account?error=link-exists` and the account page explains that the user should sign out and
   sign in with Google (trial data is not merged).
 - **Cleanup:** the hourly scheduled route also removes anonymous users created
   more than 30 days ago, in a bounded batch, using the service role. Per-user
   data is removed by the existing `on delete cascade`. A cleanup failure is
   logged and does not stop ingestion, like usage-log pruning. Prefer a
   service-role-only SQL function; fall back to the Auth admin API if the
-  service role cannot delete from `auth.users`.
+  service role cannot delete from `auth.users`. The fallback selects a bounded
+  batch with a service-role-only invoker function and rechecks each user via
+  the Auth admin API before deletion. This does not make the check and deletion
+  atomic: an upgrade between them could still be deleted.
 - **Copy:** button **Try it**; text below: "No account needed. Your trial is
   private to this browser and deleted after 30 days." The account page replaces
   the email with **Trial account** and states the deletion date. The Google
@@ -76,7 +79,7 @@ Google, or the account is deleted automatically.
    (integration test), and anonymous users can use feed, feedback, search, and
    tuning RPCs within existing limits.
 4. Trial accounts show **Trial account**, the deletion date, and **Connect Google
-   to keep your data** in the account page and user menu; Google accounts do not.
+   to keep your data** on the account page; Google accounts do not.
 5. Linking Google keeps the user ID and data, and the account is no longer
    anonymous. An already-used Google account shows the `link-exists` message.
 6. Cleanup deletes only anonymous users older than 30 days, including their
@@ -88,15 +91,15 @@ Google, or the account is deleted automatically.
 
 ## Tasks
 
-- [ ] 1. Enable anonymous sign-ins and manual linking in `supabase/config.toml`;
+- [x] 1. Enable anonymous sign-ins and manual linking in `supabase/config.toml`;
       add the **Try it** button and server action with unit tests (criteria 1, 2).
-- [ ] 2. Integration tests for anonymous users: isolation and RPC access
+- [x] 2. Integration tests for anonymous users: isolation and RPC access
       (criterion 3).
-- [ ] 3. Trial state in the account page and user menu, Google linking, and the
+- [x] 3. Trial state in the account page, Google linking, and the
       `link-exists` callback error (criteria 4, 5).
-- [ ] 4. Scheduled cleanup of old anonymous users with integration tests
+- [x] 4. Scheduled cleanup of old anonymous users with integration tests
       (criterion 6).
-- [ ] 5. Privacy policy, README, and spec 004 hosted Auth note (criterion 7).
+- [x] 5. Privacy policy, README, and spec 004 hosted Auth note (criterion 7).
 
 ## Decisions
 
@@ -105,6 +108,12 @@ Google, or the account is deleted automatically.
 - Trials are deleted 30 days after creation, not after 30 days of inactivity;
   Supabase does not record activity on token refresh, and a fixed date is easy to
   explain.
+- Trial details and Google linking appear on the account page only, not in the
+  user menu (7 Dec 2026).
+- Connection errors are shown on the account page, not the feed (7 Dec 2026).
+- The user accepts the small upgrade/deletion race in the Auth admin API
+  fallback (7 Dec 2026).
+- The user verified Google linking and retention of trial data (7 Dec 2026).
 
 ## Open questions
 

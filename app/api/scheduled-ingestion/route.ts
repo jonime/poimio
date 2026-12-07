@@ -20,6 +20,11 @@ const handleIngestion = handleSchedule(async ({ executionId }) => {
   }
 
   try {
+    try {
+      await db.cleanupExpiredTrials();
+    } catch (error) {
+      console.error("Cleaning up trial accounts failed", error);
+    }
     const result = await runIngestion(db, apiKey);
     console.info(formatIngestionSummary(result));
     if (result.embeddings.failedBatches.length > 0) {

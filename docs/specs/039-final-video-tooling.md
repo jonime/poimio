@@ -51,7 +51,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 4. Each scripted scene in the script (onboarding, like and recommendation, Not interested/Seen, tuning, search, More like this, same-story group, add source, web-search candidates, interest map) produces the outcome its narration states, verified by an assertion.
 5. Capture produces the same scene clips from a clean reset at a fixed viewport; cursor paths are deterministic.
 6. Narration clips regenerate only when their text changes; durations are recorded.
-7. One command assembles the final video from clips and narration; the output is under 10 minutes and was inspected for legibility and timing.
+7. One command assembles the final video from clips and narration; the output is under 10 minutes and was inspected for legibility and timing. It also writes an SRT caption file and a plain-text transcript, generated from the narration script (not speech recognition), in the ignored `demo/out/`.
 8. The video shows no credentials, personal data, admin screens other than the Sources add-source dialog and Source discovery, or evaluation claims beyond design §4.5.
 9. `pnpm lint`, `pnpm typecheck`, and `pnpm test` pass.
 
@@ -64,7 +64,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 - [x] 5. Narration generation with cache and measured durations (`pnpm demo:narrate`; clips in ignored `demo/narration/`, voice `marin`).
 - [ ] 6. Playwright capture with fixed viewport and deterministic cursor (after approval to add the dependency).
 - [ ] 7. Browser graphics and evaluation chart.
-- [ ] 8. ffmpeg assembly, full-output inspection, and the final content check.
+- [ ] 8. ffmpeg assembly, full-output inspection, and the final content check. The assembly also writes an SRT caption file and a plain-text transcript from the narration text and final timeline, for the YouTube upload.
 
 ## Decisions
 

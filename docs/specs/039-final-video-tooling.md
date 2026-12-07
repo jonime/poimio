@@ -61,7 +61,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 - [x] 2. Selection manifest with full IDs and provenance; export of selected and filler items.
 - [x] 3. Isolated demo Supabase stack, importer and reset command (stack-only guard, date offset, demo account). Fixed feedback is seeded by the scene steps in task 4.
 - [x] 4. Rehearsal checks (`pnpm demo:rehearse`, 13 scenes, all pass) that each scripted scene produces the narrated result. Includes the 6 Dec additions: demo admin role, search query, add-source feed, prepared web-search candidates and interest map likes restored by reset, and their manifest roles.
-- [ ] 5. Narration generation with cache and measured durations.
+- [x] 5. Narration generation with cache and measured durations (`pnpm demo:narrate`; clips in ignored `demo/narration/`, voice `marin`).
 - [ ] 6. Playwright capture with fixed viewport and deterministic cursor (after approval to add the dependency).
 - [ ] 7. Browser graphics and evaluation chart.
 - [ ] 8. ffmpeg assembly, full-output inspection, and the final content check.

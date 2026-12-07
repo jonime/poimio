@@ -28,6 +28,7 @@
     "demo:save-preferences": "node --env-file=.env.demo.local scripts/demo-save-preferences.mts",
     "demo:rehearse": "node --env-file=.env.demo.local scripts/demo-rehearse.mts",
     "demo:narrate": "node --env-file=.env.demo.local scripts/demo-narrate.mts",
+    "demo:graphics": "node scripts/demo-graphics.mts",
     "demo:preview": "node scripts/demo-preview.mts",
     "demo:capture": "FFMPEG_BIN=ffmpeg node --env-file=.env.demo.local scripts/demo-capture.mts",
     "demo:dev": "node scripts/demo-dev.mts",

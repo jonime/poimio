@@ -65,7 +65,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 - [x] 4. Rehearsal checks (`pnpm demo:rehearse`, 13 scenes, all pass) that each scripted scene produces the narrated result. Includes the 6 Dec additions: demo admin role, search query, add-source feed, prepared web-search candidates and interest map likes restored by reset, and their manifest roles.
 - [x] 5. Narration generation with cache and measured durations (`pnpm demo:narrate`; clips in ignored `demo/narration/`, voice `marin`).
 - [x] 6. Playwright capture with fixed viewport and cursor (`pnpm demo:capture`, native recording at 1280×720 upscaled to 1080p), narration split into per-action cues (`say()` records cue times in `demo/capture/<scene>.cues.json`), and `pnpm demo:preview` for narrated review clips. The interest map is dropped from the video.
-- [ ] 7. Browser graphics and evaluation chart.
+- [x] 7. Browser graphics and evaluation chart (`pnpm demo:graphics`; HTML in `docs/course/final-video/graphics/`, driven by the same narration cues). The chart uses only the held-out test results in design §4.5.
 - [ ] 8. ffmpeg assembly, full-output inspection, and the final content check. The assembly also writes an SRT caption file and a plain-text transcript from the narration text and final timeline, for the YouTube upload.
 
 ## Decisions

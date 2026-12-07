@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="graphics.css" />
+<style>
+  /* Held-out test results, docs/design.md section 4.5. */
+  .chart {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .chart h2 {
+    font-size: 28px;
+    margin: 0 0 22px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 190px 1fr 80px;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    font-size: 22px;
+  }
+  .track {
+    height: 30px;
+    background: #f1f1f1;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .bar {
+    height: 100%;
+    width: 0;
+    border-radius: 8px;
+    transition: width 1.6s ease;
+  }
+  .prod {
+    background: #0f766e;
+  }
+  .other {
+    background: #a3a3a3;
+  }
+  .value {
+    font-variant-numeric: tabular-nums;
+    color: #404040;
+  }
+  .note {
+    margin-top: 36px;
+    font-size: 22px;
+    color: #525252;
+    border-left: 4px solid #0f766e;
+    padding-left: 18px;
+  }
+  body[data-step="1"] .s1,
+  body[data-step="2"] .s1,
+  body[data-step="3"] .s1,
+  body[data-step="2"] .s2,
+  body[data-step="3"] .s2,
+  body[data-step="3"] .s3 {
+    opacity: 1;
+    transform: none;
+  }
+  body[data-step="2"] .bar,
+  body[data-step="3"] .bar {
+    width: var(--v);
+  }
+  .s2 {
+    transition-delay: 0.2s;
+  }
+</style>
+<body>
+  <h1 class="reveal s1">Comparing recommendation approaches</h1>
+  <p class="sub reveal s1">Held-out test window, scored with AI-generated relevance labels</p>
+  <div class="chart reveal s2">
+    <div class="card">
+      <h2>Relevance</h2>
+      <div class="row"><span>Poimio</span><div class="track"><div class="bar prod" style="--v: 83%"></div></div><span class="value">0.830</span></div>
+      <div class="row"><span>Average vector</span><div class="track"><div class="bar other" style="--v: 84.9%"></div></div><span class="value">0.849</span></div>
+    </div>
+    <div class="card">
+      <h2>Interest coverage</h2>
+      <div class="row"><span>Poimio</span><div class="track"><div class="bar prod" style="--v: 58.3%"></div></div><span class="value">0.583</span></div>
+      <div class="row"><span>Average vector</span><div class="track"><div class="bar other" style="--v: 43.8%"></div></div><span class="value">0.438</span></div>
+    </div>
+  </div>
+  <p class="note reveal s3">The labels are an AI proxy for relevance: the comparison is useful, but it is not real-user satisfaction.</p>
+</body>

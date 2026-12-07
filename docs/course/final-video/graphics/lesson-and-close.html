@@ -1,0 +1,139 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="graphics.css" />
+<style>
+  body {
+    align-items: center;
+    text-align: center;
+  }
+  .stage {
+    position: relative;
+    width: 1040px;
+    height: 380px;
+  }
+  .layout {
+    position: absolute;
+    inset: 0;
+    transition: opacity 1s ease;
+  }
+  .layout .caption {
+    font-size: 26px;
+    color: #525252;
+    margin-bottom: 22px;
+  }
+  .chip {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    padding: 12px 24px;
+    margin: 6px;
+    font-size: 26px;
+  }
+  .fi {
+    border-color: #0f766e;
+  }
+  .by-language {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-content: start;
+  }
+  .by-language h3,
+  .by-topic h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #737373;
+    font-weight: 500;
+  }
+  .by-topic {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    align-content: start;
+    opacity: 0;
+  }
+  .by-topic .group {
+    background: #f0fdfa;
+    border-radius: 20px;
+    padding: 18px 8px;
+  }
+  .by-language {
+    opacity: 1;
+  }
+  .caption-row {
+    grid-column: 1 / -1;
+  }
+  body[data-step="1"] .by-topic {
+    opacity: 1;
+    transition-delay: 6s;
+  }
+  body[data-step="1"] .by-language,
+  body[data-step="2"] .by-language,
+  body[data-step="3"] .by-language {
+    opacity: 0;
+    transition-delay: 5.5s;
+  }
+  body[data-step="2"] .by-topic,
+  body[data-step="3"] .by-topic {
+    opacity: 1;
+  }
+  .next {
+    font-size: 34px;
+    margin-top: 10px;
+  }
+  body[data-step="2"] .s2,
+  body[data-step="3"] .s2 {
+    opacity: 1;
+    transform: none;
+  }
+  .close {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .close img {
+    width: 220px;
+  }
+  .close .url {
+    font-size: 72px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  body[data-step="3"] .close {
+    opacity: 1;
+  }
+</style>
+<body>
+  <h1>One lesson: group by topic, not by language</h1>
+  <div class="stage">
+    <div class="layout by-language">
+      <div class="caption caption-row">Before: content grouped by language</div>
+      <div>
+        <h3>Finnish</h3>
+        <span class="chip fi">sähköautot</span><span class="chip fi">avaruus</span><span class="chip fi">tekoäly</span>
+      </div>
+      <div>
+        <h3>English</h3>
+        <span class="chip">electric cars</span><span class="chip">space</span><span class="chip">AI</span>
+      </div>
+    </div>
+    <div class="layout by-topic">
+      <div class="caption caption-row">After: matched by topic across languages</div>
+      <div class="group"><h3>Cars</h3><span class="chip fi">sähköautot</span><span class="chip">electric cars</span></div>
+      <div class="group"><h3>Space</h3><span class="chip fi">avaruus</span><span class="chip">space</span></div>
+      <div class="group"><h3>AI</h3><span class="chip fi">tekoäly</span><span class="chip">AI</span></div>
+    </div>
+  </div>
+  <div class="next reveal s2">Next: test with real users</div>
+  <div class="close">
+    <img src="../../../../demo/assets/logo.png" alt="" />
+    <div class="url">poimio.cc</div>
+  </div>
+</body>

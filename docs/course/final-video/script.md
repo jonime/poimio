@@ -76,10 +76,14 @@ On screen: a simple feeds → meaning → personalized feed graphic.
 
 On screen: a simple chart showing the production approach and one comparison, with the relevance and interest-coverage trade-off labeled. Use the held-out results in design §4.5.
 
-> I compared several recommendation approaches on a separate held-out dataset. The approach used in Poimio balanced relevance with coverage of different interests. Another approach scored a little higher for relevance, but covered fewer interests. An AI model provided the relevance labels, so these results help compare approaches; they don't tell us how satisfied real users would be.
+> [setup] I compared several recommendation approaches on a separate held-out dataset.
+> [tradeoff] The approach used in Poimio balanced relevance with coverage of different interests. Another approach scored a little higher for relevance, but covered fewer interests.
+> [caveat] An AI model provided the relevance labels, so these results help compare approaches; they don't tell us how satisfied real users would be.
 
 ## 7:00–7:30 — Lesson and close
 
 On screen: a simple Finnish/English topic visual, then the app URL.
 
-> One lesson was that the system could sometimes group content by language instead of topic. I adjusted how it compares content to improve cross-language matching. Testing with real users is an important next step. Poimio is available at poimio dot C C.
+> [lesson] One lesson was that the system could sometimes group content by language instead of topic. I adjusted how it compares content to improve cross-language matching.
+> [next] Testing with real users is an important next step.
+> [url] Poimio is available at poimio dot C C.

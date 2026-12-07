@@ -1,0 +1,104 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="graphics.css" />
+<style>
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    align-items: stretch;
+  }
+  .flow .card h2 {
+    font-size: 28px;
+    margin: 0 0 10px;
+  }
+  .flow .card p {
+    font-size: 21px;
+    color: #525252;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .arrow {
+    align-self: center;
+    text-align: center;
+    font-size: 40px;
+    color: #0f766e;
+  }
+  .dots {
+    margin-top: 14px;
+  }
+  .llm {
+    margin-top: 44px;
+  }
+  .llm .label {
+    font-size: 22px;
+    color: #525252;
+    margin-bottom: 14px;
+  }
+  .pills {
+    display: flex;
+    gap: 16px;
+  }
+  .pill {
+    background: #ccfbf1;
+    color: #115e59;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  body[data-step="1"] .s1-a,
+  body[data-step="2"] .s1-a,
+  body[data-step="2"] .s1-b,
+  body[data-step="2"] .s1-c,
+  body[data-step="1"] .s1-b,
+  body[data-step="1"] .s1-c {
+    opacity: 1;
+    transform: none;
+  }
+  .s1-a {
+    transition-delay: 0.3s;
+  }
+  .s1-b {
+    transition-delay: 3s;
+  }
+  .s1-c {
+    transition-delay: 7s;
+  }
+  body[data-step="2"] .s2 {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.3s;
+  }
+</style>
+<body>
+  <h1>How AI helps</h1>
+  <p class="sub">From many sources to a feed that fits you</p>
+  <div class="flow">
+    <div class="card reveal s1-a">
+      <h2>Feeds</h2>
+      <p>Finnish and English articles and videos</p>
+    </div>
+    <div class="arrow reveal s1-b">→</div>
+    <div class="card reveal s1-b">
+      <h2>Meaning</h2>
+      <p>Embeddings place each item by what it is about, in any language</p>
+      <svg class="dots" width="260" height="60" viewBox="0 0 260 60">
+        <g fill="#0f766e"><circle cx="20" cy="20" r="7" /><circle cx="42" cy="34" r="7" /><circle cx="30" cy="46" r="7" /></g>
+        <g fill="#a3a3a3"><circle cx="150" cy="14" r="7" /><circle cx="172" cy="28" r="7" /><circle cx="196" cy="18" r="7" /><circle cx="240" cy="44" r="7" /></g>
+      </svg>
+    </div>
+    <div class="arrow reveal s1-c">→</div>
+    <div class="card reveal s1-c">
+      <h2>Your feed</h2>
+      <p>New items are compared with what you liked</p>
+    </div>
+  </div>
+  <div class="llm reveal s2">
+    <div class="label">A language model also helps with</div>
+    <div class="pills">
+      <span class="pill">Written preferences</span>
+      <span class="pill">Missing descriptions</span>
+      <span class="pill">Finding new sources</span>
+    </div>
+  </div>
+</body>

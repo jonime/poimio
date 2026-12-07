@@ -5,15 +5,23 @@ export const NARRATION_VOICE = "marin";
 export const NARRATION_INSTRUCTIONS =
   "Speak as a calm, clear presenter giving a software demo in English. Natural pace, friendly and not salesy. Pronounce Finnish words such as sähköautot naturally.";
 
-export type NarrationScene = { id: string; title: string; text: string };
+export type NarrationCue = { name: string; text: string };
+export type NarrationScene = { id: string; title: string; text: string; cues: NarrationCue[] };
 
-// Scenes are the "## <time> — <title>" sections of script.md; the narration is the "> " quote lines.
+// Scenes are the "## <time> — <title>" sections of script.md. Each "> " quote line is one cue that
+// the capture script triggers at a specific action; "> [name] text" names the cue (default cue<N>).
 export function parseNarrationScript(markdown: string): NarrationScene[] {
   const scenes: NarrationScene[] = [];
   let current: { title: string; lines: string[] } | null = null;
   const finish = () => {
     if (!current) return;
-    const text = current.lines.join(" ").trim();
+    const cues = current.lines.map((line, index): NarrationCue => {
+      const named = /^\[([a-z0-9-]+)\]\s*(.*)$/u.exec(line);
+      return named?.[1]
+        ? { name: named[1], text: named[2] ?? "" }
+        : { name: `cue${index + 1}`, text: line };
+    });
+    const text = cues.map((cue) => cue.text).join(" ");
     if (text) {
       const slug = current.title
         .toLowerCase()
@@ -23,6 +31,7 @@ export function parseNarrationScript(markdown: string): NarrationScene[] {
         id: `${String(scenes.length + 1).padStart(2, "0")}-${slug}`,
         title: current.title,
         text,
+        cues,
       });
     }
   };

@@ -49,24 +49,29 @@ function durationSeconds(file: string): number {
   return Number(Number.parseFloat(output).toFixed(2));
 }
 
-const clips: { id: string; title: string; file: string; hash: string; seconds: number }[] = [];
+type Clip = { name: string; text: string; file: string; hash: string; seconds: number };
+const manifest: { id: string; title: string; cues: Clip[] }[] = [];
 for (const scene of scenes) {
-  const hash = narrationHash(scene.text);
-  const file = `${scene.id}-${hash}.mp3`;
-  const path = resolve(outDir, file);
-  if (existsSync(path)) {
-    console.log(`cached     ${file}`);
-  } else {
-    await writeFile(path, await synthesize(scene.text));
-    console.log(`generated  ${file}`);
+  const cues: Clip[] = [];
+  for (const cue of scene.cues) {
+    const hash = narrationHash(cue.text);
+    const file = `${scene.id}-${cue.name}-${hash}.mp3`;
+    const path = resolve(outDir, file);
+    if (existsSync(path)) {
+      console.log(`cached     ${file}`);
+    } else {
+      await writeFile(path, await synthesize(cue.text));
+      console.log(`generated  ${file}`);
+    }
+    cues.push({ ...cue, file, hash, seconds: durationSeconds(path) });
   }
-  clips.push({ id: scene.id, title: scene.title, file, hash, seconds: durationSeconds(path) });
+  manifest.push({ id: scene.id, title: scene.title, cues });
 }
 
-const keep = new Set(clips.map((clip) => clip.file));
+const keep = new Set(manifest.flatMap((scene) => scene.cues.map((cue) => cue.file)));
 for (const name of await readdir(outDir)) {
   if (name.endsWith(".mp3") && !keep.has(name)) await rm(resolve(outDir, name));
 }
-await writeFile(resolve(outDir, "narration.json"), `${JSON.stringify(clips, null, 2)}\n`);
-const total = clips.reduce((sum, clip) => sum + clip.seconds, 0);
-console.log(`${clips.length} clips, ${total.toFixed(1)} s of narration`);
+await writeFile(resolve(outDir, "narration.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+const total = manifest.flatMap((scene) => scene.cues).reduce((sum, cue) => sum + cue.seconds, 0);
+console.log(`${keep.size} clips, ${total.toFixed(1)} s of narration`);

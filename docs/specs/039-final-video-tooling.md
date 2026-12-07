@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Milestone:** Final  
-**Update (7 Dec 2026):** The interest map was removed; its earlier rehearsal notes below are historical. The AI segment now shows liked items.
+**Update (7 Dec 2026):** The interest map was removed; its earlier rehearsal notes below are historical. The AI segment is a graphic only (no interest map or liked-items shot).
 
 **Depends on:** 006 (snapshot workflow, reused as a pattern), 032, 033, 021, 025, 035 (search), 036 (source management), 038 (web source discovery)
 **Estimate:** 16 h
@@ -64,7 +64,7 @@ Produce the final video from scripts: a fixed set of real content imported into 
 - [x] 3. Isolated demo Supabase stack, importer and reset command (stack-only guard, date offset, demo account). Fixed feedback is seeded by the scene steps in task 4.
 - [x] 4. Rehearsal checks (`pnpm demo:rehearse`, 13 scenes, all pass) that each scripted scene produces the narrated result. Includes the 6 Dec additions: demo admin role, search query, add-source feed, prepared web-search candidates and interest map likes restored by reset, and their manifest roles.
 - [x] 5. Narration generation with cache and measured durations (`pnpm demo:narrate`; clips in ignored `demo/narration/`, voice `marin`).
-- [ ] 6. Playwright capture with fixed viewport and deterministic cursor (after approval to add the dependency).
+- [x] 6. Playwright capture with fixed viewport and cursor (`pnpm demo:capture`, native recording at 1280×720 upscaled to 1080p), narration split into per-action cues (`say()` records cue times in `demo/capture/<scene>.cues.json`), and `pnpm demo:preview` for narrated review clips. The interest map is dropped from the video.
 - [ ] 7. Browser graphics and evaluation chart.
 - [ ] 8. ffmpeg assembly, full-output inspection, and the final content check. The assembly also writes an SRT caption file and a plain-text transcript from the narration text and final timeline, for the YouTube upload.
 

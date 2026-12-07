@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHuman, type Human } from "@humanjs/playwright";
@@ -31,13 +31,18 @@ const timeout = { timeout: 30_000 };
 const see = (locator: Locator) => locator.waitFor({ state: "visible", ...timeout });
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
+// Marks the moment a narration cue starts and resolves when its speech has ended, so a scene can
+// either wait for it or keep acting while it plays.
+type Say = (cue: string) => Promise<void>;
+type Narration = { id: string; cues: { name: string; seconds: number }[] }[];
+
 type StorageState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type Scene = {
   slug: string;
   likes?: boolean; // reset --with-likes (discovery scene)
   onboarded?: boolean; // finish topic onboarding before recording
   google?: boolean; // start signed out and fake the Google sign-in
-  run: (scene: { page: Page; human: Human }) => Promise<void>;
+  run: (scene: { page: Page; human: Human; say: Say }) => Promise<void>;
 };
 
 const card = (page: Page, itemId: string) => page.locator(`article[data-feed-item-id="${itemId}"]`);
@@ -71,154 +76,168 @@ async function refreshFeed(page: Page, human: Human) {
 const scenes: Scene[] = [
   {
     slug: "intro",
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/`);
       await see(page.locator("article, li").first());
+      const feed = say("feed");
       await pause(3000);
       await human.scroll({ by: 500 });
-      await pause(2500);
+      await feed;
+      await say("demo-account");
     },
   },
   {
     slug: "getting-started",
     google: true,
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/`);
-      await pause(3500);
+      const signIn = say("sign-in");
+      await pause(2500);
       await tap(human, page.getByRole("button", { name: /Sign in with Google/ }).first());
+      await see(page.getByRole("button", { name: "Show my feed" }));
+      await pause(1500);
       for (const topic of ["AI and software", "World news"]) {
         await tap(human, page.locator('[data-slot="toggle-group-item"]', { hasText: topic }));
+        await pause(1500);
       }
+      await signIn;
       await tap(human, page.getByRole("button", { name: "Show my feed" }));
       await see(page.getByText(/Recent from/).first());
-      await pause(2500);
+      await say("feed");
       const described = card(page, id("ai-description", 0));
       await scrollTo(page, human, described);
-      await pause(4000);
+      await say("ai-summary");
+      await say("source-link");
     },
   },
   {
     slug: "learning-interests",
     onboarded: true,
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/`);
       const liked = card(page, id("liked-story"));
       await scrollTo(page, human, liked);
-      await pause(2000);
-      await tap(human, liked.getByRole("button", { name: "Like", exact: true }));
+      const like = say("like");
       await pause(1500);
+      await tap(human, liked.getByRole("button", { name: "Like", exact: true }));
+      await like;
       await refreshFeed(page, human);
       const match = card(page, id("cross-language-match", 1));
       await scrollTo(page, human, match);
       await see(match.getByText(/Similar to .*which you liked/));
-      await pause(4500);
+      await say("recommendation");
       const skipped = card(page, id("not-interested"));
       await scrollTo(page, human, skipped);
-      await pause(1500);
+      const notInterested = say("not-interested");
+      await pause(1000);
       await tap(human, skipped.getByRole("button", { name: "Not interested", exact: true }));
-      await pause(2000);
+      await notInterested;
       const seen = card(page, id("seen-video"));
       await scrollTo(page, human, seen);
+      const seenCue = say("seen");
       await pause(1500);
       await tap(human, seen.getByRole("button", { name: "Seen", exact: true }));
-      await pause(2500);
+      await seenCue;
     },
   },
   {
     slug: "tune-feed",
     onboarded: true,
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/preferences/tune`);
-      await pause(1500);
+      await pause(1000);
+      const request = say("request");
       await write(
         human,
         page.locator("#preference-request"),
         "More electric cars, less motorsport",
       );
-      await pause(1000);
       await tap(human, page.getByRole("button", { name: "Tune feed" }));
       await see(page.getByText("Electric cars").first());
       await see(page.getByText("Motorsport").first());
-      await pause(5000);
+      await request;
+      await say("review");
       await human.goto(`${base}/`);
       await refreshFeed(page, human);
       const matched = page.getByText("Matches your preference: Electric cars");
       await scrollTo(page, human, matched);
-      await pause(4000);
+      await say("feed");
     },
   },
   {
     slug: "discover-more",
     onboarded: true,
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/search`);
       await pause(1000);
+      const search = say("search");
       await write(human, page.getByPlaceholder(/sähköautot/), "sähköautot");
       await tap(human, page.locator("form").getByRole("button", { name: "Search", exact: true }));
       await see(page.locator("ul li a[target=_blank]").first());
+      await search;
+      const results = say("results");
       await pause(1500);
       await human.scroll({ by: 400 });
-      await pause(4000);
+      await results;
       await human.goto(`${base}/`);
       const group = page.locator("article[data-feed-item-id]", { hasText: "Also covered by:" });
       await scrollTo(page, human, group);
-      await pause(2000);
+      await say("same-story");
+      const moreLikeThis = say("more-like-this");
       await tap(human, group.first().getByRole("button", { name: /^More actions for/ }));
       await tap(human, page.getByRole("menuitem", { name: "More like this" }));
       await see(page.locator('[aria-label^="More like "]').first());
-      await pause(5000);
+      await moreLikeThis;
     },
   },
   {
     slug: "other-features",
     onboarded: true,
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/preferences/sources`);
       await see(page.getByText("Yle").first());
-      await pause(3000);
-      await human.scroll({ by: 500 });
+      const sources = say("sources");
       await pause(2500);
+      await human.scroll({ by: 500 });
+      await sources;
       await human.goto(`${base}/history`);
-      await pause(3500);
+      await say("history");
       await page.context().clearCookies();
       await human.goto(`${base}/`);
-      await pause(4000);
+      await say("guest");
     },
   },
   {
     slug: "adding-sources",
     likes: true,
-    run: async ({ page, human }) => {
+    run: async ({ page, human, say }) => {
       await human.goto(`${base}/preferences/sources`);
-      await pause(1500);
+      await pause(1000);
+      const admin = say("admin");
       await tap(human, page.getByRole("button", { name: "Add source" }));
       await write(human, page.locator("#source-url"), "https://xkcd.com/atom.xml");
+      await admin;
+      const findFeed = say("find-feed");
       await tap(human, page.getByRole("button", { name: "Find feed" }));
       await page.waitForFunction(
         () => document.querySelector<HTMLInputElement>("#source-name")?.value === "xkcd.com",
         undefined,
         timeout,
       );
-      await pause(3000);
+      await findFeed;
       await tap(human, page.getByRole("button", { name: "Submit for review" }));
       await tap(human, page.getByRole("button", { name: "Approve and add" }));
-      await pause(3000);
+      await pause(2000);
       await human.goto(`${base}/admin/sources`);
       const candidate = page.getByRole("group", { name: "ETN.fi" });
       await see(candidate);
+      const discovery = say("discovery");
       await human.scroll(candidate, { block: "center" });
-      await pause(5000);
+      await discovery;
+      const candidates = say("candidates");
+      await pause(2000);
       await tap(human, candidate.getByRole("button", { name: /Approve/ }));
-      await pause(3000);
-    },
-  },
-  {
-    slug: "how-ai-helps",
-    likes: true,
-    run: async ({ page, human }) => {
-      await human.goto(`${base}/liked`);
-      await see(page.getByRole("heading", { name: "Liked items" }));
-      await pause(9000);
+      await candidates;
     },
   },
 ];
@@ -228,7 +247,7 @@ async function newContext(browser: Browser, storageState?: StorageState, recordi
     viewport: { width: 1280, height: 720 },
     deviceScaleFactor: 1.5,
     colorScheme: "light",
-    ...(recording ? { recordVideo: { dir: rawDir, size: { width: 1920, height: 1080 } } } : {}),
+    ...(recording ? { recordVideo: { dir: rawDir, size: { width: 1280, height: 720 } } } : {}),
     ...(storageState ? { storageState } : {}),
   });
   // Hide the Next.js dev indicator and the local-only sign-in button; React may replace the DOM
@@ -314,8 +333,21 @@ async function capture(browser: Browser, scene: Scene) {
     seed: `poimio-${scene.slug}`,
     speed: "human",
   });
-  await scene.run({ page, human });
+  const narration: Narration = JSON.parse(
+    await readFile(resolve(root, "demo/narration/narration.json"), "utf8"),
+  );
+  const spoken = narration.find((n) => n.id.replace(/^\d+-/, "").startsWith(scene.slug));
+  const started = Date.now();
+  const cues: { name: string; at: number }[] = [];
+  const say: Say = async (name) => {
+    const cue = spoken?.cues.find((c) => c.name === name);
+    if (!cue) throw new Error(`Scene ${scene.slug} has no narration cue "${name}"`);
+    cues.push({ name, at: Number(((Date.now() - started) / 1000).toFixed(2)) });
+    await pause(cue.seconds * 1000 + 400);
+  };
+  await scene.run({ page, human, say });
   await pause(1000);
+  await writeFile(resolve(outDir, `${scene.slug}.cues.json`), JSON.stringify(cues, null, 2));
   const video = page.video();
   await context.close();
   const file = resolve(outDir, `${scene.slug}.mp4`);
@@ -326,6 +358,8 @@ async function capture(browser: Browser, scene: Scene) {
     "-y",
     "-i",
     resolve(rawDir, `${scene.slug}.webm`),
+    "-vf",
+    "scale=1920:1080:flags=lanczos",
     "-r",
     "30",
     "-c:v",

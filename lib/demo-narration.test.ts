@@ -7,7 +7,7 @@ const script = `# Final Video Script
 
 On screen: title.
 
-> First line.
+> [start] First line.
 > Second line.
 
 ## 0:20–0:55 — Getting started
@@ -22,10 +22,23 @@ On screen: only visuals.
 `;
 
 describe("parseNarrationScript", () => {
-  it("returns numbered scenes with joined quote lines and skips scenes without narration", () => {
+  it("returns numbered scenes with one cue per quote line and skips scenes without narration", () => {
     expect(parseNarrationScript(script)).toEqual([
-      { id: "01-intro", title: "Intro", text: "First line. Second line." },
-      { id: "02-getting-started", title: "Getting started", text: "Pick topics." },
+      {
+        id: "01-intro",
+        title: "Intro",
+        text: "First line. Second line.",
+        cues: [
+          { name: "start", text: "First line." },
+          { name: "cue2", text: "Second line." },
+        ],
+      },
+      {
+        id: "02-getting-started",
+        title: "Getting started",
+        text: "Pick topics.",
+        cues: [{ name: "cue1", text: "Pick topics." }],
+      },
     ]);
   });
 });

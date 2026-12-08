@@ -2,7 +2,8 @@
 
 Poimio is an AI-powered personal content discovery app. It collects news, articles, and videos from Finnish and English RSS/Atom/YouTube feeds and learns what each user is interested in from simple feedback (_Like_, _Not interested_, _Seen_). The feed is a list of links; clicking an item opens the original site. Signed-out visitors see a guest preview of recent items.
 
-> **Status:** Prototype deployed at [poimio.cc](https://poimio.cc). Specs 001–005 and 008 are done; the evaluation harness ([spec 006](docs/specs/006-evaluation.md)) is in progress.  
+> **Status:** Course project deployed at [poimio.cc](https://poimio.cc). The evaluation harness and its held-out test run are complete ([results](docs/design.md#45-held-out-test-run)).
+>
 > Solo project for an AI course (7 weeks, 135 h): plan due 8 Nov, prototype with demo video due 22 Nov, final version due 13 Dec 2026.
 
 **Agent readiness:** Poimio scored **100/100** on 6 November 2026. [Is Agentic scan](https://is-agentic.com/scan/poimio.cc)
@@ -10,14 +11,14 @@ Poimio is an AI-powered personal content discovery app. It collects news, articl
 ## How it uses AI
 
 - **Multilingual embeddings** (`text-embedding-3-small`, 512 dimensions) represent every item. Each language's mean vector is subtracted, so interests transfer between Finnish and English content.
-- **Recommender:** each item is scored by its similarity to the closest item the user liked, minus similarity to items marked _Not interested_, combined with recency. Every recommendation is explained ("Similar to _X_, which you liked").
+- **Recommender:** a blend of nearest-positive and average-vector similarity, with a penalty for negative signals, ranks items. Likes, preferences, and opens contribute signals; selected slots explore sources. Cards explain their ranking or why they were included. The tuned default does not add a recency bonus.
 - **AI descriptions:** when a feed has no usable description, `gpt-6-luna` summarizes the extracted article text. Cards show where each description came from.
-- **Evaluation:** replay tests with simulated users against newest-first, random, and average-vector baselines; relevance labels from a local Qwen model, checked against manual labels.
-- **Planned** ([plan](docs/plan.md)): exploration and diversity, natural-language feed tuning, same-story grouping with TypeSafe Jev, a Jev description-quality experiment, and source discovery as a stretch goal. The LLM does not rank items.
+- **Other AI features:** natural-language feed preferences, semantic search, related items, and embedding-based same-story grouping. Source discovery includes a catalog and administrator-initiated web search. The LLM does not rank items.
+- **Evaluation:** a held-out replay with simulated personas compared the production scoring treatment against nearest-liked, newest-first, random, and average-vector baselines. The blend scored 0.8297 on the mean precision@10 objective; average-vector scored 0.8485 but covered fewer interests. Relevance labels are AI-generated proxies checked against manual labels, not real-user satisfaction. Later feed behaviors such as story grouping were not part of this test. See [the results and limitations](docs/design.md#45-held-out-test-run).
 
 ## Tech stack
 
-Next.js (App Router, TypeScript) on Vercel · Tailwind CSS v4 + shadcn/ui · Supabase Postgres + pgvector · Supabase Auth (Google and anonymous trials) with Row Level Security · OpenAI `text-embedding-3-small` and `gpt-6-luna` · GitHub Actions for CI and hourly ingestion · Vitest
+Next.js (App Router, TypeScript) on Vercel · Tailwind CSS v4 + shadcn/ui · Supabase Postgres + pgvector · Supabase Auth (Google and anonymous trials) with Row Level Security · OpenAI `text-embedding-3-small` and `gpt-6-luna` · Vercel Schedules for hourly ingestion · GitHub Actions for CI and manual ingestion fallback · Vitest
 
 ## Documentation
 
@@ -28,13 +29,18 @@ Next.js (App Router, TypeScript) on Vercel · Tailwind CSS v4 + shadcn/ui · Sup
 | [docs/feeds.md](docs/feeds.md)   | Feed catalog                                                |
 | [docs/specs/](docs/specs/)       | Feature specs (spec-driven development)                     |
 | [docs/ai-log.md](docs/ai-log.md) | Log of AI-assisted development work                         |
+| [Final deliverable](docs/course/final-deliverable.md) | Course results and reflection |
 | [AGENTS.md](AGENTS.md)           | Instructions for AI coding agents                           |
 
 ## Getting started
 
+Use Node.js 26 and pnpm 12.26.0 (see `package.json`). Install dependencies with `pnpm install --frozen-lockfile`. Local Supabase setup requires the Supabase CLI and a Docker-compatible container runtime; see [Database integration tests](#database-integration-tests) and [Google sign-in setup](#google-sign-in-setup).
+
 Copy `.env.example` to `.env.local` and set the local Supabase URL, anon key, service-role key, and OpenAI key as needed. Keep the service-role and OpenAI keys server-side; never expose them through `NEXT_PUBLIC_` variables.
 
-For cloud work, keep production values in the separate, gitignored root file `.env.production.local`. The `pnpm` scripts currently load `.env.local`, so they do not switch to production automatically. To deliberately run a Node script with production credentials, pass the file explicitly, for example:
+Start the configured local Supabase stack and run `pnpm dev`, then open `http://localhost:3001`. Run `pnpm lint`, `pnpm typecheck`, and `pnpm test` for the regular checks; database-backed tests are described below.
+
+For cloud work, keep production values in the separate, gitignored root file `.env.production.local`. Check each script in `package.json` before running it: some explicitly load production credentials, while others load `.env.local`. To deliberately run the ingestion script with production credentials, pass the file explicitly, for example:
 
 ```sh
 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON \
@@ -185,7 +191,7 @@ The form and its server action are enabled only when `NODE_ENV=development` and 
 
 ### Application access
 
-Visitors can sign in with Google or start an anonymous trial; no invitation or email provisioning is required. Trials are tied to the browser session and scheduled for deletion 30 days after creation unless Google is connected first. Signed-out visitors see only a cached guest preview of recent public item metadata ([spec 008](docs/specs/008-guest-feed-preview.md)); everything else requires authentication. Shared content is read-only for authenticated users, and feedback remains private to its owner through database RLS. Browsing and feedback do not trigger OpenAI calls; ingestion AI work is shared across users. Per-user usage limits must ship with the first user-triggered AI feature.
+Visitors can sign in with Google or start an anonymous trial; no invitation or email provisioning is required. Trials are tied to the browser session and scheduled for deletion 30 days after creation unless Google is connected first. Signed-out visitors see only a cached guest preview of recent public item metadata ([spec 008](docs/specs/008-guest-feed-preview.md)); everything else requires authentication. Shared content is read-only for authenticated users, and feedback remains private to its owner through database RLS. Browsing and feedback do not trigger OpenAI calls; ingestion AI work is shared across users. Natural-language preference requests and semantic search have separate per-user limits.
 
 The removal migration drops `allowed_users` and removes its policy and RPC checks. It temporarily retains `is_allowed()` as an authenticated identity check so the previously deployed app continues working when migrations arrive before the new app. The new app does not call it. Remove this compatibility function only in a later migration after the new app is deployed.
 

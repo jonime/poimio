@@ -162,11 +162,11 @@ describe("evaluation snapshot", () => {
     expect(parseSnapshotDateRange("2026-10-01", "2026-10-16").from).toBe(
       "2026-10-01T00:00:00.000Z",
     );
-    expect(() => requireProductionUrl("http://127.0.0.1:55321")).toThrow(/production URL/u);
+    expect(() => requireProductionUrl("http://127.0.0.1:54321")).toThrow(/production URL/u);
     expect(() => requireLocalSupabaseUrl("https://example.supabase.co")).toThrow(/local Supabase/u);
-    expect(requireLocalSupabaseUrl("http://127.0.0.1:55321").port).toBe("55321");
-    expect(requireLocalSupabaseUrl("http://localhost:55321").hostname).toBe("localhost");
-    expect(() => requireLocalSupabaseUrl("http://localhost.evil.example:55321")).toThrow(
+    expect(requireLocalSupabaseUrl("http://127.0.0.1:54321").port).toBe("54321");
+    expect(requireLocalSupabaseUrl("http://localhost:54321").hostname).toBe("localhost");
+    expect(() => requireLocalSupabaseUrl("http://localhost.evil.example:54321")).toThrow(
       /local Supabase/u,
     );
   });

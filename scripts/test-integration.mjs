@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { parseEnv } from "node:util";
 import { isLocalSupabaseProjectUrl } from "../lib/supabase/local-project.ts";
 
-const localApiUrl = "http://127.0.0.1:55321";
+const localApiUrl = "http://127.0.0.1:54321";
 
 function run(command, args) {
   return spawnSync(command, args, { encoding: "utf8" });
@@ -29,12 +29,12 @@ try {
 assert.equal(
   localStatus.API_URL,
   localApiUrl,
-  "Integration tests only run against this repository's local Supabase API at http://127.0.0.1:55321.",
+  "Integration tests only run against this repository's local Supabase API at http://127.0.0.1:54321.",
 );
 
 const databaseUrl = new URL(localStatus.DB_URL);
 assert.equal(databaseUrl.hostname, "127.0.0.1", "Database must be local.");
-assert.equal(databaseUrl.port, "55322", "Database must use this project's local port.");
+assert.equal(databaseUrl.port, "54322", "Database must use this project's local port.");
 assert.ok(localStatus.ANON_KEY, "Local Supabase anon key is unavailable.");
 assert.ok(localStatus.SERVICE_ROLE_KEY, "Local Supabase service-role key is unavailable.");
 

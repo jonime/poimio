@@ -174,7 +174,7 @@ export function requireProductionUrl(value: string): URL {
 export function requireLocalSupabaseUrl(value: string): URL {
   const url = new URL(value);
   if (!isLocalSupabaseProjectUrl(url.origin)) {
-    throw new Error("Evaluation import is restricted to local Supabase on port 55321");
+    throw new Error("Evaluation import is restricted to local Supabase on port 54321");
   }
   return url;
 }

@@ -129,7 +129,7 @@ This configures OAuth for spec 002's Google login page and application callback 
 2. Configure **Branding** with the app name and support/developer email. In **Audience**, choose **External**. For local development, keep the publishing status **Testing** and add each permitted Google account under **Test users**; production uses a published app (see [Hosted Supabase Auth](#hosted-supabase-auth)).
 3. In **Data Access**, configure only `openid`, `userinfo.email`, and `userinfo.profile`; no additional Google API scopes are needed.
 4. In **Clients**, create an OAuth client of type **Web application**. Add `http://localhost:3001` and `http://127.0.0.1:3001` as **Authorized JavaScript origins**.
-5. Add `http://localhost:55321/auth/v1/callback` as an **Authorized redirect URI**. This repository uses Supabase API port **55321**, not the CLI default 54321. For hosted Supabase, also add the exact callback URL shown by that project's Google provider settings, usually `https://<project-ref>.supabase.co/auth/v1/callback`.
+5. Add `http://localhost:54321/auth/v1/callback` as an **Authorized redirect URI**. This repository uses the default Supabase API port **54321**. For hosted Supabase, also add the exact callback URL shown by that project's Google provider settings, usually `https://<project-ref>.supabase.co/auth/v1/callback`.
 6. Store the client ID and secret privately as described below. Never paste the secret into chat, tracked files, or a `NEXT_PUBLIC_` variable. Separate OAuth clients for local and hosted Supabase can be used to keep credentials separate.
 
 ### Local Supabase
@@ -141,7 +141,7 @@ SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID=your-web-client-id.apps.googleuserconten
 SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET=your-client-secret
 ```
 
-Do not copy production Supabase credentials into this file or `.env.local`. Keep the app's local Supabase URL and keys in `.env.local`; set `NEXT_PUBLIC_SUPABASE_URL=http://localhost:55321` so browser access works through WSL's localhost forwarding. Restart `pnpm dev` after changing it. Local-only scripts and integration tests also accept this URL; no switching is needed. The variable names are listed in [.env.example](.env.example). Email/password authentication stays enabled for local automated tests and the local-development sign-in form described below.
+Do not copy production Supabase credentials into this file or `.env.local`. Keep the app's local Supabase URL and keys in `.env.local`; set `NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321` so browser access works through WSL's localhost forwarding. Restart `pnpm dev` after changing it. Local-only scripts and integration tests also accept this URL; no switching is needed. The variable names are listed in [.env.example](.env.example). Email/password authentication stays enabled for local automated tests and the local-development sign-in form described below.
 
 With Docker or Podman configured as above, apply the auth configuration by starting (or restarting) the local stack:
 
@@ -159,7 +159,7 @@ There are two distinct callbacks:
 
 | Redirect                         | URL                                                                     |
 | -------------------------------- | ----------------------------------------------------------------------- |
-| Google to local Supabase Auth    | `http://localhost:55321/auth/v1/callback`                               |
+| Google to local Supabase Auth    | `http://localhost:54321/auth/v1/callback`                               |
 | Supabase Auth to the Next.js app | `http://localhost:3001/auth/callback` (or the matching `127.0.0.1` URL) |
 
 Google's authorized redirect URI must be the **Supabase** callback, not the Next.js `/auth/callback`. Leave **Skip nonce check** disabled for the web OAuth flow.
@@ -181,8 +181,8 @@ References: [Supabase Google Auth](https://supabase.com/docs/guides/auth/social-
 
 For integrated browsers that cannot complete Google OAuth, use a local Supabase account instead:
 
-1. Start local Supabase and confirm `.env.local` uses `NEXT_PUBLIC_SUPABASE_URL=http://localhost:55321` with the matching local anon key. Do not use hosted credentials.
-2. Open local Supabase Studio at `http://localhost:55323`. Under **Authentication > Users**, choose **Add user > Create new user**, enter a development-only email and password, and enable **Auto Confirm User**. Do not reuse a real account's password.
+1. Start local Supabase and confirm `.env.local` uses `NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321` with the matching local anon key. Do not use hosted credentials.
+2. Open local Supabase Studio at `http://localhost:54323`. Under **Authentication > Users**, choose **Add user > Create new user**, enter a development-only email and password, and enable **Auto Confirm User**. Do not reuse a real account's password.
 3. Run `pnpm dev` and open `http://localhost:3001/login`. Enter those credentials under **Local sign-in**. No email delivery or Google OAuth is required; the normal Supabase cookie session and RLS still apply.
 
 The form and its server action are enabled only when `NODE_ENV=development` and the configured Supabase URL uses HTTP/HTTPS with an exact loopback hostname (`localhost`, `127.0.0.1`, or `[::1]`). Production builds and development against hosted Supabase do not offer password sign-in. There is no password signup UI or auth bypass, and no new environment variables are required. Resetting the local database removes this account, so recreate it in Studio after a reset.

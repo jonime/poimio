@@ -7,7 +7,7 @@ import { parseThumbnailCursor, runThumbnailBackfill } from "./backfill.ts";
 import { NASA_RELEASES_FEED_URL } from "./publisher.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
-const url = "http://127.0.0.1:55321";
+const url = "http://127.0.0.1:54321";
 
 it.skipIf(!enabled)(
   "backfills recent NASA thumbnails on local Supabase with a stable cursor and guarded writes",

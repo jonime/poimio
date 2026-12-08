@@ -9,7 +9,7 @@ import {
 import { buildAccountExport, exportedUserTableKeys } from "./account-export.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
-const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:55321";
+const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const options = {

@@ -13,12 +13,12 @@ describe("demo stack", () => {
     expect(config).toContain('project_id = "poimio-demo"');
     expect(config).toMatch(/^port = 55421$/mu);
     expect(config).toMatch(/^shadow_port = 55420$/mu);
-    expect(config).not.toMatch(/^port = 55321$/mu);
+    expect(config).not.toMatch(/^port = 54321$/mu);
   });
 
   it("refuses the dev stack and production URLs", () => {
     expect(requireDemoSupabaseUrl("http://127.0.0.1:55421").port).toBe("55421");
-    expect(() => requireDemoSupabaseUrl("http://127.0.0.1:55321")).toThrow();
+    expect(() => requireDemoSupabaseUrl("http://127.0.0.1:54321")).toThrow();
     expect(() => requireDemoSupabaseUrl("https://abc.supabase.co")).toThrow();
   });
 

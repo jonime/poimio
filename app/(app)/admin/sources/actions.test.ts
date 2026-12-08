@@ -8,6 +8,7 @@ const {
   createServiceRoleClient,
   serviceRpc,
   scanInactiveCatalog,
+  describeApprovedCandidate,
   revalidatePath,
 } = vi.hoisted(() => ({
   auth: { getClaims: vi.fn() },
@@ -16,12 +17,14 @@ const {
   createServiceRoleClient: vi.fn(),
   serviceRpc: vi.fn(),
   scanInactiveCatalog: vi.fn(),
+  describeApprovedCandidate: vi.fn(),
   revalidatePath: vi.fn(),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
 vi.mock("@/lib/supabase/service-role", () => ({ createServiceRoleClient }));
 vi.mock("@/lib/source-discovery-scan", () => ({ scanInactiveCatalog }));
+vi.mock("@/lib/source-descriptions", () => ({ describeApprovedCandidate }));
 vi.mock("next/cache", () => ({ revalidatePath }));
 
 const validId = "123e4567-e89b-42d3-a456-426614174000";
@@ -39,6 +42,7 @@ beforeEach(() => {
     failed: 1,
   });
   serviceRpc.mockResolvedValue({ data: "approved", error: null });
+  describeApprovedCandidate.mockResolvedValue(undefined);
   vi.stubEnv("OPENAI_API_KEY", "test-key");
 });
 
@@ -152,6 +156,31 @@ describe("decideCandidate", () => {
         p_candidate_id: validId,
         p_decision: "approve",
       });
+      if (status === "approved") {
+        expect(describeApprovedCandidate).toHaveBeenCalledExactlyOnceWith(
+          { rpc: serviceRpc },
+          validId,
+          "test-key",
+        );
+      } else {
+        expect(describeApprovedCandidate).not.toHaveBeenCalled();
+      }
     },
   );
+
+  it("keeps approval successful when description generation fails or the key is missing", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    describeApprovedCandidate.mockRejectedValueOnce(new Error("unavailable"));
+    await expect(decideCandidate(validId, "approve")).resolves.toEqual({
+      ok: true,
+      status: "approved",
+    });
+    vi.stubEnv("OPENAI_API_KEY", "");
+    describeApprovedCandidate.mockClear();
+    await expect(decideCandidate(validId, "approve")).resolves.toEqual({
+      ok: true,
+      status: "approved",
+    });
+    expect(describeApprovedCandidate).not.toHaveBeenCalled();
+  });
 });

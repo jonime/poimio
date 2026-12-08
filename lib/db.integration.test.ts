@@ -21,7 +21,7 @@ import { createIngestDb, recordSourceOutcome, type Source } from "./db";
 import type { ParsedItem } from "./normalize/parse";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
-const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:55321";
+const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 describe.skipIf(!enabled || serviceKey == null)("IngestDb against a real database", () => {

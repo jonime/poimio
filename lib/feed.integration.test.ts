@@ -16,7 +16,7 @@ import {
 } from "./story-groups.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
-const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:55321";
+const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const activeModel = "text-embedding-3-small@512";
@@ -512,33 +512,30 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
         itemIds.set(item.title.replace("feed-test-", ""), item.id as string);
       }
 
-      const fixtureIds = new Set(itemIds.values());
+      // Hide other sources for the fixture users instead of marking their items
+      // seen: seen items are same-story references and can suppress fixtures.
       const batchSize = 500;
       for (let offset = 0; ; offset += batchSize) {
         const page = await service
-          .from("content_items")
+          .from("sources")
           .select("id")
-          .eq("embedding_model", activeModel)
-          .not("embedding", "is", null)
           .order("id")
           .range(offset, offset + batchSize - 1);
         if (page.error) {
-          throw new Error(`Loading non-fixture items failed: ${page.error.message}`);
+          throw new Error(`Loading non-fixture sources failed: ${page.error.message}`);
         }
-        const neutralFeedback = page.data
-          .filter((item) => !fixtureIds.has(item.id))
-          .flatMap((item) =>
+        const hiddenSources = page.data
+          .filter((source) => !sourceIds.includes(source.id))
+          .flatMap((source) =>
             [userAId, userBId].map((userId) => ({
               user_id: userId,
-              item_id: item.id,
-              kind: "seen",
-              via: "button",
+              source_id: source.id,
             })),
           );
-        if (neutralFeedback.length > 0) {
-          const { error } = await service.from("feedback").insert(neutralFeedback);
+        if (hiddenSources.length > 0) {
+          const { error } = await service.from("hidden_sources").insert(hiddenSources);
           if (error) {
-            throw new Error(`Isolating test candidates failed: ${error.message}`);
+            throw new Error(`Hiding non-fixture sources failed: ${error.message}`);
           }
         }
         if (page.data.length < batchSize) break;
@@ -564,7 +561,8 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
         const { error: hiddenError } = await service
           .from("hidden_sources")
           .delete()
-          .in("user_id", [userAId, userBId]);
+          .in("user_id", [userAId, userBId])
+          .in("source_id", sourceIds);
         if (hiddenError) {
           throw new Error(`Clearing hidden test sources failed: ${hiddenError.message}`);
         }

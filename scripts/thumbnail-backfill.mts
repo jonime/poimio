@@ -23,7 +23,7 @@ async function main() {
       );
     }
   } else if (!isLocalSupabaseProjectUrl(env.NEXT_PUBLIC_SUPABASE_URL ?? "")) {
-    throw new Error("The .env.local Supabase URL must target local Supabase on port 55321.");
+    throw new Error("The .env.local Supabase URL must target local Supabase on port 54321.");
   }
   console.log(production ? "Target: hosted Supabase" : "Target: local Supabase");
 

@@ -1,13 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseSupabaseQueryResult } from "../test/supabase-query-result.ts";
 import { createIngestDb } from "./db.ts";
+import { describeApprovedCandidate } from "./source-descriptions.ts";
 import { evaluateDiscoveryFeeds, readPages, scanInactiveCatalog } from "./source-discovery-scan.ts";
 import { isLocalSupabaseProjectUrl } from "./supabase/local-project.ts";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
-const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:55321";
+const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -107,6 +108,75 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       sourceIds.push(source.id);
       return { id: source.id, feedUrl };
     }
+
+    it("saves approved candidate descriptions without overwriting a concurrent change", async () => {
+      const { service: db } = ready();
+      const { sourceId, candidateId } = await addCatalogCandidate("description");
+      expect(
+        (
+          await db
+            .from("source_candidates")
+            .update({ sample_titles: ["A science video"] })
+            .eq("id", candidateId)
+        ).error,
+      ).toBeNull();
+      expect(
+        (
+          await db.rpc("decide_source_candidate", {
+            p_candidate_id: candidateId,
+            p_decision: "approve",
+          })
+        ).data,
+      ).toBe("approved");
+      const realFetch = globalThis.fetch;
+      let concurrentChange = false;
+      const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+        if (String(input) !== "https://api.openai.com/v1/responses") return realFetch(input, init);
+        if (concurrentChange) {
+          const result = await db
+            .from("sources")
+            .update({ description: "Newer edit." })
+            .eq("id", sourceId);
+          expect(result.error).toBeNull();
+        }
+        return Response.json({
+          status: "completed",
+          error: null,
+          output: [
+            {
+              type: "message",
+              status: "completed",
+              content: [{ type: "output_text", text: "Science videos." }],
+            },
+          ],
+        });
+      });
+      try {
+        await describeApprovedCandidate(db, candidateId, "test-key");
+        let result = await db
+          .from("sources")
+          .select("description,description_generated_at")
+          .eq("id", sourceId)
+          .single();
+        expect(result.data).toMatchObject({
+          description: "Science videos.",
+          description_generated_at: expect.any(String),
+        });
+        expect(
+          (await db.from("sources").update({ description: null }).eq("id", sourceId)).error,
+        ).toBeNull();
+        concurrentChange = true;
+        await describeApprovedCandidate(db, candidateId, "test-key");
+        result = await db
+          .from("sources")
+          .select("description,description_generated_at")
+          .eq("id", sourceId)
+          .single();
+        expect(result.data?.description).toBe("Newer edit.");
+      } finally {
+        spy.mockRestore();
+      }
+    });
 
     it("limits web discovery separately and approves web candidates transactionally", async () => {
       const { service: db, userA: admin } = ready();

@@ -1,5 +1,5 @@
 export const DEMO_API_URLS = ["http://127.0.0.1:55421", "http://localhost:55421"];
-const PORT_OFFSET = 100;
+const PORT_OFFSET = 1100;
 
 /** Derives the isolated demo stack config from the dev config: new project id, shifted ports. */
 export function demoConfig(base: string): string {

@@ -7,7 +7,7 @@
  *   supabase start
  *   supabase db reset
  *   SUPABASE_INTEGRATION=1 \
- *     SUPABASE_URL=http://127.0.0.1:55321 \
+ *     SUPABASE_URL=http://127.0.0.1:54321 \
  *     NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key printed by `supabase status`> \
  *     SUPABASE_SERVICE_ROLE_KEY=<service key printed by `supabase status`> \
  *     pnpm test lib/rls.integration.test.ts
@@ -19,7 +19,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const enabled = process.env.SUPABASE_INTEGRATION === "1";
-const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:55321";
+const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 

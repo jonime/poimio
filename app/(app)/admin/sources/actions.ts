@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { describeApprovedCandidate } from "@/lib/source-descriptions";
 import { getSourceDiscoveryAdminUserId } from "@/lib/source-discovery-access";
 import { type CatalogScanResult, scanInactiveCatalog } from "@/lib/source-discovery-scan";
 import { createClient } from "@/lib/supabase/server";
@@ -62,7 +63,8 @@ export async function decideCandidate(
   const adminUserId = await getSourceDiscoveryAdminUserId(userClient);
   if (!adminUserId) return { ok: false, error: "not_found" };
 
-  const { data, error } = await createServiceRoleClient().rpc("decide_source_candidate", {
+  const service = createServiceRoleClient();
+  const { data, error } = await service.rpc("decide_source_candidate", {
     p_candidate_id: candidateId,
     p_decision: decision,
   });
@@ -86,6 +88,14 @@ export async function decideCandidate(
 
   revalidatePath("/admin/sources");
   if (data === "approved") {
+    const apiKey = process.env.OPENAI_API_KEY?.trim();
+    if (apiKey) {
+      try {
+        await describeApprovedCandidate(service, candidateId, apiKey);
+      } catch {
+        console.error("source_description_generation_failed");
+      }
+    }
     revalidatePath("/");
     revalidatePath("/preferences/sources");
   }

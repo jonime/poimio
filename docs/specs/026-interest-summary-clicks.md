@@ -150,6 +150,10 @@ Each criterion belongs to one task. Tasks 1–4 (clicks, History, and their priv
    1. When there is no eligible like or `more` preference, avoid scoring clicks in `get_feed`; still exclude opened items and use them as covered-story references. Preserve cold-start ordering, scores, explanations, grouping, dislikes and `less` preferences.
    2. Eligible likes and `more` preferences still use click signals; scorer API, function attributes, grants, isolation, and personalized behavior remain unchanged. Integration tests cover both paths and their output parity.
    3. On a disposable local fixture with approximately 3,200 recent candidates and four clicks, record warm `get_feed` timings before and after the migration under the same conditions. The optimized cold-start path must improve on the baseline.
+9. **Task 8 — feed scoring and placement performance follow-up**
+   1. Prepare each comparison vector once per ranking call, and do not prepare candidate vectors for a profile without usable signals. Take the ordered prefix directly when exploration cannot run. When exploration can run, bound ordinary placement to that prefix but allow exploration to pick from any rank.
+   2. Use a forward migration; keep scorer signatures, scoring, tie-breaks, explanations, grouping, pagination, and existing grants unchanged. No cross-request cache.
+   3. On a local fixture with approximately 3,200 recent items, compare first and later `get_feed` pages before and after at the same database clock. Confirm identical ordered rows and a lower warm median for both cold start and a personalized profile.
 
 ## Tasks
 
@@ -160,8 +164,28 @@ Each criterion belongs to one task. Tasks 1–4 (clicks, History, and their priv
 - [x] 5. Cut the interest-summary backend and usage kind after the check failed; remove the shipped table in a forward migration.
 - [x] 6. Keep Tune feed focused on preferences, remove summary privacy text, and document the cut decision plus the required AI-log entry.
 - [x] 7. Optimize cold-start click scoring with a forward migration, parity tests, and local timing comparison (criterion 8).
+- [x] 8. Avoid repeat comparison-vector preparation and repeated full scans for ordinary card placement; verify local timings, parity, and the integration suite (criterion 9).
 
 Task 7 verification (6 Dec 2026): on an isolated local Supabase stack, 3,204 recent items across 10 sources and four clicks with no positive signals returned 30 rows. After one warm-up, the median of 10 database calls fell from 768.7 ms to 69.5 ms. A comparison in one transaction, using the same database clock, returned identical rows including scores. Lint, typecheck, unit tests, and all 171 integration tests passed; the integration runner's local-port checks were adjusted only in the disposable test copy. A local browser check signed in, navigated History → Feed, and displayed 30 cards without the four opened items.
+
+Task 8 benchmark (8 Dec 2026): a sampled live Feed navigation took 608 ms for
+the server response; aggregate statistics recorded one `get_feed` call taking
+404 ms during that navigation. No production data or settings were changed.
+On a local rollback-only fixture with 3,264 recent items, first- and second-page
+requests returned identical ordered rows, including scores and explanations,
+before and after the migration. With one warm-up and three measured calls per
+profile/page/version, cold start with four clicks improved from 72.0 to 49.5 ms
+for the first page and 81.2 to 46.4 ms for the second. The profile with 12 likes,
+10 dislikes, and 20 clicks improved from 4,443.4 to 202.6 ms for the first page
+and 4,370.6 to 200.8 ms for the second. These are local database timings; remeasure
+the live feed after the migration deploys.
+
+Task 8 validation: lint, typecheck, 1,000 unit tests, and all 181 integration
+tests passed with no integration skips on a clean local Supabase stack. The
+isolated copy used its own ports and left the development catalog intact. The
+fixture failures seen with the populated catalog also reproduced with the
+previous scorer. A signed-in local History → Feed navigation rendered 30 cards
+without errors.
 
 ## Decisions
 

@@ -1465,6 +1465,11 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
           p_params: { exploration: true },
           p_limit: 10,
         });
+        const beforeFirstSlot = await rankItems(limitCandidates, ["rank-like-1"], [], {
+          p_as_of: publishedAt,
+          p_params: { exploration: true },
+          p_limit: 4,
+        });
         const flagged = full.filter((row) => row.exploration);
 
         expect(flagged).toHaveLength(3);
@@ -1481,6 +1486,7 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
             .map((row) => row.item_id),
         );
         expect(short).toEqual(full.slice(0, 10));
+        expect(beforeFirstSlot).toEqual(base.slice(0, 4));
         expect(base.every((row) => row.exploration === false)).toBe(true);
       });
 

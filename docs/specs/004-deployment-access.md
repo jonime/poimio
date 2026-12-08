@@ -331,3 +331,18 @@ Supabase Auth. Google remains the only permanent sign-in provider; hosted email
 sign-in stays disabled. Apply the spec 040 migration and enable both hosted
 settings before deploying the trial feature. No hosted settings are changed by
 local verification.
+
+## Amendment: co-locate production functions with Supabase (8 Dec 2026)
+
+The deployed functions ran in Northern Virginia (`iad1`), while hosted Supabase
+ran in Ireland (`eu-west-1`). Signed-in browser navigation showed the Liked,
+History, and Search shells in 7–19 ms on first visit, but the content took
+0.62–1.11 s to arrive. The first return to Feed took 2.30 s. Prefetching is already
+working; move the functions closer to the database before changing app caching.
+
+- [x] 17. Set the default function region to Dublin (`dub1`, AWS `eu-west-1`) in
+      `vercel.json`. Leave authentication, scheduling, and the production CI
+      gate unchanged. Pass lint, typecheck, and tests.
+- [ ] 18. After the normal production deployment, confirm its function region
+      and repeat signed-in Feed, Liked, History, and Search navigation to measure
+      click-to-content times against the baseline.

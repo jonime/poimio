@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { describeApprovedCandidate } from "./source-descriptions";
+import { describeApprovedCandidate, describeExistingSource } from "./source-descriptions";
 
 const database = "http://127.0.0.1:54321";
 const candidate = {
@@ -30,6 +30,67 @@ const fetchMock = vi.fn<typeof fetch>();
 beforeEach(() => {
   fetchMock.mockReset();
   vi.stubGlobal("fetch", fetchMock);
+});
+
+describe("describeExistingSource", () => {
+  const existing = {
+    ...candidate,
+    id: "source-id",
+    description: "Old text.",
+    description_generated_at: null,
+  };
+  it("replaces a description using recent items and guards concurrent changes", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json(existing))
+      .mockResolvedValueOnce(Response.json([{ title: " Recent " }]))
+      .mockResolvedValueOnce(Response.json(completed))
+      .mockResolvedValueOnce(Response.json({ id: "source-id" }));
+    await describeExistingSource(client(), "source-id", "openai-key");
+    const request = JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body));
+    expect(JSON.parse(request.input.split("\n")[1]).titles).toEqual(["Recent"]);
+    const url = new URL(String(fetchMock.mock.calls[3]?.[0]));
+    expect(url.searchParams.get("description")).toBe("eq.Old text.");
+    expect(url.searchParams.get("description_generated_at")).toBe("is.null");
+    expect(url.searchParams.get("is_active")).toBe("eq.true");
+  });
+  it("uses approved candidate sample titles if there are no usable items", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json(existing))
+      .mockResolvedValueOnce(Response.json([]))
+      .mockResolvedValueOnce(Response.json({ sample_titles: ["Sample"] }))
+      .mockResolvedValueOnce(Response.json(completed))
+      .mockResolvedValueOnce(Response.json({ id: "source-id" }));
+    await describeExistingSource(client(), "source-id", "openai-key");
+    expect(
+      JSON.parse(JSON.parse(String(fetchMock.mock.calls[3]?.[1]?.body)).input.split("\n")[1])
+        .titles,
+    ).toEqual(["Sample"]);
+  });
+  it("reports missing titles without calling OpenAI or changing the old description", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json(existing))
+      .mockResolvedValueOnce(Response.json([]))
+      .mockResolvedValueOnce(Response.json(null))
+      .mockResolvedValueOnce(Response.json(null));
+    await expect(describeExistingSource(client(), "source-id", "key")).rejects.toThrow("no_titles");
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+  it("reports a concurrent update without overwriting it", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json(existing))
+      .mockResolvedValueOnce(Response.json([{ title: "Title" }]))
+      .mockResolvedValueOnce(Response.json(completed))
+      .mockResolvedValueOnce(Response.json(null));
+    await expect(describeExistingSource(client(), "source-id", "key")).rejects.toThrow("changed");
+  });
+  it("leaves the old description untouched when generation fails", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json(existing))
+      .mockResolvedValueOnce(Response.json([{ title: "Title" }]))
+      .mockResolvedValueOnce(Response.json({ ...completed, status: "incomplete" }));
+    await expect(describeExistingSource(client(), "source-id", "key")).rejects.toThrow();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
 });
 
 afterEach(() => vi.unstubAllGlobals());

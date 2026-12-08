@@ -11,6 +11,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
+import { SourceAdminMenu } from "./source-admin-menu";
 
 interface Source {
   id: string;
@@ -20,7 +21,17 @@ interface Source {
   description: string | null;
 }
 
-export function SourceRow({ source, visible }: { source: Source; visible: boolean }) {
+export function SourceRow({
+  source,
+  visible,
+  isAdmin = false,
+  inactive = false,
+}: {
+  source: Source;
+  visible: boolean;
+  isAdmin?: boolean;
+  inactive?: boolean;
+}) {
   const switchId = useId();
   const errorId = useId();
   const saving = useRef<boolean>(false);
@@ -52,9 +63,13 @@ export function SourceRow({ source, visible }: { source: Source; visible: boolea
     <Field orientation="horizontal" data-disabled={pending}>
       <FieldContent className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <FieldLabel htmlFor={switchId} className="min-w-0 wrap-anywhere">
-            {source.name}
-          </FieldLabel>
+          {inactive ? (
+            <span className="min-w-0 wrap-anywhere">{source.name}</span>
+          ) : (
+            <FieldLabel htmlFor={switchId} className="min-w-0 wrap-anywhere">
+              {source.name}
+            </FieldLabel>
+          )}
           <Badge variant="secondary">{source.language}</Badge>
           {source.kind === "youtube" && <Badge variant="outline">Videos</Badge>}
         </div>
@@ -63,15 +78,18 @@ export function SourceRow({ source, visible }: { source: Source; visible: boolea
           <FieldError id={errorId}>Could not save this change. Please try again.</FieldError>
         )}
       </FieldContent>
-      <Switch
-        id={switchId}
-        nativeButton
-        render={<button type="button" />}
-        aria-describedby={failed ? errorId : undefined}
-        checked={checked}
-        disabled={pending}
-        onCheckedChange={changeVisibility}
-      />
+      {!inactive && (
+        <Switch
+          id={switchId}
+          nativeButton
+          render={<button type="button" />}
+          aria-describedby={failed ? errorId : undefined}
+          checked={checked}
+          disabled={pending}
+          onCheckedChange={changeVisibility}
+        />
+      )}
+      {isAdmin && <SourceAdminMenu id={source.id} name={source.name} inactive={inactive} />}
     </Field>
   );
 }

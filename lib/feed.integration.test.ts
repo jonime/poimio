@@ -589,6 +589,51 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       await restoreMean("en");
     });
 
+    it("excludes deactivated sources for all users and retains saved data on restore", async () => {
+      const { service, userAClient, userBClient } = clients();
+      const target = sourceIds[1];
+      if (!target || !userAId) throw new Error("Missing fixture source or user");
+      expect((await getFeed(userAClient)).some((row) => row.source_id === target)).toBe(true);
+      await setFeedback(userAClient, "candidate-close", "like");
+      try {
+        const deactivated = await service
+          .from("sources")
+          .update({ is_active: false, deactivated_at: new Date().toISOString() })
+          .eq("id", target);
+        expect(deactivated.error).toBeNull();
+        expect((await getFeed(userAClient)).every((row) => row.source_id !== target)).toBe(true);
+        expect((await getFeed(userBClient)).every((row) => row.source_id !== target)).toBe(true);
+        const activeSources = await service
+          .from("sources")
+          .select("id")
+          .eq("is_active", true)
+          .eq("id", target);
+        expect(activeSources.data).toEqual([]);
+        const lateInsert = await service.from("content_items").insert({
+          source_id: target,
+          type: "article",
+          url: `https://late-ingest.example/${suffix}`,
+          title: "Late ingestion",
+          language: "en",
+          published_at: new Date().toISOString(),
+        });
+        expect(lateInsert.error).toBeTruthy();
+        const saved = await service
+          .from("feedback")
+          .select("item_id")
+          .eq("user_id", userAId)
+          .eq("item_id", itemIds.get("candidate-close"));
+        expect(saved.data).toHaveLength(1);
+      } finally {
+        const restored = await service
+          .from("sources")
+          .update({ is_active: true, deactivated_at: null })
+          .eq("id", target);
+        expect(restored.error).toBeNull();
+      }
+      expect((await getFeed(userBClient)).some((row) => row.source_id === target)).toBe(true);
+    });
+
     it("excludes items rated with any feedback action", async () => {
       const { userAClient } = clients();
       await setFeedback(userAClient, "liked-fi", "like");

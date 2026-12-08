@@ -799,6 +799,173 @@ describe.skipIf(!enabled || anonKey == null || serviceKey == null)(
       expect([same.data, opposite.data].sort()).toEqual(["already_decided", "unchanged"]);
     });
 
+    it("does not rescan or approve a deliberately deactivated catalog source", async () => {
+      const { service: db } = ready();
+      const { candidateId, sourceId } = await addCatalogCandidate("disabled");
+      expect(
+        (
+          await db
+            .from("sources")
+            .update({ deactivated_at: new Date().toISOString() })
+            .eq("id", sourceId)
+        ).error,
+      ).toBeNull();
+      const scanWrite = await db
+        .from("source_candidates")
+        .update({ failure: "late" })
+        .eq("id", candidateId);
+      expect(scanWrite.error).toBeTruthy();
+      const decision = await db.rpc("decide_source_candidate", {
+        p_candidate_id: candidateId,
+        p_decision: "approve",
+      });
+      expect(decision.error).toBeNull();
+      expect(decision.data).toBe("stale");
+    });
+
+    it("permanently removes source items, user records and candidate, and permits re-adding", async () => {
+      const { service: db, anonymous: anon, userA: admin, userB: user } = ready();
+      const { candidateId, sourceId } = await addCatalogCandidate("remove");
+      const source = await db.from("sources").select("feed_url").eq("id", sourceId).single();
+      if (!source.data) throw new Error("Missing fixture source");
+      const item = await db
+        .from("content_items")
+        .insert({
+          source_id: sourceId,
+          type: "article",
+          url: `https://remove.example/${testId}`,
+          title: "Removed article",
+          language: "en",
+          published_at: new Date().toISOString(),
+        })
+        .select("id")
+        .single();
+      if (item.error || !item.data) throw new Error(item.error?.message ?? "Missing fixture item");
+      const itemId = item.data.id;
+      expect(
+        (
+          await db
+            .from("feedback")
+            .insert({ user_id: userBId, item_id: itemId, kind: "like", via: "button" })
+        ).error,
+      ).toBeNull();
+      expect(
+        (await db.from("item_clicks").insert({ user_id: userBId, item_id: itemId })).error,
+      ).toBeNull();
+      expect(
+        (
+          await db.from("feedback_events").insert({
+            user_id: userBId,
+            item_id: itemId,
+            action: "set",
+            kind: "like",
+            via: "button",
+          })
+        ).error,
+      ).toBeNull();
+      expect(
+        (
+          await db.from("feed_served").insert({
+            user_id: userBId,
+            item_id: itemId,
+            representative_id: itemId,
+            page_id: crypto.randomUUID(),
+            card_position: 1,
+            reason: "test",
+            served_at: new Date().toISOString(),
+          })
+        ).error,
+      ).toBeNull();
+      expect(
+        (await db.from("hidden_sources").insert({ user_id: userBId, source_id: sourceId })).error,
+      ).toBeNull();
+      for (const client of [anon, user, admin])
+        expect((await client.rpc("remove_source", { p_source_id: sourceId })).error).toBeTruthy();
+      const removal = await db.rpc("remove_source", { p_source_id: sourceId });
+      expect(removal.error).toBeNull();
+      expect(removal.data).toBe(true);
+      for (const [table, column, value] of [
+        ["sources", "id", sourceId],
+        ["content_items", "id", itemId],
+        ["feedback", "item_id", itemId],
+        ["item_clicks", "item_id", itemId],
+        ["feedback_events", "item_id", itemId],
+        ["feed_served", "item_id", itemId],
+        ["hidden_sources", "source_id", sourceId],
+        ["source_candidates", "id", candidateId],
+      ] as const) {
+        const remaining = await db.from(table).select("*").eq(column, value);
+        expect(remaining.error).toBeNull();
+        expect(remaining.data).toEqual([]);
+      }
+      const replacement = await db
+        .from("sources")
+        .insert({ name: "Re-added", feed_url: source.data.feed_url, kind: "rss", language: "en" })
+        .select("id")
+        .single();
+      expect(replacement.error).toBeNull();
+      if (replacement.data) sourceIds.push(replacement.data.id);
+    });
+
+    it("rolls back all deletion steps if removing the source fails", async () => {
+      const { service: db } = ready();
+      const { sourceId, candidateId } = await addCatalogCandidate("remove-rollback");
+      const item = await db
+        .from("content_items")
+        .insert({
+          source_id: sourceId,
+          type: "article",
+          url: `https://rollback.example/${testId}`,
+          title: "Retained",
+          language: "en",
+          published_at: new Date().toISOString(),
+        })
+        .select("id")
+        .single();
+      if (!item.data || item.error) throw new Error(item.error?.message ?? "Missing fixture item");
+      const itemId = item.data.id;
+      expect(
+        (
+          await db
+            .from("feedback")
+            .insert({ user_id: userBId, item_id: itemId, kind: "like", via: "button" })
+        ).error,
+      ).toBeNull();
+      const sql = `do $test$ begin begin
+        execute $sql$ create function pg_temp.fail_source_delete() returns trigger language plpgsql as $trigger$ begin raise exception 'test failure' using errcode = 'P0123'; end $trigger$ $sql$;
+        execute $sql$ create trigger test_fail_source_delete before delete on public.sources for each row when (old.id = '${sourceId}'::uuid) execute function pg_temp.fail_source_delete() $sql$;
+        begin perform public.remove_source('${sourceId}'::uuid); raise exception 'Unexpected success'; exception when sqlstate 'P0123' then null; end;
+        if not exists (select 1 from public.sources where id = '${sourceId}'::uuid) or not exists (select 1 from public.content_items where id = '${itemId}'::uuid) or not exists (select 1 from public.feedback where item_id = '${itemId}'::uuid) or not exists (select 1 from public.source_candidates where id = '${candidateId}'::uuid) then raise exception 'Deletion did not roll back'; end if;
+        raise exception 'Remove temporary trigger' using errcode = 'P0124'; exception when sqlstate 'P0124' then null; end; end $test$;`;
+      execFileSync("supabase", ["db", "query", "--local", "--output-format", "json", sql], {
+        stdio: "inherit",
+      });
+      await db.from("feedback").delete().eq("item_id", itemId);
+      await db.from("content_items").delete().eq("id", itemId);
+    });
+
+    it("serializes removal against a racing ingestion", async () => {
+      const { service: db } = ready();
+      const { sourceId } = await addCatalogCandidate("remove-race");
+      const [removed, inserted] = await Promise.all([
+        db.rpc("remove_source", { p_source_id: sourceId }),
+        db.from("content_items").insert({
+          source_id: sourceId,
+          type: "article",
+          url: `https://race.example/${testId}`,
+          title: "Concurrent item",
+          language: "en",
+          published_at: new Date().toISOString(),
+        }),
+      ]);
+      expect(removed.error).toBeNull();
+      expect(removed.data).toBe(true);
+      if (inserted.error) expect(inserted.error.code).toBe("23503");
+      expect((await db.from("content_items").select("id").eq("source_id", sourceId)).data).toEqual(
+        [],
+      );
+    });
+
     it("rolls back source activation when approving the candidate fails", async () => {
       if (!isLocalSupabaseProjectUrl(url)) {
         throw new Error("The rollback test requires the local Supabase project.");

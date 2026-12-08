@@ -42,8 +42,15 @@ async function SourcesContent() {
     supabase.from("hidden_sources").select("source_id").eq("user_id", userId),
     isSourceDiscoveryAdmin(supabase),
   ]);
+  const inactive = isAdmin
+    ? await supabase
+        .from("sources")
+        .select("id,name,language,kind,description")
+        .not("deactivated_at", "is", null)
+        .eq("is_active", false)
+    : null;
 
-  if (sources.error || hidden.error) {
+  if (sources.error || hidden.error || inactive?.error) {
     return (
       <Alert role="alert" variant="destructive">
         <CircleAlertIcon aria-hidden="true" />
@@ -61,6 +68,7 @@ async function SourcesContent() {
             <EmptyTitle>No active sources</EmptyTitle>
           </EmptyHeader>
         </Empty>
+        {inactive?.data && <SourceGroups sources={inactive.data} hiddenIds={[]} isAdmin inactive />}
       </>
     );
   }
@@ -76,7 +84,8 @@ async function SourcesContent() {
   return (
     <div className="flex flex-col gap-6">
       {isAdmin && <AddSourceDialog />}
-      <SourceGroups sources={sortedSources} hiddenIds={[...hiddenIds]} />
+      <SourceGroups sources={sortedSources} hiddenIds={[...hiddenIds]} isAdmin={isAdmin} />
+      {inactive?.data && <SourceGroups sources={inactive.data} hiddenIds={[]} isAdmin inactive />}
     </div>
   );
 }

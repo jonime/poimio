@@ -41,7 +41,7 @@ beforeEach(() => {
   rpc.mockResolvedValue({ data: false, error: null });
   auth.getClaims.mockResolvedValue(claims);
   from.mockReturnValue({ select });
-  select.mockReturnValue({ eq });
+  select.mockReturnValue({ eq, not: () => ({ eq }) });
   eq.mockImplementation(async (column, value) => ({
     data:
       column === "is_active"
@@ -119,9 +119,13 @@ describe("Sources page", () => {
 
   it("shows the add source button only to verified admins", async () => {
     rpc.mockResolvedValue({ data: true, error: null });
-    expect(await html()).toContain("Add source");
+    const adminPage = await html();
+    expect(adminPage).toContain("Add source");
+    expect(adminPage).toContain("Actions for Alpha");
     rpc.mockResolvedValue({ data: false, error: null });
-    expect(await html()).not.toContain("Add source");
+    const userPage = await html();
+    expect(userPage).not.toContain("Add source");
+    expect(userPage).not.toContain("Actions for Alpha");
     rpc.mockResolvedValue({ data: null, error: new Error("failed") });
     expect(await html()).not.toContain("Add source");
   });

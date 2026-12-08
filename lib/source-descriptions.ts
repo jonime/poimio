@@ -12,6 +12,83 @@ export function isSourceDescription(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0 && [...value].length <= 300;
 }
 
+function usableTitles(titles: string[]): string[] {
+  return titles
+    .map((title) => [...title.trim()].slice(0, 200).join(""))
+    .filter(Boolean)
+    .slice(0, 20);
+}
+
+export async function describeExistingSource(
+  client: SupabaseClient,
+  sourceId: string,
+  apiKey: string,
+) {
+  const source = await client
+    .from("sources")
+    .select("id,name,feed_url,site_url,language,kind,description,description_generated_at")
+    .eq("id", sourceId)
+    .eq("is_active", true)
+    .maybeSingle();
+  if (source.error) throw new Error("read_failed");
+  if (!source.data) throw new Error("not_found");
+  const items = await client
+    .from("content_items")
+    .select("title")
+    .eq("source_id", sourceId)
+    .order("published_at", { ascending: false })
+    .limit(20);
+  if (items.error) throw new Error("read_failed");
+  let titles = usableTitles(items.data.map((item) => item.title));
+  if (!titles.length) {
+    const catalog = await client
+      .from("source_candidates")
+      .select("sample_titles")
+      .eq("source_id", sourceId)
+      .eq("status", "approved")
+      .maybeSingle();
+    if (catalog.error) throw new Error("read_failed");
+    if (catalog.data) titles = usableTitles(catalog.data.sample_titles);
+    if (!titles.length) {
+      const candidate = await client
+        .from("source_candidates")
+        .select("sample_titles")
+        .eq("feed_url", source.data.feed_url)
+        .eq("status", "approved")
+        .maybeSingle();
+      if (candidate.error) throw new Error("read_failed");
+      titles = usableTitles(candidate.data?.sample_titles ?? []);
+    }
+  }
+  if (!titles.length) throw new Error("no_titles");
+  const description = await requestSourceDescription(
+    {
+      name: source.data.name,
+      host: URL.parse(source.data.site_url ?? "")?.host || new URL(source.data.feed_url).host,
+      language: source.data.language,
+      kind: source.data.kind,
+      titles,
+    },
+    apiKey,
+  );
+  let update = client
+    .from("sources")
+    .update({ description, description_generated_at: new Date().toISOString() })
+    .eq("id", sourceId)
+    .eq("is_active", true);
+  update =
+    source.data.description === null
+      ? update.is("description", null)
+      : update.eq("description", source.data.description);
+  update =
+    source.data.description_generated_at === null
+      ? update.is("description_generated_at", null)
+      : update.eq("description_generated_at", source.data.description_generated_at);
+  const saved = await update.select("id").maybeSingle();
+  if (saved.error) throw new Error("save_failed");
+  if (!saved.data) throw new Error("changed");
+}
+
 export async function requestSourceDescription(
   input: { name: string; host: string; language: string; kind: string; titles: string[] },
   apiKey: string,
@@ -62,10 +139,7 @@ export async function describeApprovedCandidate(
   if (source.error) throw new Error("Could not read the approved source.");
   if (!source.data || source.data.description !== null) return;
 
-  const titles = (candidate.data.sample_titles as string[])
-    .map((title) => [...title.trim()].slice(0, 200).join(""))
-    .filter(Boolean)
-    .slice(0, 20);
+  const titles = usableTitles(candidate.data.sample_titles as string[]);
   if (titles.length === 0) return;
   const host =
     URL.parse(candidate.data.site_url ?? "")?.host || new URL(candidate.data.feed_url).host;

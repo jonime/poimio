@@ -136,8 +136,18 @@ beforeEach(() => {
     eq: vi.fn().mockReturnThis(),
     gte: vi.fn().mockResolvedValue({ count: 2, error: null }),
   };
+  const inactiveQuery = {
+    select: vi.fn().mockReturnThis(),
+    not: vi.fn().mockResolvedValue({ data: [], error: null }),
+  };
   from.mockImplementation((table: string) =>
-    table === "source_candidates" ? candidateQuery : table === "llm_usage" ? usageQuery : runQuery,
+    table === "source_candidates"
+      ? candidateQuery
+      : table === "llm_usage"
+        ? usageQuery
+        : table === "sources"
+          ? inactiveQuery
+          : runQuery,
   );
   createClient.mockResolvedValue({ auth, rpc, from });
 });

@@ -29,11 +29,11 @@ async function AdminSourcesContent() {
   const client = await createClient();
   if (!(await getSourceDiscoveryAdminUserId(client))) notFound();
 
-  const [candidateResult, runResult, usageResult] = await Promise.all([
+  const [candidateResult, runResult, usageResult, inactiveResult] = await Promise.all([
     client
       .from("source_candidates")
       .select(
-        "id,origin,name,feed_url,site_url,kind,language,status,failure,item_count,items_per_day,relevance,relevance_basis,mean_match_share,duplicate_share,sample_titles,scanned_at,decided_at,llm_reason",
+        "id,source_id,origin,name,feed_url,site_url,kind,language,status,failure,item_count,items_per_day,relevance,relevance_basis,mean_match_share,duplicate_share,sample_titles,scanned_at,decided_at,llm_reason",
       )
       .order("scanned_at", { ascending: false }),
     client
@@ -47,9 +47,10 @@ async function AdminSourcesContent() {
       .select("id", { count: "exact", head: true })
       .eq("kind", "source_discovery")
       .gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),
+    client.from("sources").select("id,feed_url").not("deactivated_at", "is", null),
   ]);
 
-  if (candidateResult.error || runResult.error || usageResult.error) {
+  if (candidateResult.error || runResult.error || usageResult.error || inactiveResult.error) {
     return (
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-semibold tracking-tight">Source discovery</h1>
@@ -61,7 +62,11 @@ async function AdminSourcesContent() {
     );
   }
 
-  const candidates = (candidateResult.data ?? []) as CandidateRow[];
+  const inactiveIds = new Set((inactiveResult.data ?? []).map((source) => source.id));
+  const inactiveFeeds = new Set((inactiveResult.data ?? []).map((source) => source.feed_url));
+  const candidates = (candidateResult.data ?? []).filter(
+    (candidate) => !inactiveIds.has(candidate.source_id) && !inactiveFeeds.has(candidate.feed_url),
+  ) as CandidateRow[];
   const latestRun = (runResult.data ?? null) as DiscoveryRunRow | null;
   const pending = sortDiscoveryCandidates(
     candidates

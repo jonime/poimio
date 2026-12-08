@@ -181,6 +181,7 @@ async function loadInactiveSources(client: SupabaseClient): Promise<DiscoverySou
         .from("sources")
         .select("id,name,feed_url,site_url,kind,language")
         .eq("is_active", false)
+        .is("deactivated_at", null)
         .order("id")
         .range(from, to),
     "loading inactive sources",

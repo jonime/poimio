@@ -187,6 +187,15 @@ fixture failures seen with the populated catalog also reproduced with the
 previous scorer. A signed-in local History → Feed navigation rendered 30 cards
 without errors.
 
+Task 8 production validation (8 Dec 2026): confirmed that migration
+`20261208140000` was applied and the optimized scorer was active. Three
+signed-in History → Feed navigations each returned HTTP 200, displayed 30
+cards, and matched exactly one first-page `get_feed` call in the database
+counters. Median query time was 198 ms (195–250 ms), compared with the single
+404 ms pre-deploy sample. Median server response time was 416 ms (408–635 ms),
+compared with 608 ms before. These are fresh response timings, not how soon the
+browser can show cached cards or a production-wide latency estimate.
+
 ## Decisions
 
 - The summary is generated on demand, not on a schedule and not on page load: no cron job and no calls for users who never look. The limit is 10 per rolling 24 hours, like Tune feed requests; each call is small (titles only, at most 600 output tokens).

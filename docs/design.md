@@ -54,14 +54,14 @@ The core recommender is embedding-based. An LLM is used only for tasks that embe
 
 ### 2.1 Interest scoring: nearest liked item
 
-A candidate item is scored by its similarity to the _closest_ item the user has reacted to, not to an averaged profile:
+The nearest-signal component scores a candidate by its similarity to the closest positive signal, with a penalty for the closest negative signal:
 
 $$
 \text{interest}(c) = \max_{p \in P} w_p \cdot \text{sim}(c, p) \;-\; \lambda \cdot \max_{n \in N} \text{sim}(c, n)
 $$
 
 - $P$ = positive interactions. Likes and `more` preferences have weight 1.0; opens have weight 0.3 because they are a weak signal.
-- $N$ = items marked _Not interested_. $\lambda$ controls the strength of the penalty.
+- $N$ = items marked _Not interested_ and `less` preferences. $\lambda$ controls the strength of the penalty.
 - Skipped or ignored items are not used as negative feedback.
 - Items marked _Seen_ are hidden from the feed but are neutral: they are neither positive nor negative signals ([§7](#7-user-interaction)).
 - Signal precedence per item: explicit feedback overrides clicks. If an item is liked or marked _Not interested_, only that signal counts (the latest explicit action wins). Clicks count only for items without explicit feedback.
@@ -308,12 +308,12 @@ Guiding principle: lowest possible cost, single language (TypeScript).
 | Frontend and API     | Next.js (App Router, TypeScript) on Vercel Hobby                                                        | Free               |
 | Database and vectors | Supabase Postgres + pgvector                                                                            | Free tier          |
 | Database access      | supabase-js (`@supabase/ssr` in Next.js), SQL migrations via Supabase CLI, generated TypeScript types   | Free               |
-| Authentication       | Supabase Auth with Google login                                                                         | Free               |
+| Authentication       | Supabase Auth with Google login and anonymous trials                                                    | Free               |
 | Scheduled jobs       | Vercel Schedules for hourly ingestion. GitHub Actions provides manual fallback.                         | Free tier          |
 | Embeddings           | OpenAI `text-embedding-3-small`, 512 dimensions                                                         | < 1 €/month        |
 | LLM                  | OpenAI GPT models via Responses API; description enrichment uses `gpt-6-luna`                           | A few € total      |
 | Evaluation labels    | Qwen 3.8 27B via MTPLX; final snapshot via OpenRouter with approval                                     | Provider-dependent |
-| Classification       | TypeSafe Jev `jev-1.14.0` via plain `fetch` (planned, [spec 009](specs/009-description-quality-jev.md)) | < 1 € total        |
+| Classification       | TypeSafe Jev `jev-1.14.0` via plain `fetch` (offline experiment, [spec 009](specs/009-description-quality-jev.md)) | < 1 € total        |
 | RSS parsing          | `rss-parser`; article text with `@mozilla/readability` and `jsdom`                                      | Free               |
 | UI                   | shadcn/ui (Base UI) + Tailwind CSS v4                                                                   | Free               |
 
@@ -325,7 +325,7 @@ Implementation notes:
 - 512-dimension embeddings and pruning of old items keep the database within the 500 MB free limit.
 - Evaluation scripts are TypeScript; results are exported as CSV/JSON for charts.
 - Vercel Hobby is non-commercial only; a paid plan is needed if the project becomes a product.
-- Google OAuth consent screen stays in "Testing" mode during the course (only listed test users can log in).
+- Google OAuth must be published to Production for sign-in beyond Google's configured test users; see [hosted Auth setup](../README.md#hosted-supabase-auth).
 
 ### 5.1 Data access and security
 
@@ -341,7 +341,7 @@ Rules:
 - RLS is enabled on every table.
 - Public-preview exception ([spec 008](specs/008-guest-feed-preview.md)): anonymous clients can select `sources.id,name` for active sources and `content_items.id,source_id,url,title,summary,summary_origin,type,language,thumbnail_url,published_at` for completed items with nonblank summaries and HTTP(S) URLs from active sources, published within seven days for articles or thirty days for videos, never in the future. Explicit column grants and anonymous SELECT policies enforce this boundary. All eligible public metadata can be queried directly through the Data API, beyond the twelve cached preview cards. Anonymous writes, vectors, ingestion internals, ranking/feedback functions, and user data remain protected.
 - Only authenticated users can read `sources.description` and `sources.description_generated_at`. The service-role script saves reviewed descriptions. Anonymous source access is limited to `id` and `name`.
-- Any verified Google user can use the app; no invitation or email provisioning is required.
+- A verified Google user or an anonymous trial user can use the app; no invitation or email provisioning is required. Trials are scheduled for deletion 30 days after creation unless Google is linked first ([spec 040](specs/040-anonymous-trial.md)).
 - App pages verify identity with `getClaims()`; RLS and database functions remain the authorization boundary. Google OAuth must be published to Production for sign-in beyond Google's configured test users.
 - Account deletion and export independently verify the current user with `getUser()` before the service-role delete or the first data read. The export uses the user's own client, an explicit field allowlist, keyset pages of 1,000, a 20-second deadline, and a 4 MB serialized-body limit; it fails rather than returning a partial file and never uses the service role. Deletion hard-deletes the authorized auth user, so database cascades remove all per-user rows. If the delete response is unclear, the action checks that same authorized ID before reporting success or failure. A committed delete signs out locally even when `/logout` fails, expiring every auth cookie chunk before redirecting.
 - A valid access token issued before deletion can remain usable until JWT expiry. It can still read shared authenticated content, but `getUser()` and refresh fail. Inserts into per-user tables cannot recreate rows because their foreign key to `auth.users` no longer exists. The old-token window is documented rather than shortened by a request-time token revocation mechanism.
@@ -350,7 +350,7 @@ Rules:
 - Views are created with `security_invoker = true`.
 - The service-role key is used only in GitHub Actions secrets and server-only environment variables, never in `NEXT_PUBLIC_` variables.
 - Description enrichment fetches only an ingested item's canonical `http` or `https` URL. It rejects loopback, private, link-local, reserved, and mixed DNS answers; pins each validated public answer to its connection; and validates every redirect target before connecting, preserving the hostname for Host and TLS verification. It forwards no credentials or feed validators, accepts only HTML, caps each request at 8 seconds and 1 MB with at most 3 redirects and 3 concurrent fetches, executes no JavaScript, and never stores or logs fetched page/article text.
-- RLS does not limit cost. Current AI usage is shared ingestion work, independent of user count; per-user limits must be implemented with the first user-triggered LLM action.
+- RLS does not limit cost. Shared ingestion work has its own bounds; user-triggered preference requests and semantic searches have separate per-user limits.
 - Policies are covered by automated tests with two users.
 
 ## 6. Data model

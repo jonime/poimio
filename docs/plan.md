@@ -56,7 +56,7 @@ Articles from that blog become candidates for the personalized feed.
 Technical details are in [design.md](design.md).
 
 - **Semantic embeddings** (multilingual, Finnish + English) represent every article and video.
-- **Recommender:** each item is scored by its similarity to the closest item the user liked, minus a penalty for similarity to items marked _Not interested_, combined with recency, diversity, and exploration slots. Every recommendation can be explained. The negative and visibility actions are intentionally separate: _Not interested_ means "not this topic", **Hide source** filters that source, and _Seen_ is neutral.
+- **Recommender:** the tuned production scorer blends nearest-positive and average-vector similarity and penalizes negative signals; selected slots explore sources. The default has no recency bonus and keeps MMR diversity off. Cards explain their ranking or inclusion. _Not interested_ means "not this topic", **Hide source** filters that source, and _Seen_ is neutral.
 - **Natural-language feed tuning:** an LLM turns a request such as "less crypto, more local AI models" into structured, editable preferences once per edit; their embeddings act as extra positive or negative signals in the existing scoring. No LLM call at ranking time.
 - **Same-story grouping:** embeddings only (no LLM or Jev); `get_feed` filters near-duplicates of recently rated items before ranking and groups near-duplicate rows within each page (`duplicate_of`). The feed shows one card per story with "Also covered by" links to the other sources.
 - **LLM tasks:** fill missing item descriptions from extracted article text, relevance labels for evaluation, and (stretch goal) source discovery with web search. The LLM does not rank items.
@@ -158,7 +158,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [003](specs/003-feed-ui.md)                         | Feed UI (buttons, swipe gestures, Seen, undo), recommender SQL function, recency, explanations  | 1    | Done                             |
 | [004](specs/004-deployment-access.md)               | Vercel deployment from CI, authenticated access with database RLS                               | 1    | Done                             |
 | [005](specs/005-description-enrichment.md)          | Enrich missing descriptions from page metadata and article text; backfill existing items        | 1    | Done                             |
-| [006](specs/006-evaluation.md)                      | Evaluation harness, including the cross-lingual check moved from spec 001                       | 2–7  | In progress (test run in week 7) |
+| [006](specs/006-evaluation.md)                      | Evaluation harness, including the cross-lingual check moved from spec 001                       | 2–7  | Done; test run completed 23 Nov |
 | [007](specs/007-exploration-diversity.md)           | Exploration slots and MMR diversity re-ranking; diversity tuned on validation                   | 5–6  | Done                             |
 | [008](specs/008-guest-feed-preview.md)              | Cached guest feed preview for signed-out visitors                                               | 2    | Done                             |
 | [009](specs/009-description-quality-jev.md)         | Description quality experiment with TypeSafe Jev (optional)                                     | 2–3  | Done                             |
@@ -190,6 +190,7 @@ Specs are written just in time: the next spec is drafted when the current one re
 | [037](specs/037-interest-map.md)                    | Interest map (removed 7 Dec 2026)                                                              | 7    | Removed                             |
 | [038](specs/038-web-source-discovery.md)            | Web-search source discovery (replaces 027 stage b), reusing 036 feed lookup                     | 7    | Implemented                      |
 | [039](specs/039-final-video-tooling.md) | Final video tooling: fixed real demo content, local reset, Playwright capture, TTS narration, ffmpeg assembly | 7 | Draft |
+| [040](specs/040-anonymous-trial.md) | Anonymous trials with optional Google account linking | 7 | Done |
 
 **Planned, not yet drafted** (in order; later items are cut first)
 

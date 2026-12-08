@@ -24,8 +24,8 @@ Poimio is a personal content discovery app: it ingests Finnish and English RSS/A
 - Supabase Auth (Google)
 - OpenAI: `text-embedding-3-small` (512 dimensions); `gpt-6-luna` for LLM tasks (Responses API, plain `fetch`)
 - Evaluation labels: local Qwen 3.8 27B via MTPLX
-- TypeSafe Jev (planned, spec 009): plain `fetch`, no SDK
-- Scheduled jobs: TypeScript scripts run by GitHub Actions
+- TypeSafe Jev (offline experiment, spec 009): plain `fetch`, no SDK
+- Scheduled jobs: Vercel Schedules; GitHub Actions provides a manual ingestion fallback
 - Tests: Vitest
 - UI: shadcn/ui (Base UI, `base-nova` style, lucide icons) + Tailwind CSS v4
 

@@ -343,6 +343,14 @@ working; move the functions closer to the database before changing app caching.
 - [x] 17. Set the default function region to Dublin (`dub1`, AWS `eu-west-1`) in
       `vercel.json`. Leave authentication, scheduling, and the production CI
       gate unchanged. Pass lint, typecheck, and tests.
-- [ ] 18. After the normal production deployment, confirm its function region
+- [x] 18. After the normal production deployment, confirm its function region
       and repeat signed-in Feed, Liked, History, and Search navigation to measure
       click-to-content times against the baseline.
+
+Task 18 production validation: Vercel reports `dub1` for the live deployment.
+In the same signed-in browser, three post-deploy runs measured these median
+click-to-content times: Liked 307 ms, History 309 ms, Search 309 ms, and return
+to Feed 983 ms. The corresponding pre-deploy first-visit samples were 1,110 ms,
+782 ms, 624 ms, and 2,303 ms. The post-deploy Liked, History, and Search shells
+still appeared in 7–11 ms. This is a small browser sample, not a production
+latency percentile.

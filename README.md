@@ -193,6 +193,8 @@ The form and its server action are enabled only when `NODE_ENV=development` and 
 
 Visitors can sign in with Google or start an anonymous trial; no invitation or email provisioning is required. Trials are tied to the browser session and scheduled for deletion 30 days after creation unless Google is connected first. Signed-out visitors see only a cached guest preview of recent public item metadata ([spec 008](docs/specs/008-guest-feed-preview.md)); everything else requires authentication. Shared content is read-only for authenticated users, and feedback remains private to its owner through database RLS. Browsing and feedback do not trigger OpenAI calls; ingestion AI work is shared across users. Natural-language preference requests and semantic search have separate per-user limits.
 
+Admins can use the three-dot menu beside a source on **Preferences → Sources** to generate its description, deactivate it, or remove it permanently. Deactivation is reversible and retains user data; removal deletes the source's ingested items and associated user data for everyone after confirmation. Deactivated sources appear separately on that page with a Restore action. These actions affect the currently configured Supabase project.
+
 The removal migration drops `allowed_users` and removes its policy and RPC checks. It temporarily retains `is_allowed()` as an authenticated identity check so the previously deployed app continues working when migrations arrive before the new app. The new app does not call it. Remove this compatibility function only in a later migration after the new app is deployed.
 
 ### Hosted Supabase Auth
